@@ -414,14 +414,12 @@
             canvas.height = 176;
             const ctx = canvas.getContext('2d');
 
-            // Nền đá xám sáng
             ctx.fillStyle = isKnown ? '#E2E8F0' : '#CBD5E1';
             ctx.fillRect(0, 0, 128, 176);
             ctx.strokeStyle = '#94A3B8';
             ctx.lineWidth = 4;
             ctx.strokeRect(2, 2, 124, 172);
 
-            // Vòng tròn đỏ + Ngôi sao vàng (Quốc huy tối giản)
             ctx.beginPath();
             ctx.arc(64, 34, 17, 0, Math.PI * 2);
             ctx.fillStyle = '#DC2626';
@@ -435,7 +433,6 @@
             ctx.textAlign = 'center';
             ctx.fillText('★', 64, 41);
 
-            // Tên liệt sĩ (tự xuống dòng)
             ctx.fillStyle = '#1E293B';
             ctx.font = 'bold 14px Arial';
             const display = isKnown ? name.toUpperCase() : 'CHƯA RÕ\nTHÔNG TIN';
@@ -454,7 +451,6 @@
                 ctx.fillText(l, 64, 76 + i * 17);
             });
 
-            // Năm hy sinh
             if (deathYear && isKnown) {
                 ctx.fillStyle = '#991B1B';
                 ctx.font = 'bold 11px Arial';
@@ -470,7 +466,7 @@
             const wrap = document.getElementById('canvas-wrap');
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0xD8E6F3);
-            scene.fog = new THREE.Fog(0xD8E6F3, 55, 160);
+            scene.fog = new THREE.Fog(0xD8E6F3, 55, 165);
 
             camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 300);
             camera.position.set(0, 26, 38);
@@ -495,7 +491,6 @@
             scene.add(worldGroup);
             scene.add(routeGroup);
 
-            // Bắt sự kiện chạm/click vào bia mộ
             const raycaster = new THREE.Raycaster();
             const pointer = new THREE.Vector2();
             let downX = 0, downY = 0;
@@ -524,7 +519,6 @@
         }
 
         function buildCemetery3D() {
-            // Dọn cảnh cũ
             while (worldGroup.children.length) worldGroup.remove(worldGroup.children[0]);
             clearRoute();
             graveMeshes = [];
@@ -532,17 +526,17 @@
             selectedGraveObj = null;
             closeSheet();
 
-            // Mặt sân nền
+            // Mặt sân nền cỏ xanh dịu
             const ground = new THREE.Mesh(
                 new THREE.PlaneGeometry(180, 180),
-                new THREE.MeshLambertMaterial({ color: 0xC8D6C3 })
+                new THREE.MeshLambertMaterial({ color: 0xC4D7B2 })
             );
             ground.rotation.x = -Math.PI / 2;
             worldGroup.add(ground);
 
             // Lối đi chính ở giữa
             const walkway = new THREE.Mesh(
-                new THREE.PlaneGeometry(5.5, 110),
+                new THREE.PlaneGeometry(5.5, 115),
                 new THREE.MeshLambertMaterial({ color: 0xCBD5E1 })
             );
             walkway.rotation.x = -Math.PI / 2;
@@ -605,7 +599,6 @@
             }
 
             if (activeNT === 'nt_hoa_phu') {
-                // Dựng 10 hàng NTLS Hòa Phú (147 mộ)
                 phuRows.forEach((nums, rIdx) => {
                     const z = -10 + rIdx * 3.2;
                     const half = nums.length / 2;
@@ -619,7 +612,6 @@
                 });
                 startPoint3D.set(0, 0.3, 25);
             } else {
-                // Dựng NTLS Hòa Phong (Khu A bên trái, Khu B bên phải)
                 ['Khu A', 'Khu B'].forEach(zone => {
                     const isLeft = zone === 'Khu A';
                     const zoneItems = ntData.filter(d => (d.zone || 'Khu A').toLowerCase().includes(isLeft ? 'a' : 'b'));
@@ -652,7 +644,70 @@
             qrMarker.position.copy(startPoint3D);
             worldGroup.add(qrMarker);
 
+            // THÊM TIỂU CẢNH CÂY CỐI & BỒN HOA
+            addLandscaping(monBase.position.z, activeNT === 'nt_hoa_phu');
+
             resetOverview();
+        }
+
+        function addLandscaping(monZ, isPhu) {
+            const trunkMat = new THREE.MeshLambertMaterial({ color: 0x6D4C41 });
+            const leafDark = new THREE.MeshLambertMaterial({ color: 0x2E7D32 });
+            const leafLight = new THREE.MeshLambertMaterial({ color: 0x43A047 });
+            const bushMat = new THREE.MeshLambertMaterial({ color: 0x388E3C });
+            const flowerMat = new THREE.MeshLambertMaterial({ color: 0xFACC15 });
+
+            function createTree(x, z, scale = 1) {
+                const tree = new THREE.Group();
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.24 * scale, 1.4 * scale, 7), trunkMat);
+                trunk.position.y = 0.7 * scale;
+                tree.add(trunk);
+
+                const c1 = new THREE.Mesh(new THREE.ConeGeometry(1.15 * scale, 2.2 * scale, 8), leafDark);
+                c1.position.y = 2.2 * scale;
+                tree.add(c1);
+
+                const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.9 * scale, 8), leafLight);
+                c2.position.y = 3.4 * scale;
+                tree.add(c2);
+
+                tree.position.set(x, 0, z);
+                worldGroup.add(tree);
+            }
+
+            // Hai hàng cây tùng dọc lối đi chính
+            const zStart = isPhu ? -14 : -30;
+            const zEnd = isPhu ? 24 : 44;
+            for (let z = zStart; z <= zEnd; z += 7.5) {
+                if (Math.abs(z - monZ) < 6) continue;
+                createTree(-3.4, z, 0.95);
+                createTree(3.4, z, 0.95);
+            }
+
+            // Hàng cây tán lớn bao quanh khuôn viên ngoài
+            const outerX = isPhu ? 22 : 34;
+            for (let z = zStart - 6; z <= zEnd + 4; z += 9) {
+                createTree(-outerX, z, 1.35);
+                createTree(outerX, z, 1.35);
+            }
+            for (let x = -outerX; x <= outerX; x += 8) {
+                createTree(x, zStart - 8, 1.35);
+            }
+
+            // 4 bồn hoa cúc vàng quanh Đài tưởng niệm
+            [[-4.8, -4.8], [4.8, -4.8], [-4.8, 4.8], [4.8, 4.8]].forEach(([dx, dz]) => {
+                const pot = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 2.2), new THREE.MeshLambertMaterial({ color: 0xE2E8F0 }));
+                pot.position.set(dx, 0.2, monZ + dz);
+                worldGroup.add(pot);
+
+                const bush = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.35, 1.8), bushMat);
+                bush.position.set(dx, 0.5, monZ + dz);
+                worldGroup.add(bush);
+
+                const flower = new THREE.Mesh(new THREE.DodecahedronGeometry(0.35, 0), flowerMat);
+                flower.position.set(dx, 0.85, monZ + dz);
+                worldGroup.add(flower);
+            });
         }
 
         function focusGrave(graveObj) {
