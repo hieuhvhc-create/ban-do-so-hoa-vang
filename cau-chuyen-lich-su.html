@@ -31,7 +31,6 @@
             padding: 12px;
             box-shadow: 0 4px 16px rgba(0, 40, 85, 0.3);
         }
-        /* Khung viền kép đỏ thẫm - vàng kim bao trọn 4 cạnh */
         .hero-frame {
             position: relative;
             border: 4px solid #991B1B;
@@ -43,7 +42,6 @@
             background-position: center center;
             background-size: 350px 350px;
         }
-        /* Hoa văn góc truyền thống */
         .corner-ornament {
             position: absolute;
             width: 34px;
@@ -75,72 +73,94 @@
             flex-shrink: 0;
             filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
         }
+        .logo-ccb {
+            transform: scale(1.14);
+        }
         .header-center {
             text-align: center;
             flex: 1;
-            max-width: 760px;
+            max-width: 780px;
         }
         .header-org {
             font-size: 0.94rem;
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             color: #FFFFFF;
             text-transform: uppercase;
             text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            line-height: 1.35;
         }
         .header-title {
             font-size: 2.05rem;
             font-weight: 900;
-            letter-spacing: 0.5px;
-            line-height: 1.2;
+            letter-spacing: 0.4px;
+            line-height: 1.22;
             text-transform: uppercase;
             background: linear-gradient(180deg, #FFF7CC 0%, #FACC15 55%, #D97706 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
         .header-subtitle {
             font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             text-transform: uppercase;
             color: #FDBA74;
             text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
             margin-bottom: 6px;
+            line-height: 1.3;
         }
         .header-slogan {
             font-size: 0.92rem;
             font-style: italic;
             color: #E0F2FE;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+            line-height: 1.4;
         }
 
-        /* TỐI ƯU HEADER TRÊN ĐIỆN THOẠI */
+        /* TỐI ƯU HEADER TRÊN ĐIỆN THOẠI – CHỐNG RỚT CHỮ */
         @media (max-width: 720px) {
-            .hero-header { padding: 8px; }
+            .hero-header { padding: 7px; }
             .hero-frame {
-                padding: 14px 10px;
-                background-size: 240px 240px;
+                padding: 14px 8px;
+                background-size: 230px 230px;
             }
-            .corner-ornament { width: 22px; height: 22px; }
+            .corner-ornament { width: 20px; height: 20px; }
             .header-inner {
                 flex-wrap: wrap;
-                gap: 8px 18px;
+                gap: 8px 22px;
             }
             .header-logo {
-                width: 62px;
-                height: 62px;
+                width: 60px;
+                height: 60px;
             }
             .header-center {
                 order: 3;
                 flex-basis: 100%;
+                width: 100%;
             }
-            .header-org { font-size: 0.78rem; }
-            .header-title { font-size: 1.35rem; }
-            .header-subtitle { font-size: 0.95rem; }
-            .header-slogan { font-size: 0.82rem; }
+            .header-org {
+                font-size: clamp(0.7rem, 3.1vw, 0.84rem);
+                letter-spacing: 0.2px;
+                text-wrap: balance;
+            }
+            .header-title {
+                font-size: clamp(1.02rem, 4.75vw, 1.38rem);
+                letter-spacing: 0.1px;
+                white-space: nowrap;
+            }
+            .header-subtitle {
+                font-size: clamp(0.76rem, 3.55vw, 1rem);
+                letter-spacing: 0.1px;
+                white-space: nowrap;
+            }
+            .header-slogan {
+                font-size: clamp(0.72rem, 3.15vw, 0.85rem);
+                text-wrap: balance;
+            }
         }
 
         /* MENU ĐỒNG BỘ */
@@ -369,7 +389,7 @@
             <span class="corner-ornament c-bl"></span>
             <span class="corner-ornament c-br"></span>
             <div class="header-inner">
-                <img src="images/logo-ccb.png" alt="Logo Hội Cựu chiến binh" class="header-logo">
+                <img src="images/logo-ccb.png" alt="Logo Hội Cựu chiến binh" class="header-logo logo-ccb">
                 <div class="header-center">
                     <div class="header-org">HỘI CỰU CHIẾN BINH – ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</div>
                     <h1 class="header-title">KÝ ỨC &amp; CÂU CHUYỆN LỊCH SỬ</h1>
