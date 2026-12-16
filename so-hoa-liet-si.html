@@ -2,746 +2,918 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sơ đồ Khái quát & Tra cứu Mộ Liệt sĩ - Xã Hòa Vang</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sơ đồ 3D & Tra cứu Mộ Liệt sĩ – Xã Hòa Vang</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <style>
-        .page-container {
-            max-width: 1300px;
-            margin: 20px auto 40px;
-            padding: 0 15px;
+        :root {
+            --primary: #0066CC;
+            --primary-dark: #004C99;
+            --red: #B91C1C;
+            --gold: #F59E0B;
         }
-
-        /* Thẻ chọn 2 Nghĩa trang */
-        .cemetery-select-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 18px;
-        }
-        @media (max-width: 600px) {
-            .cemetery-select-grid { grid-template-columns: 1fr; }
-        }
-        .nt-card-btn {
-            background: #ffffff;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .nt-card-btn.active {
-            background: #fef2f2;
-            border-color: #b91c1c;
-            box-shadow: 0 4px 10px rgba(185, 28, 28, 0.12);
-        }
-        .nt-card-btn h4 {
-            margin: 0 0 4px;
-            font-size: 1.05rem;
-            color: #1e293b;
-        }
-        .nt-card-btn.active h4 { color: #b91c1c; }
-        .nt-card-btn p {
-            margin: 0;
-            font-size: 0.88rem;
-            color: #64748b;
-        }
-
-        /* Khung điều khiển & Tìm kiếm */
-        .controls-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 16px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .controls-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .mode-toggle button {
-            padding: 8px 14px;
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        .mode-toggle button.active {
-            background: #1e293b;
-            color: #fff;
-            border-color: #1e293b;
-        }
-        .legend-box {
-            display: flex;
-            gap: 14px;
-            font-size: 0.85rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .color-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 3px;
-            display: inline-block;
-        }
-        .dot-green { background: #dcfce7; border: 1px solid #86efac; }
-        .dot-gray { background: #f1f5f9; border: 1px solid #cbd5e1; }
-        .dot-focus { background: #fef08a; border: 2px solid #dc2626; }
-
-        .search-input-box input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        /* GIAO DIỆN SƠ ĐỒ KHÁI QUÁT TỔNG THỂ (BLOCK MAP) */
-        .overview-map-wrapper {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 30px 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-
-        /* Bản đồ khái quát dạng khối (giống ảnh mẫu của bạn) */
-        .block-map-board {
-            max-width: 900px;
-            margin: 0 auto;
-            border: 3px solid #b91c1c;
-            border-radius: 12px;
-            padding: 25px;
-            background: #fffdf5;
-            position: relative;
-        }
-        .board-title {
-            font-size: 1.15rem;
-            font-weight: bold;
-            color: #b91c1c;
-            text-transform: uppercase;
-            margin-bottom: 25px;
-            letter-spacing: 0.5px;
-        }
-        
-        /* Cấu trúc các khối trên bản đồ khái quát */
-        .overview-grid-layout {
-            display: grid;
-            grid-template-columns: 1fr 180px 1fr;
-            gap: 20px;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-        @media (max-width: 768px) {
-            .overview-grid-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .block-cluster {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .block-item-card {
-            background: #dc2626;
-            color: #ffffff;
-            border-radius: 8px;
-            padding: 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
-            border: 2px solid #991b1b;
-        }
-        .block-item-card:hover {
-            transform: scale(1.05);
-            background: #b91c1c;
-            box-shadow: 0 6px 15px rgba(185,28,28,0.3);
-        }
-        .block-item-card h5 {
-            font-size: 1rem;
-            margin: 0 0 4px 0;
-            color: #fef08a;
-        }
-        .block-item-card p {
-            margin: 0;
-            font-size: 0.82rem;
-            opacity: 0.95;
-        }
-
-        .center-monument-node {
-            background: #fef2f2;
-            border: 2px dashed #b91c1c;
-            border-radius: 50%;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
-        .center-monument-node h4 {
-            font-size: 0.95rem;
-            color: #991b1b;
-            margin: 0 0 4px 0;
-            font-weight: bold;
-        }
-        .center-monument-node p {
-            font-size: 0.75rem;
-            color: #64748b;
-            margin: 0;
-        }
-
-        .board-gate {
-            background: #f1f5f9;
-            border: 2px solid #64748b;
-            color: #334155;
-            padding: 10px 20px;
-            border-radius: 8px;
-            display: inline-block;
-            font-weight: bold;
-            font-size: 0.95rem;
-            margin-top: 10px;
-        }
-
-        /* KHU VỰC HIỂN THỊ CHI TIẾT KHI BẤM CHỌN MỘT KHU TRÊN BẢN ĐỒ TỔNG THỂ */
-        .detail-zoom-section {
-            margin-top: 25px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 20px;
-            display: none; /* Mặc định ẩn, bật khi bấm vào Block */
-        }
-        .detail-zoom-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #f1f5f9;
-            padding-bottom: 10px;
-        }
-        .graves-large-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
-            gap: 10px;
-        }
-        .large-grave-box {
-            height: 65px;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: center;
-            padding: 4px;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            overflow: hidden;
+            background: #DCE7F2;
+            color: #1E293B;
             user-select: none;
         }
-        .large-grave-box:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
-        }
-        .large-grave-box.known {
-            background: #dcfce7;
-            border: 1.5px solid #86efac;
-            color: #166534;
-        }
-        .large-grave-box.unknown {
-            background: #f1f5f9;
-            border: 1.5px solid #cbd5e1;
-            color: #64748b;
-        }
-        .large-grave-box.highlight {
-            background: #fef08a !important;
-            border: 2px solid #dc2626 !important;
-            color: #991b1b !important;
-            transform: scale(1.05);
-        }
 
-        /* Danh sách thẻ */
-        .martyrs-card-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-        }
-        .item-card {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-        }
-        .item-card-name {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: #b91c1c;
-            margin-bottom: 6px;
-        }
-        .story-badge {
-            background: #fffbeb;
-            border: 1px solid #fef3c7;
-            border-radius: 6px;
-            padding: 8px 10px;
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: #92400e;
-            line-height: 1.45;
-        }
-
-        /* Modal popup chi tiết */
-        .modal-layer {
+        /* KHUNG 3D TOÀN MÀN HÌNH */
+        #canvas-wrap {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
-            display: none;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        /* THANH ĐIỀU KHIỂN NỔI PHÍA TRÊN */
+        .floating-top {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .floating-top > * { pointer-events: auto; }
+
+        .top-row {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 15px;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
         }
-        .modal-box {
-            background: #fff;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 520px;
-            max-height: 85vh;
-            overflow-y: auto;
-            padding: 24px;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        .pill-btn {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
         }
-        .btn-close-modal {
-            position: absolute;
-            top: 12px;
-            right: 15px;
-            font-size: 26px;
-            border: none;
+        .pill-btn:hover, .pill-btn.active {
+            background: var(--primary);
+            border-color: #60A5FA;
+        }
+        .pill-btn.nt-active {
+            background: var(--red);
+            border-color: #FCA5A5;
+        }
+
+        /* THANH TÌM KIẾM NỔI */
+        .search-bar {
+            display: flex;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 999px;
+            padding: 4px 4px 4px 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            align-items: center;
+            gap: 6px;
+        }
+        .search-bar input {
+            flex: 1;
             background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 0.9rem;
+            min-width: 0;
+        }
+        .search-bar input::placeholder { color: rgba(255,255,255,0.72); }
+        .search-bar button {
+            background: #10B981;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.85rem;
             cursor: pointer;
         }
-        .story-section {
+
+        /* GỢI Ý TÌM KIẾM */
+        .search-dropdown {
+            background: rgba(255,255,255,0.97);
+            border-radius: 14px;
+            max-height: 220px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            display: none;
+        }
+        .search-item {
+            padding: 10px 14px;
+            border-bottom: 1px solid #E2E8F0;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+        .search-item:hover { background: #EBF5FF; }
+        .search-item strong { color: var(--red); display: block; }
+        .search-item span { font-size: 0.78rem; color: #64748B; }
+
+        /* HỘP CHỈ ĐƯỜNG BẰNG CHỮ */
+        .guide-banner {
+            background: rgba(0, 76, 153, 0.94);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            line-height: 1.45;
+            display: none;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            border: 1px solid #60A5FA;
+        }
+        .guide-banner strong { color: #FDE047; }
+
+        /* TRẠNG THÁI TẢI */
+        .loading-badge {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        /* BOTTOM SHEET CHI TIẾT MỘ */
+        .bottom-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-width: 560px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 22px 22px 0 0;
+            box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
+            z-index: 40;
+            padding: 18px 20px 24px;
+            transform: translateY(110%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            max-height: 76vh;
+            overflow-y: auto;
+        }
+        .bottom-sheet.open { transform: translateY(0); }
+
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .grave-code {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #15803D;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .status-chip {
+            display: inline-block;
+            margin-top: 4px;
+            background: #F1F5F9;
+            color: #334155;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .sheet-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-incense {
+            background: #FFFBEB;
+            border: 1.5px solid #F59E0B;
+            color: #B45309;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-incense.lit {
+            background: #FEF3C7;
+            border-color: #D97706;
+        }
+        .btn-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #F1F5F9;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        .martyr-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 6px 0 12px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.9rem;
+        }
+        .info-row .lbl { color: #64748B; flex-shrink: 0; }
+        .info-row .val { color: #0F172A; font-weight: 600; text-align: right; }
+
+        .btn-route {
+            width: 100%;
             margin-top: 14px;
-            background: #fffdf5;
-            border-left: 4px solid #d97706;
-            padding: 12px 14px;
-            border-radius: 0 8px 8px 0;
-        }
-        .story-title {
-            font-weight: bold;
-            color: #b45309;
-            font-size: 0.95rem;
-            margin-bottom: 6px;
-        }
-        .story-content {
+            padding: 11px;
+            background: linear-gradient(135deg, #0066CC, #004C99);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
             font-size: 0.92rem;
-            color: #374151;
-            line-height: 1.6;
-            text-align: justify;
+            font-weight: 700;
+            cursor: pointer;
         }
+
+        .story-box {
+            margin-top: 14px;
+            background: #FFFDF5;
+            border-left: 4px solid #D97706;
+            padding: 11px 13px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #334155;
+        }
+        .story-box strong { color: #B45309; display: block; margin-bottom: 4px; }
+
+        /* CHẾ ĐỘ DANH SÁCH */
+        .list-overlay {
+            position: fixed;
+            inset: 0;
+            background: #F5F9FF;
+            z-index: 30;
+            padding: 125px 14px 20px;
+            overflow-y: auto;
+            display: none;
+        }
+        .list-grid {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .list-card {
+            background: #fff;
+            border: 1px solid #DBEAFE;
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+        }
+        .list-card:hover { border-color: var(--primary); }
+        .list-card h4 { color: var(--red); margin-bottom: 5px; font-size: 1rem; }
+        .list-card p { font-size: 0.84rem; color: #475569; margin: 2px 0; }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="overlay">
-            <div class="header-logos">
-                <img src="images/logo-doan.png" alt="Logo Đoàn" class="logo-item">
-            </div>
-            <h3 class="ten-don-vi">ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</h3>
-            <h1>SƠ ĐỒ & THÔNG TIN NGHĨA TRANG LIỆT SĨ</h1>
-            <h2>HỆ THỐNG TRA CỨU MỘ TRỰC TUYẾN</h2>
-            <p>Khám phá Hòa Vang – Chạm vào những dấu son lịch sử</p>
-        </div>
-    </header>
+    <!-- KHÔNG GIAN 3D -->
+    <div id="canvas-wrap"></div>
 
-    <nav class="main-nav-bar">
-        <a href="index.html" class="nav-link-btn secondary">🏛️ Di tích Lịch sử - Văn hóa</a>
-        <a href="du-lich-phu-tuc.html" class="nav-link-btn secondary">🌿 Khám phá Du lịch Phú Túc</a>
-        <a href="so-hoa-liet-si.html" class="nav-link-btn active martyr-btn">⭐ Sơ đồ Mộ Liệt sĩ</a>
-    </nav>
-
-    <div class="page-container">
-        <!-- Chuyển đổi 2 Nghĩa trang -->
-        <div class="cemetery-select-grid">
-            <div class="nt-card-btn active" id="card-phu" onclick="changeNT('nt_hoa_phu')">
-                <h4>🏛️ NTLS Xã Hòa Phú</h4>
-                <p>Tổng số: <strong>147</strong> phần mộ</p>
+    <!-- THANH ĐIỀU KHIỂN NỔI -->
+    <div class="floating-top">
+        <div class="top-row">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a href="index.html" class="pill-btn">🏠 Trang chủ</a>
+                <button class="pill-btn nt-active" id="btn-phu" onclick="switchCemetery('nt_hoa_phu')">Hòa Phú (147)</button>
+                <button class="pill-btn" id="btn-phong" onclick="switchCemetery('nt_hoa_phong')">Hòa Phong (934)</button>
             </div>
-            <div class="nt-card-btn" id="card-phong" onclick="changeNT('nt_hoa_phong')">
-                <h4>🏛️ NTLS Xã Hòa Phong</h4>
-                <p>Tổng số: <strong>934</strong> phần mộ (Khu A & Khu B)</p>
-            </div>
+            <button class="pill-btn" id="btn-toggle-mode" onclick="toggleListView()">📋 Danh sách</button>
         </div>
 
-        <div class="controls-card">
-            <div class="controls-top">
-                <div class="mode-toggle">
-                    <button class="active" id="btn-view-map" onclick="switchDisplayMode('map')">🗺️ Sơ đồ Khái quát Tổng thể</button>
-                    <button id="btn-view-list" onclick="switchDisplayMode('list')">📋 Danh sách thẻ</button>
-                </div>
-                <div class="legend-box">
-                    <span><span class="color-dot dot-green"></span> Đã có thông tin</span>
-                    <span><span class="color-dot dot-gray"></span> Chưa rõ họ tên</span>
-                    <span><span class="color-dot dot-focus"></span> Kết quả tìm thấy</span>
-                </div>
-            </div>
-
-            <div class="search-input-box">
-                <input type="text" id="searchInput" placeholder="Nhập tên liệt sĩ, quê quán hoặc số mộ (Hệ thống tự nhận diện khu vực)..." oninput="handleSearch()">
-            </div>
-            <div id="statLabel" style="font-size: 0.9rem; color: #64748b;">Đang kết nối dữ liệu Google Sheets...</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Tìm tên liệt sĩ, quê quán hoặc số mộ..." oninput="onSearchInput()">
+            <button onclick="executeFirstSearch()">Tìm</button>
         </div>
 
-        <!-- SƠ ĐỒ KHÁI QUÁT TỔNG THỂ -->
-        <div id="overviewMapWrapper" class="overview-map-wrapper">
-            <div class="block-map-board" id="boardContent">
-                <!-- Nội dung bản đồ khái quát được render bằng JS tùy theo Hòa Phú hay Hòa Phong -->
-            </div>
+        <div class="search-dropdown" id="searchDropdown"></div>
 
-            <!-- Khu vực hiện chi tiết mộ khi bấm vào khối block trên bản đồ tổng thể -->
-            <div class="detail-zoom-section" id="detailZoomSection">
-                <div class="detail-zoom-header">
-                    <div style="font-size: 1.1rem; font-weight: bold; color: #b91c1c;" id="zoomSectionTitle">Chi tiết Khu vực</div>
-                    <button onclick="closeZoomSection()" style="padding: 5px 12px; background: #e2e8f0; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Đóng lại ▲</button>
-                </div>
-                <div class="graves-large-grid" id="zoomGravesGrid"></div>
-            </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="pill-btn" onclick="resetOverview()">🗺️ Quay lại sơ đồ tổng quát</button>
+            <button class="pill-btn" id="btn-clear-route" style="display:none; background:#DC2626;" onclick="clearRoute()">✖ Tắt chỉ đường</button>
         </div>
 
-        <!-- DANH SÁCH THẺ (CHẾ ĐỘ LIST) -->
-        <div id="listWrapper" class="martyrs-card-list" style="display: none;"></div>
+        <div class="guide-banner" id="guideBanner"></div>
     </div>
 
-    <!-- POPUP CHI TIẾT VÀ CÂU CHUYỆN LỊCH SỬ -->
-    <div class="modal-layer" id="modalLayer" onclick="closePopup(event)">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <button class="btn-close-modal" onclick="closePopup()">&times;</button>
-            <div id="popName" style="font-size: 1.3rem; font-weight: bold; color: #b91c1c; margin-bottom: 8px;"></div>
-            <div id="popBody" style="font-size: 0.93rem; color: #334155; line-height: 1.6;"></div>
-            
-            <div class="story-section" id="popStorySection">
-                <div class="story-title">📜 Câu chuyện lịch sử & Chiến công</div>
-                <div class="story-content" id="popStoryContent"></div>
-            </div>
-            
-            <div style="text-align: center; margin-top: 18px;">
-                <button onclick="closePopup()" style="padding: 8px 24px; background: #64748b; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Đóng lại</button>
-            </div>
-        </div>
+    <div class="loading-badge" id="loadingBadge">Đang tải dữ liệu từ Google Sheets...</div>
+
+    <!-- CHẾ ĐỘ DANH SÁCH -->
+    <div class="list-overlay" id="listOverlay">
+        <div class="list-grid" id="listGrid"></div>
     </div>
 
-    <footer>
-        <p class="footer-text"><strong>Bản đồ số Di tích Lịch sử - Văn hóa Xã Hòa Vang</strong></p>
-        <p class="footer-text">Một sản phẩm chuyển đổi số của Đoàn TNCS Hồ Chí Minh Xã Hòa Vang</p>
-    </footer>
+    <!-- BOTTOM SHEET CHI TIẾT -->
+    <div class="bottom-sheet" id="bottomSheet">
+        <div class="sheet-header">
+            <div>
+                <div class="grave-code" id="shCode">MỘ 01</div>
+                <span class="status-chip" id="shStatus">Có thông tin</span>
+            </div>
+            <div class="sheet-actions">
+                <button class="btn-incense" id="btnIncense" onclick="lightIncense()">🕯️ Thắp hương</button>
+                <button class="btn-close" onclick="closeSheet()">&times;</button>
+            </div>
+        </div>
+        <div class="martyr-name" id="shName">Tên Liệt sĩ</div>
+        <div class="info-row"><span class="lbl">Năm sinh</span><span class="val" id="shBirth">—</span></div>
+        <div class="info-row"><span class="lbl">Ngày hy sinh</span><span class="val" id="shDeath">—</span></div>
+        <div class="info-row"><span class="lbl">Quê quán</span><span class="val" id="shHome">—</span></div>
+        <div class="info-row"><span class="lbl">Đơn vị</span><span class="val" id="shUnit">—</span></div>
+        <button class="btn-route" onclick="drawRouteToSelected()">🧭 Chỉ đường từ vị trí bảng QR đến mộ này</button>
+        <div class="story-box" id="shStoryBox">
+            <strong>📜 Câu chuyện lịch sử & Chiến công</strong>
+            <div id="shStory"></div>
+        </div>
+    </div>
 
     <script>
+        // LINK GOOGLE SHEETS THẬT CỦA XÃ HÒA VANG
         const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs0Fjhcj_Jo7-OYNNwAVAiEq_ajBh6AGVxDi9Vynv_-qGGR_hZvbtrUrp-Z_w_iw/pub?output=csv";
+
+        // Đọc vị trí bảng QR từ URL (?from=cong-vao | khu-a | khu-b)
+        const urlParams = new URLSearchParams(window.location.search);
+        const qrFrom = (urlParams.get("from") || "cong-vao").toLowerCase();
+
+        // Cấu trúc 10 hàng thực tế NTLS Hòa Phú
+        const phuRows = [
+            [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
+            [32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17],
+            [33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48],
+            [64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49],
+            [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+            [95,94,93,92,91,90,89,88,87,86,85,84,83,82,81],
+            [96,97,98,99,100,101,102,103,104,105,106,107,108,109,110],
+            [125,124,123,122,121,120,119,118,117,116,115,114,113,112,111],
+            [126,127,128,129,130,131,132,133,134,135,136,137,138],
+            [139,140,141,142,143,144,145,146,147]
+        ];
 
         let allMartyrs = [];
         let activeNT = 'nt_hoa_phu';
-        let currentMode = 'map';
+        let isListMode = false;
+        let selectedGraveObj = null;
 
-        const phuRowsMap = {
-            "Hàng 1 (Mộ 1 - 16)": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-            "Hàng 2 (Mộ 17 - 32)": [32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17],
-            "Hàng 3 (Mộ 33 - 48)": [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
-            "Hàng 4 (Mộ 49 - 64)": [64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49],
-            "Hàng 5 (Mộ 65 - 80)": [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80],
-            "Hàng 6 (Mộ 81 - 95)": [95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81],
-            "Hàng 7 (Mộ 96 - 110)": [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
-            "Hàng 8 (Mộ 111 - 125)": [125, 124, 123, 122, 121, 120, 119, 118, 117, 116, 115, 114, 113, 112, 111],
-            "Hàng 9 (Mộ 126 - 138)": [126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138],
-            "Hàng 10 (Mộ 139 - 147)": [139, 140, 141, 142, 143, 144, 145, 146, 147]
-        };
+        // BIẾN THREE.JS
+        let scene, camera, renderer, controls;
+        let worldGroup = new THREE.Group();
+        let routeGroup = new THREE.Group();
+        let smokeParticles = [];
+        let graveMeshes = [];
+        let startPoint3D = new THREE.Vector3(0, 0.3, 28);
+        let camAnim = null;
 
+        // Tạo texture bia mộ có Quốc huy, Tên & Năm hy sinh
+        let unknownTexture = null;
+        function createSteleTexture(name, deathYear, isKnown) {
+            if (!isKnown && unknownTexture) return unknownTexture;
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 176;
+            const ctx = canvas.getContext('2d');
+
+            // Nền đá xám sáng
+            ctx.fillStyle = isKnown ? '#E2E8F0' : '#CBD5E1';
+            ctx.fillRect(0, 0, 128, 176);
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(2, 2, 124, 172);
+
+            // Vòng tròn đỏ + Ngôi sao vàng (Quốc huy tối giản)
+            ctx.beginPath();
+            ctx.arc(64, 34, 17, 0, Math.PI * 2);
+            ctx.fillStyle = '#DC2626';
+            ctx.fill();
+            ctx.strokeStyle = '#FACC15';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#FACC15';
+            ctx.font = 'bold 20px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('★', 64, 41);
+
+            // Tên liệt sĩ (tự xuống dòng)
+            ctx.fillStyle = '#1E293B';
+            ctx.font = 'bold 14px Arial';
+            const display = isKnown ? name.toUpperCase() : 'CHƯA RÕ\nTHÔNG TIN';
+            const words = display.split(/\s+/);
+            let lines = [], cur = '';
+            words.forEach(w => {
+                if ((cur + ' ' + w).trim().length > 12) {
+                    if (cur) lines.push(cur);
+                    cur = w;
+                } else {
+                    cur = (cur + ' ' + w).trim();
+                }
+            });
+            if (cur) lines.push(cur);
+            lines.slice(0, 4).forEach((l, i) => {
+                ctx.fillText(l, 64, 76 + i * 17);
+            });
+
+            // Năm hy sinh
+            if (deathYear && isKnown) {
+                ctx.fillStyle = '#991B1B';
+                ctx.font = 'bold 11px Arial';
+                ctx.fillText('HS: ' + deathYear.slice(0, 10), 64, 158);
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            if (!isKnown) unknownTexture = tex;
+            return tex;
+        }
+
+        function initThree() {
+            const wrap = document.getElementById('canvas-wrap');
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xD8E6F3);
+            scene.fog = new THREE.Fog(0xD8E6F3, 55, 160);
+
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 300);
+            camera.position.set(0, 26, 38);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            wrap.appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.maxPolarAngle = Math.PI / 2 - 0.06;
+            controls.minDistance = 4;
+            controls.maxDistance = 95;
+
+            const amb = new THREE.AmbientLight(0xffffff, 0.8);
+            scene.add(amb);
+            const dir = new THREE.DirectionalLight(0xFFFBEB, 0.65);
+            dir.position.set(25, 45, 30);
+            scene.add(dir);
+
+            scene.add(worldGroup);
+            scene.add(routeGroup);
+
+            // Bắt sự kiện chạm/click vào bia mộ
+            const raycaster = new THREE.Raycaster();
+            const pointer = new THREE.Vector2();
+            let downX = 0, downY = 0;
+
+            renderer.domElement.addEventListener('pointerdown', e => {
+                downX = e.clientX; downY = e.clientY;
+            });
+            renderer.domElement.addEventListener('pointerup', e => {
+                if (Math.hypot(e.clientX - downX, e.clientY - downY) > 8) return;
+                pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+                pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+                raycaster.setFromCamera(pointer, camera);
+                const hits = raycaster.intersectObjects(graveMeshes, false);
+                if (hits.length > 0) {
+                    focusGrave(hits[0].object.userData.graveObj);
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            animate();
+        }
+
+        function buildCemetery3D() {
+            // Dọn cảnh cũ
+            while (worldGroup.children.length) worldGroup.remove(worldGroup.children[0]);
+            clearRoute();
+            graveMeshes = [];
+            smokeParticles = [];
+            selectedGraveObj = null;
+            closeSheet();
+
+            // Mặt sân nền
+            const ground = new THREE.Mesh(
+                new THREE.PlaneGeometry(180, 180),
+                new THREE.MeshLambertMaterial({ color: 0xC8D6C3 })
+            );
+            ground.rotation.x = -Math.PI / 2;
+            worldGroup.add(ground);
+
+            // Lối đi chính ở giữa
+            const walkway = new THREE.Mesh(
+                new THREE.PlaneGeometry(5.5, 110),
+                new THREE.MeshLambertMaterial({ color: 0xCBD5E1 })
+            );
+            walkway.rotation.x = -Math.PI / 2;
+            walkway.position.y = 0.02;
+            worldGroup.add(walkway);
+
+            // Đài tưởng niệm trung tâm
+            const monBase = new THREE.Mesh(
+                new THREE.BoxGeometry(7, 1.2, 7),
+                new THREE.MeshLambertMaterial({ color: 0x991B1B })
+            );
+            monBase.position.set(0, 0.6, activeNT === 'nt_hoa_phu' ? -18 : 0);
+            worldGroup.add(monBase);
+
+            const monPillar = new THREE.Mesh(
+                new THREE.BoxGeometry(2.2, 11, 2.2),
+                new THREE.MeshLambertMaterial({ color: 0xF8FAFC })
+            );
+            monPillar.position.set(0, 6.5, monBase.position.z);
+            worldGroup.add(monPillar);
+
+            const ntData = allMartyrs.filter(m => m.cemetery_id === activeNT);
+            const baseGeo = new THREE.BoxGeometry(1.15, 0.45, 1.85);
+            const steleGeo = new THREE.BoxGeometry(0.95, 1.35, 0.16);
+            const knownBaseMat = new THREE.MeshLambertMaterial({ color: 0xB8B5AD });
+            const unknownBaseMat = new THREE.MeshLambertMaterial({ color: 0x94A3B8 });
+
+            function placeGrave(data, x, z, rowLabel, zoneLabel, orderInRow) {
+                const isKnown = data && data.name && !data.name.toLowerCase().includes('chưa');
+                const gGroup = new THREE.Group();
+                gGroup.position.set(x, 0, z);
+
+                const body = new THREE.Mesh(baseGeo, isKnown ? knownBaseMat.clone() : unknownBaseMat.clone());
+                body.position.y = 0.225;
+                gGroup.add(body);
+
+                const steleTex = createSteleTexture(data ? data.name : '', data ? data.death : '', isKnown);
+                const sideMat = new THREE.MeshLambertMaterial({ color: 0xCBD5E1 });
+                const frontMat = new THREE.MeshLambertMaterial({ map: steleTex });
+                const stele = new THREE.Mesh(steleGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, sideMat]);
+                stele.position.set(0, 1.1, -0.72);
+                gGroup.add(stele);
+
+                const graveObj = {
+                    data: data || { name: 'Mộ liệt sĩ chưa rõ thông tin', grave_number: '?', row: rowLabel, zone: zoneLabel },
+                    isKnown,
+                    pos: new THREE.Vector3(x, 0, z),
+                    rowLabel,
+                    zoneLabel,
+                    orderInRow,
+                    group: gGroup,
+                    bodyMesh: body,
+                    lit: false
+                };
+
+                body.userData.graveObj = graveObj;
+                stele.userData.graveObj = graveObj;
+                graveMeshes.push(body, stele);
+                worldGroup.add(gGroup);
+            }
+
+            if (activeNT === 'nt_hoa_phu') {
+                // Dựng 10 hàng NTLS Hòa Phú (147 mộ)
+                phuRows.forEach((nums, rIdx) => {
+                    const z = -10 + rIdx * 3.2;
+                    const half = nums.length / 2;
+                    nums.forEach((num, cIdx) => {
+                        const sideOffset = cIdx < half ? -3.2 : 3.2;
+                        const x = (cIdx - half + 0.5) * 1.85 + sideOffset;
+                        const found = ntData.find(d => String(d.grave_number) === String(num));
+                        const item = found || { grave_number: String(num), name: 'Mộ chưa rõ thông tin', row: String(rIdx + 1), zone: cIdx < half ? 'Cánh Trái' : 'Cánh Phải' };
+                        placeGrave(item, x, z, `Hàng ${rIdx + 1}`, cIdx < half ? 'Cánh Trái' : 'Cánh Phải', cIdx + 1);
+                    });
+                });
+                startPoint3D.set(0, 0.3, 25);
+            } else {
+                // Dựng NTLS Hòa Phong (Khu A bên trái, Khu B bên phải)
+                ['Khu A', 'Khu B'].forEach(zone => {
+                    const isLeft = zone === 'Khu A';
+                    const zoneItems = ntData.filter(d => (d.zone || 'Khu A').toLowerCase().includes(isLeft ? 'a' : 'b'));
+                    const byRow = {};
+                    zoneItems.forEach(item => {
+                        const r = parseInt(item.row) || 1;
+                        if (!byRow[r]) byRow[r] = [];
+                        byRow[r].push(item);
+                    });
+                    Object.keys(byRow).sort((a,b) => a - b).forEach(rKey => {
+                        const rNum = parseInt(rKey);
+                        const z = rNum <= 10 ? (-32 + rNum * 2.7) : (6 + (rNum - 10) * 2.7);
+                        byRow[rKey].forEach((item, idx) => {
+                            const x = isLeft ? (-5 - idx * 1.7) : (5 + idx * 1.7);
+                            placeGrave(item, x, z, `Hàng ${rNum}`, zone, idx + 1);
+                        });
+                    });
+                });
+                startPoint3D.set(0, 0.3, 45);
+            }
+
+            // Gắn mốc "Bạn đang đứng đây" (Bảng QR)
+            if (qrFrom === 'khu-a') startPoint3D.set(-6, 0.3, 18);
+            if (qrFrom === 'khu-b') startPoint3D.set(6, 0.3, 18);
+
+            const qrMarker = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.9, 0.9, 0.25, 24),
+                new THREE.MeshBasicMaterial({ color: 0x0066CC })
+            );
+            qrMarker.position.copy(startPoint3D);
+            worldGroup.add(qrMarker);
+
+            resetOverview();
+        }
+
+        function focusGrave(graveObj) {
+            if (!graveObj) return;
+            if (selectedGraveObj && selectedGraveObj !== graveObj) {
+                selectedGraveObj.bodyMesh.material.color.setHex(selectedGraveObj.isKnown ? 0xB8B5AD : 0x94A3B8);
+            }
+            selectedGraveObj = graveObj;
+            graveObj.bodyMesh.material.color.setHex(0xFDE047);
+
+            const targetPos = new THREE.Vector3(graveObj.pos.x, 2.8, graveObj.pos.z + 4.8);
+            const targetLook = new THREE.Vector3(graveObj.pos.x, 1.0, graveObj.pos.z);
+            camAnim = {
+                fromPos: camera.position.clone(),
+                toPos: targetPos,
+                fromLook: controls.target.clone(),
+                toLook: targetLook,
+                t: 0
+            };
+
+            const d = graveObj.data;
+            document.getElementById('shCode').textContent = `MỘ ${d.grave_number || '?'} · ${graveObj.rowLabel} · ${graveObj.zoneLabel}`;
+            document.getElementById('shStatus').textContent = graveObj.isKnown ? 'Có thông tin' : 'Chưa rõ thông tin';
+            document.getElementById('shName').textContent = d.name || 'Chưa rõ họ tên';
+            document.getElementById('shBirth').textContent = d.birth || 'Chưa cập nhật';
+            document.getElementById('shDeath').textContent = d.death || 'Chưa cập nhật';
+            document.getElementById('shHome').textContent = d.hometown || 'Chưa cập nhật';
+            document.getElementById('shUnit').textContent = d.unit || 'Chưa cập nhật';
+
+            const story = d.story || d.note || 'Đang tiếp tục sưu tầm và cập nhật tư liệu chiến đấu của liệt sĩ.';
+            document.getElementById('shStory').textContent = story;
+
+            const btnInc = document.getElementById('btnIncense');
+            btnInc.textContent = graveObj.lit ? '🕯️ Đã thắp hương' : '🕯️ Thắp hương';
+            btnInc.classList.toggle('lit', graveObj.lit);
+
+            document.getElementById('bottomSheet').classList.add('open');
+        }
+
+        function lightIncense() {
+            if (!selectedGraveObj || selectedGraveObj.lit) return;
+            selectedGraveObj.lit = true;
+
+            [-0.12, 0, 0.12].forEach(dx => {
+                const stick = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.015, 0.015, 0.55, 6),
+                    new THREE.MeshBasicMaterial({ color: 0x92400E })
+                );
+                stick.position.set(dx, 0.72, -0.35);
+                selectedGraveObj.group.add(stick);
+
+                const tip = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.03, 6, 6),
+                    new THREE.MeshBasicMaterial({ color: 0xFF4500 })
+                );
+                tip.position.set(dx, 1.0, -0.35);
+                selectedGraveObj.group.add(tip);
+
+                for (let i = 0; i < 4; i++) {
+                    const p = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.06, 6, 6),
+                        new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.5 })
+                    );
+                    p.position.set(selectedGraveObj.pos.x + dx, 1.05 + i * 0.25, selectedGraveObj.pos.z - 0.35);
+                    p.userData = { baseY: 1.05, offset: i * 0.25 };
+                    worldGroup.add(p);
+                    smokeParticles.push(p);
+                }
+            });
+
+            const btnInc = document.getElementById('btnIncense');
+            btnInc.textContent = '🕯️ Đã thắp hương';
+            btnInc.classList.add('lit');
+        }
+
+        function drawRouteToSelected() {
+            if (!selectedGraveObj) return;
+            clearRoute();
+
+            const gPos = selectedGraveObj.pos;
+            const pts = [
+                new THREE.Vector3(startPoint3D.x, 0.35, startPoint3D.z),
+                new THREE.Vector3(0, 0.35, startPoint3D.z),
+                new THREE.Vector3(0, 0.35, gPos.z + 1.3),
+                new THREE.Vector3(gPos.x, 0.35, gPos.z + 1.3)
+            ];
+
+            const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.08);
+            const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.22, 8, false);
+            const tubeMat = new THREE.MeshBasicMaterial({ color: 0x00A8FF });
+            const tube = new THREE.Mesh(tubeGeo, tubeMat);
+            routeGroup.add(tube);
+
+            const sideDir = gPos.x < 0 ? 'rẽ TRÁI' : 'rẽ PHẢI';
+            const guide = document.getElementById('guideBanner');
+            guide.innerHTML = `🧭 <strong>Chỉ đường từ bảng QR:</strong> Đi thẳng theo lối chính giữa → đến <strong>${selectedGraveObj.rowLabel}</strong> thì <strong>${sideDir}</strong> vào <strong>${selectedGraveObj.zoneLabel}</strong> → đi tới <strong>Mộ số ${selectedGraveObj.data.grave_number}</strong>.`;
+            guide.style.display = 'block';
+            document.getElementById('btn-clear-route').style.display = 'inline-flex';
+            closeSheet();
+
+            camAnim = {
+                fromPos: camera.position.clone(),
+                toPos: new THREE.Vector3(gPos.x * 0.4, 24, Math.max(startPoint3D.z, gPos.z) + 12),
+                fromLook: controls.target.clone(),
+                toLook: new THREE.Vector3(gPos.x * 0.5, 0, (startPoint3D.z + gPos.z) / 2),
+                t: 0
+            };
+        }
+
+        function clearRoute() {
+            while (routeGroup.children.length) routeGroup.remove(routeGroup.children[0]);
+            document.getElementById('guideBanner').style.display = 'none';
+            document.getElementById('btn-clear-route').style.display = 'none';
+        }
+
+        function resetOverview() {
+            closeSheet();
+            const isPhu = activeNT === 'nt_hoa_phu';
+            camAnim = {
+                fromPos: camera.position.clone(),
+                toPos: new THREE.Vector3(0, isPhu ? 26 : 42, isPhu ? 36 : 56),
+                fromLook: controls.target.clone(),
+                toLook: new THREE.Vector3(0, 0, isPhu ? 4 : 6),
+                t: 0
+            };
+        }
+
+        function closeSheet() {
+            document.getElementById('bottomSheet').classList.remove('open');
+        }
+
+        function switchCemetery(ntId) {
+            activeNT = ntId;
+            document.getElementById('btn-phu').classList.toggle('nt-active', ntId === 'nt_hoa_phu');
+            document.getElementById('btn-phong').classList.toggle('nt-active', ntId === 'nt_hoa_phong');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchDropdown').style.display = 'none';
+            buildCemetery3D();
+            if (isListMode) renderListView();
+        }
+
+        function toggleListView() {
+            isListMode = !isListMode;
+            document.getElementById('listOverlay').style.display = isListMode ? 'block' : 'none';
+            document.getElementById('btn-toggle-mode').textContent = isListMode ? '🗺️ Xem Sơ đồ 3D' : '📋 Danh sách';
+            if (isListMode) renderListView();
+        }
+
+        function renderListView() {
+            const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+            const grid = document.getElementById('listGrid');
+            grid.innerHTML = '';
+            const items = allMartyrs.filter(m =>
+                m.cemetery_id === activeNT &&
+                (!kw || m.name.toLowerCase().includes(kw) || m.hometown.toLowerCase().includes(kw) || m.grave_number === kw)
+            );
+            items.slice(0, 150).forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'list-card';
+                card.innerHTML = `
+                    <h4>${m.name || 'Chưa rõ họ tên'}</h4>
+                    <p><strong>Mộ ${m.grave_number || '?'}</strong> · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''}</p>
+                    <p>Quê quán: ${m.hometown || 'Chưa cập nhật'}</p>
+                `;
+                card.onclick = () => {
+                    toggleListView();
+                    const foundMesh = graveMeshes.find(gm => gm.userData.graveObj.data.grave_number === m.grave_number && gm.userData.graveObj.data.name === m.name);
+                    if (foundMesh) focusGrave(foundMesh.userData.graveObj);
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        function onSearchInput() {
+            const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+            const dd = document.getElementById('searchDropdown');
+            if (isListMode) { renderListView(); dd.style.display = 'none'; return; }
+            if (!kw) { dd.style.display = 'none'; return; }
+
+            const matches = allMartyrs.filter(m =>
+                m.cemetery_id === activeNT &&
+                (m.name.toLowerCase().includes(kw) || m.hometown.toLowerCase().includes(kw) || m.grave_number === kw)
+            ).slice(0, 8);
+
+            if (!matches.length) { dd.style.display = 'none'; return; }
+            dd.innerHTML = matches.map(m => `
+                <div class="search-item" onclick="selectSearchResult('${m.grave_number}', '${m.name.replace(/'/g, "\\'")}')">
+                    <strong>${m.name}</strong>
+                    <span>Mộ ${m.grave_number} · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''} · ${m.hometown || ''}</span>
+                </div>
+            `).join('');
+            dd.style.display = 'block';
+        }
+
+        function selectSearchResult(gNum, gName) {
+            document.getElementById('searchDropdown').style.display = 'none';
+            const found = graveMeshes.find(gm =>
+                String(gm.userData.graveObj.data.grave_number) === String(gNum) &&
+                gm.userData.graveObj.data.name === gName
+            );
+            if (found) focusGrave(found.userData.graveObj);
+        }
+
+        function executeFirstSearch() {
+            const first = document.querySelector('.search-item');
+            if (first) first.click();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (camAnim) {
+                camAnim.t += 0.045;
+                const k = Math.min(camAnim.t, 1);
+                const ease = 1 - Math.pow(1 - k, 3);
+                camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+                controls.target.lerpVectors(camAnim.fromLook, camAnim.toLook, ease);
+                if (k >= 1) camAnim = null;
+            }
+            smokeParticles.forEach(p => {
+                p.position.y += 0.012;
+                p.material.opacity -= 0.004;
+                if (p.position.y > p.userData.baseY + 1.4) {
+                    p.position.y = p.userData.baseY;
+                    p.material.opacity = 0.55;
+                }
+            });
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // KHỞI CHẠY & TẢI GOOGLE SHEETS
+        initThree();
         Papa.parse(GOOGLE_SHEET_CSV_URL, {
             download: true,
             header: true,
             skipEmptyLines: true,
             complete: function(res) {
                 allMartyrs = res.data.map(item => {
-                    const cemeteryVal = item["cemetery_id"] || item["cemetery"] || item["Nghĩa trang"] || "";
-                    const isPhu = cemeteryVal.toLowerCase().includes("phú") || cemeteryVal.toLowerCase().includes("phu");
-
+                    const cem = item["cemetery_id"] || item["cemetery"] || item["Nghĩa trang"] || "";
+                    const isPhu = cem.toLowerCase().includes("phú") || cem.toLowerCase().includes("phu");
                     return {
                         cemetery_id: isPhu ? 'nt_hoa_phu' : 'nt_hoa_phong',
-                        name: item["name"] || item["Họ và tên liệt sĩ"] || item["Họ và tên"] || item["Họ tên"] || "",
-                        birth: item["birth"] || item["Ngày tháng năm sinh"] || item["Năm sinh"] || "",
-                        death: item["death"] || item["Ngày tháng năm hy sinh"] || item["Năm hy sinh"] || "",
-                        hometown: item["hometown"] || item["Nguyên quán"] || item["Quê quán"] || "",
-                        unit: item["unit"] || item["Chức vụ, đơn vị hy sinh"] || item["Đơn vị"] || item["Chức vụ"] || "",
+                        name: (item["name"] || item["Họ và tên liệt sĩ"] || item["Họ và tên"] || item["Họ tên"] || "").trim(),
+                        birth: (item["birth"] || item["Ngày tháng năm sinh"] || item["Năm sinh"] || "").trim(),
+                        death: (item["death"] || item["Ngày tháng năm hy sinh"] || item["Năm hy sinh"] || "").trim(),
+                        hometown: (item["hometown"] || item["Nguyên quán"] || item["Quê quán"] || "").trim(),
+                        unit: (item["unit"] || item["Chức vụ, đơn vị hy sinh"] || item["Đơn vị"] || "").trim(),
                         grave_number: String(item["grave_number"] || item["Số mộ"] || item["Số Mộ"] || "").replace('.0', '').trim(),
                         row: String(item["row"] || item["Hàng mộ"] || item["Hàng"] || "").replace('.0', '').trim(),
-                        zone: item["zone"] || item["Khu mộ"] || item["Khu"] || "",
-                        story: item["story"] || item["Câu chuyện lịch sử"] || item["Chiến công"] || "",
-                        note: item["note"] || item["Ghi chú"] || ""
+                        zone: (item["zone"] || item["Khu mộ"] || item["Khu"] || "").trim(),
+                        story: (item["story"] || item["Câu chuyện lịch sử"] || item["Chiến công"] || "").trim(),
+                        note: (item["note"] || item["Ghi chú"] || "").trim()
                     };
                 });
-                renderView();
+                document.getElementById('loadingBadge').style.display = 'none';
+                buildCemetery3D();
             },
             error: function() {
-                document.getElementById("statLabel").innerHTML = "<span style='color:red;'>Không thể tải Google Sheets. Vui lòng kiểm tra liên kết chia sẻ.</span>";
+                document.getElementById('loadingBadge').textContent = 'Lỗi kết nối Google Sheets. Vui lòng kiểm tra lại link CSV.';
             }
         });
-
-        function changeNT(ntId) {
-            activeNT = ntId;
-            document.getElementById("card-phu").classList.toggle("active", ntId === 'nt_hoa_phu');
-            document.getElementById("card-phong").classList.toggle("active", ntId === 'nt_hoa_phong');
-            document.getElementById("searchInput").value = "";
-            document.getElementById("detailZoomSection").style.display = "none";
-            renderView();
-        }
-
-        function switchDisplayMode(mode) {
-            currentMode = mode;
-            document.getElementById("btn-view-map").classList.toggle("active", mode === 'map');
-            document.getElementById("btn-view-list").classList.toggle("active", mode === 'list');
-            document.getElementById("overviewMapWrapper").style.display = mode === 'map' ? 'block' : 'none';
-            document.getElementById("listWrapper").style.display = mode === 'list' ? 'grid' : 'none';
-        }
-
-        function getFilteredData() {
-            const kw = document.getElementById("searchInput").value.toLowerCase().trim();
-            return allMartyrs.filter(d => {
-                if (d.cemetery_id !== activeNT) return false;
-                if (!kw) return true;
-                return d.name.toLowerCase().includes(kw) ||
-                       (d.hometown && d.hometown.toLowerCase().includes(kw)) ||
-                       (d.grave_number && d.grave_number.includes(kw));
-            });
-        }
-
-        function handleSearch() {
-            const kw = document.getElementById("searchInput").value.toLowerCase().trim();
-            if (kw) {
-                const matched = allMartyrs.find(d => 
-                    d.cemetery_id === activeNT &&
-                    (d.name.toLowerCase().includes(kw) || (d.hometown && d.hometown.toLowerCase().includes(kw)) || (d.grave_number && d.grave_number === kw))
-                );
-                if (matched) {
-                    if (activeNT === 'nt_hoa_phu') {
-                        for (let rName in phuRowsMap) {
-                            if (phuRowsMap[rName].includes(parseInt(matched.grave_number))) {
-                                openDetailSection(rName, phuRowsMap[rName]);
-                                break;
-                            }
-                        }
-                    } else {
-                        const zoneName = matched.zone || 'Khu A';
-                        const rowH = matched.row ? `Hàng ${matched.row}` : 'Hàng 1';
-                        openDetailSection(`${zoneName} - ${rowH}`, getHòaPhongRowItems(zoneName, parseInt(matched.row || 1)));
-                    }
-                }
-            }
-            renderView();
-        }
-
-        function renderView() {
-            const filtered = getFilteredData();
-            document.getElementById("statLabel").innerHTML = `Hiển thị <strong>${filtered.length}</strong> phần mộ (Dữ liệu đồng bộ trực tuyến)`;
-            
-            if (currentMode === 'map') {
-                renderOverviewMap();
-            } else {
-                renderList(filtered);
-            }
-        }
-
-        function renderOverviewMap() {
-            const board = document.getElementById("boardContent");
-            board.innerHTML = "";
-            const ntItems = allMartyrs.filter(d => d.cemetery_id === activeNT);
-
-            if (activeNT === 'nt_hoa_phu') {
-                board.innerHTML = `
-                    <div class="board-title">SƠ ĐỒ KHÁI QUÁT - NTLS XÃ HÒA PHÚ (147 MỘ)</div>
-                    <div class="center-monument-node" style="margin: 0 auto 20px;">
-                        <h4>⭐ ĐÀI TƯỞNG NIỆM</h4>
-                        <p>Khuôn viên trung tâm</p>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;" id="phuBlocksGrid"></div>
-                    <div class="board-gate">🚪 CỔNG VÀO NGHĨA TRANG</div>
-                `;
-
-                const grid = document.getElementById("phuBlocksGrid");
-                Object.keys(phuRowsMap).forEach(rName => {
-                    const count = phuRowsMap[rName].length;
-                    const card = document.createElement("div");
-                    card.className = "block-item-card";
-                    card.innerHTML = `<h5>🏛️ ${rName}</h5><p>${count} phần mộ</p>`;
-                    card.onclick = () => openDetailSection(rName, phuRowsMap[rName]);
-                    grid.appendChild(card);
-                });
-            } else {
-                // SƠ ĐỒ KHÁI QUÁT HÒA PHONG (934 MỘ)
-                board.innerHTML = `
-                    <div class="board-title">SƠ ĐỒ KHÁI QUÁT - NTLS XÃ HÒA PHONG (934 MỘ)</div>
-                    <div class="overview-grid-layout">
-                        <div class="block-cluster" id="clusterA">
-                            <h4 style="color:#991b1b; margin-bottom:5px;">CÁNH TRÁI: KHU A</h4>
-                        </div>
-                        <div class="center-monument-node">
-                            <h4>⭐ ĐÀI TƯỞNG NIỆM</h4>
-                            <p>Sân hành lễ trung tâm</p>
-                        </div>
-                        <div class="block-cluster" id="clusterB">
-                            <h4 style="color:#991b1b; margin-bottom:5px;">CÁNH PHẢI: KHU B</h4>
-                        </div>
-                    </div>
-                    <div class="board-gate">🚪 CỔNG VÀO NGHĨA TRANG & BIA GHI DANH</div>
-                `;
-
-                const clusterA = document.getElementById("clusterA");
-                const clusterB = document.getElementById("clusterB");
-
-                // Gom các hàng thành các cụm Block cho dễ bấm
-                [ {label: "Phía Sau Đài (H1 - H10)", start: 1, end: 10}, {label: "Phía Trước Đài (H11 - H23)", start: 11, end: 23} ].forEach(sec => {
-                    const cardA = document.createElement("div");
-                    cardA.className = "block-item-card";
-                    cardA.innerHTML = `<h5>🏛️ ${sec.label}</h5><p>Khu A (Hàng ${sec.start} đến ${sec.end})</p>`;
-                    cardA.onclick = () => openSegmentDetail('Khu A', sec.start, sec.end, sec.label);
-                    clusterA.appendChild(cardA);
-
-                    const cardB = document.createElement("div");
-                    cardB.className = "block-item-card";
-                    cardB.innerHTML = `<h5>🏛️ ${sec.label}</h5><p>Khu B (Hàng ${sec.start} đến ${sec.end})</p>`;
-                    cardB.onclick = () => openSegmentDetail('Khu B', sec.start, sec.end, sec.label);
-                    clusterB.appendChild(cardB);
-                });
-            }
-        }
-
-        function getHòaPhongRowItems(zoneName, rowNum) {
-            const ntItems = allMartyrs.filter(d => d.cemetery_id === 'nt_hoa_phong' && d.zone === zoneName);
-            return ntItems.filter(d => parseInt(d.row) === rowNum);
-        }
-
-        function openDetailSection(titleText, itemsOrNums) {
-            const section = document.getElementById("detailZoomSection");
-            const titleEl = document.getElementById("zoomSectionTitle");
-            const gridEl = document.getElementById("zoomGravesGrid");
-            
-            titleEl.textContent = `Chi tiết: ${titleText}`;
-            gridEl.innerHTML = "";
-            section.style.display = "block";
-            section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            const ntItems = allMartyrs.filter(d => d.cemetery_id === activeNT);
-            const kw = document.getElementById("searchInput").value.trim();
-            const matchedSet = new Set(getFilteredData().map(d => String(d.grave_number)));
-
-            itemsOrNums.forEach(entry => {
-                let item, num;
-                if (typeof entry === 'object') {
-                    item = entry;
-                    num = item.grave_number;
-                } else {
-                    num = entry;
-                    const numStr = String(num);
-                    item = ntItems.find(d => String(d.grave_number) === numStr);
-                }
-
-                const box = document.createElement("div");
-                const isKnown = item && item.name && !item.name.toLowerCase().includes("chưa");
-                const isHighlight = kw && matchedSet.has(String(num));
-
-                box.className = `large-grave-box ${isKnown ? 'known' : 'unknown'} ${isHighlight ? 'highlight' : ''}`;
-                box.innerHTML = `
-                    <div class="grave-num-text">Mộ ${num}</div>
-                    <div class="grave-name-sub" title="${item ? item.name : ''}">${item && item.name ? (isKnown ? item.name : "Chưa rõ") : "Chưa rõ"}</div>
-                `;
-                box.onclick = () => showPopup(item || { grave_number: num, name: "Mộ liệt sĩ chưa xác định được thông tin" });
-                gridEl.appendChild(box);
-            });
-        }
-
-        function openSegmentDetail(zoneName, startH, endH, segmentLabel) {
-            const ntItems = allMartyrs.filter(d => d.cemetery_id === 'nt_hoa_phong' && d.zone === zoneName);
-            const segmentItems = ntItems.filter(d => {
-                const r = parseInt(d.row);
-                return r >= startH && r <= endH;
-            });
-            openDetailSection(`${zoneName} - ${segmentLabel}`, segmentItems);
-        }
-
-        function closeZoomSection() {
-            document.getElementById("detailZoomSection").style.display = "none";
-        }
-
-        function renderList(filtered) {
-            const container = document.getElementById("listWrapper");
-            container.innerHTML = "";
-            filtered.forEach(item => {
-                const card = document.createElement("div");
-                card.className = "item-card";
-                
-                let storySnippet = item.story || item.note;
-                let storyHtml = storySnippet ? `<div class="story-badge">📜 <strong>Ký ức / Chiến công:</strong> ${storySnippet}</div>` : "";
-
-                card.innerHTML = `
-                    <div class="item-card-name">${item.name}</div>
-                    <div style="font-size: 0.9rem; color: #475569; line-height: 1.55;">
-                        <p style="margin:4px 0"><strong>Năm sinh:</strong> ${item.birth || 'Chưa rõ'} — <strong>Hy sinh:</strong> ${item.death || 'Chưa rõ'}</p>
-                        <p style="margin:4px 0"><strong>Quê quán:</strong> ${item.hometown || 'Chưa rõ'}</p>
-                        <p style="margin:4px 0"><strong>Đơn vị:</strong> ${item.unit || 'Chưa rõ'}</p>
-                        <p style="margin:6px 0; color: #b91c1c; font-weight: bold;">📍 Mộ số: ${item.grave_number || 'Chưa rõ'} | Hàng: ${item.row || 'Chưa rõ'} ${item.zone ? '| ' + item.zone : ''}</p>
-                        ${storyHtml}
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function showPopup(item) {
-            document.getElementById("popName").textContent = item.name || "Mộ Liệt sĩ";
-            let noteHtml = item.note ? `<p style="margin: 6px 0; color: #d97706;"><strong>Thông tin quy tập / Di vật:</strong> ${item.note}</p>` : '';
-            
-            document.getElementById("popBody").innerHTML = `
-                <p style="margin: 6px 0;"><strong>Nghĩa trang:</strong> ${activeNT === 'nt_hoa_phu' ? 'Nghĩa trang Liệt sĩ Xã Hòa Phú' : 'Nghĩa trang Liệt sĩ Xã Hòa Phong'}</p>
-                <p style="margin: 6px 0;"><strong>Vị trí phần mộ:</strong> Mộ số <b>${item.grave_number || 'Chưa rõ'}</b> ${item.row ? '| Hàng ' + item.row : ''} ${item.zone ? '| ' + item.zone : ''}</p>
-                <hr style="margin: 10px 0; border: none; border-top: 1px solid #e2e8f0;">
-                <p style="margin: 6px 0;"><strong>Năm sinh:</strong> ${item.birth || 'Chưa có thông tin'}</p>
-                <p style="margin: 6px 0;"><strong>Năm hy sinh:</strong> ${item.death || 'Chưa có thông tin'}</p>
-                <p style="margin: 6px 0;"><strong>Quê quán:</strong> ${item.hometown || 'Chưa có thông tin'}</p>
-                <p style="margin: 6px 0;"><strong>Chức vụ, đơn vị:</strong> ${item.unit || 'Chưa có thông tin'}</p>
-                ${noteHtml}
-            `;
-
-            const storyContentEl = document.getElementById("popStoryContent");
-            if (item.story && item.story.trim() !== '') {
-                storyContentEl.textContent = item.story;
-            } else if (item.note && item.note.trim() !== '') {
-                storyContentEl.textContent = item.note;
-            } else {
-                storyContentEl.innerHTML = `<em>Đang tiếp tục sưu tầm và cập nhật các tư liệu lịch sử, kỷ vật chiến đấu của liệt sĩ từ hồ sơ Đảng bộ xã và gia đình thân nhân.</em>`;
-            }
-
-            document.getElementById("modalLayer").style.display = "flex";
-        }
-
-        function closePopup() {
-            document.getElementById("modalLayer").style.display = "none";
-        }
     </script>
 </body>
 </html>
