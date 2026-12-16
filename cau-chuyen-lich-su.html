@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ký ức & Câu chuyện Lịch sử – Xã Hòa Vang</title>
+    <title>Ký ức &amp; Câu chuyện Lịch sử – Xã Hòa Vang</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         :root {
@@ -22,31 +22,55 @@
             padding-bottom: 50px;
         }
 
-        /* HEADER BANNER TRỐNG ĐỒNG XANH LAM – VIỀN ĐỎ VÀNG */
+        /* HEADER TRỐNG ĐỒNG XANH LAM – KHUNG VIỀN ĐỎ VÀNG TRUYỀN THỐNG */
         .hero-header {
             position: relative;
-            background-color: #003B7A;
-            background-image:
-                linear-gradient(rgba(0, 42, 92, 0.28), rgba(0, 42, 92, 0.35)),
-                url('images/banner-lich-su.webp');
-            background-size: cover;
-            background-position: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #0054A8 0%, #003B7A 68%, #002855 100%);
             color: #fff;
-            padding: 26px 20px;
-            box-shadow: 0 4px 16px rgba(0, 45, 98, 0.28);
-            border-bottom: 3px solid #D97706;
+            padding: 12px;
+            box-shadow: 0 4px 16px rgba(0, 40, 85, 0.3);
         }
+        /* Khung viền kép đỏ thẫm - vàng kim bao trọn 4 cạnh */
+        .hero-frame {
+            position: relative;
+            border: 4px solid #991B1B;
+            outline: 1.5px solid #FACC15;
+            outline-offset: -7px;
+            padding: 20px 24px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.22'%3E%3Ccircle cx='180' cy='180' r='172' stroke-width='2'/%3E%3Ccircle cx='180' cy='180' r='162' stroke-width='1.2' stroke-dasharray='4 4'/%3E%3Ccircle cx='180' cy='180' r='145' stroke-width='2'/%3E%3Ccircle cx='180' cy='180' r='125' stroke-width='1.5' stroke-dasharray='8 4'/%3E%3Ccircle cx='180' cy='180' r='105' stroke-width='2'/%3E%3Ccircle cx='180' cy='180' r='82' stroke-width='1.2' stroke-dasharray='3 3'/%3E%3Ccircle cx='180' cy='180' r='64' stroke-width='2'/%3E%3Ccircle cx='180' cy='180' r='44' stroke-width='1.5'/%3E%3Cpolygon points='180,140 187,166 212,152 195,173 220,180 195,187 212,208 187,194 180,220 173,194 148,208 165,187 140,180 165,173 148,152 173,166' fill='%2360A5FA' fill-opacity='0.18' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: 350px 350px;
+        }
+        /* Hoa văn góc truyền thống */
+        .corner-ornament {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2 2 H36 V8 H8 V36 H2 Z' fill='%23991B1B' stroke='%23FACC15' stroke-width='1.5'/%3E%3Cpath d='M12 12 H28 V17 H17 V28 H12 Z' fill='%23FACC15'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        .c-tl { top: 4px; left: 4px; }
+        .c-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+        .c-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+        .c-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
         .header-inner {
+            position: relative;
+            z-index: 2;
             max-width: 1120px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 28px;
+            gap: 32px;
         }
         .header-logo {
-            width: 88px;
-            height: 88px;
+            width: 98px;
+            height: 98px;
             object-fit: contain;
             flex-shrink: 0;
             filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
@@ -54,19 +78,19 @@
         .header-center {
             text-align: center;
             flex: 1;
-            max-width: 740px;
+            max-width: 760px;
         }
         .header-org {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             font-weight: 800;
             letter-spacing: 0.6px;
             color: #FFFFFF;
             text-transform: uppercase;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
-            margin-bottom: 6px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+            margin-bottom: 5px;
         }
         .header-title {
-            font-size: 2rem;
+            font-size: 2.05rem;
             font-weight: 900;
             letter-spacing: 0.5px;
             line-height: 1.2;
@@ -74,37 +98,40 @@
             background: linear-gradient(180deg, #FFF7CC 0%, #FACC15 55%, #D97706 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
-            margin-bottom: 5px;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
+            margin-bottom: 4px;
         }
         .header-subtitle {
-            font-size: 1.18rem;
+            font-size: 1.2rem;
             font-weight: 800;
             letter-spacing: 0.4px;
             text-transform: uppercase;
             color: #FDBA74;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
             margin-bottom: 6px;
         }
         .header-slogan {
             font-size: 0.92rem;
             font-style: italic;
             color: #E0F2FE;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
         }
 
         /* TỐI ƯU HEADER TRÊN ĐIỆN THOẠI */
         @media (max-width: 720px) {
-            .hero-header {
-                padding: 18px 12px;
+            .hero-header { padding: 8px; }
+            .hero-frame {
+                padding: 14px 10px;
+                background-size: 240px 240px;
             }
+            .corner-ornament { width: 22px; height: 22px; }
             .header-inner {
                 flex-wrap: wrap;
-                gap: 10px 18px;
+                gap: 8px 18px;
             }
             .header-logo {
-                width: 58px;
-                height: 58px;
+                width: 62px;
+                height: 62px;
             }
             .header-center {
                 order: 3;
@@ -112,7 +139,7 @@
             }
             .header-org { font-size: 0.78rem; }
             .header-title { font-size: 1.35rem; }
-            .header-subtitle { font-size: 0.96rem; }
+            .header-subtitle { font-size: 0.95rem; }
             .header-slogan { font-size: 0.82rem; }
         }
 
@@ -336,15 +363,21 @@
 <body>
 
     <header class="hero-header">
-        <div class="header-inner">
-            <img src="images/logo-ccb.png" alt="Logo Hội Cựu chiến binh" class="header-logo" onerror="this.style.display='none'">
-            <div class="header-center">
-                <div class="header-org">HỘI CỰU CHIẾN BINH – ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</div>
-                <h1 class="header-title">KÝ ỨC &amp; CÂU CHUYỆN LỊCH SỬ</h1>
-                <div class="header-subtitle">HÒA VANG – DẤU SON MỘT THỜI HOA LỬA</div>
-                <p class="header-slogan">Tiếp lửa truyền thống – Tự hào quê hương Hòa Vang anh hùng</p>
+        <div class="hero-frame">
+            <span class="corner-ornament c-tl"></span>
+            <span class="corner-ornament c-tr"></span>
+            <span class="corner-ornament c-bl"></span>
+            <span class="corner-ornament c-br"></span>
+            <div class="header-inner">
+                <img src="images/logo-ccb.png" alt="Logo Hội Cựu chiến binh" class="header-logo">
+                <div class="header-center">
+                    <div class="header-org">HỘI CỰU CHIẾN BINH – ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</div>
+                    <h1 class="header-title">KÝ ỨC &amp; CÂU CHUYỆN LỊCH SỬ</h1>
+                    <div class="header-subtitle">HÒA VANG – DẤU SON MỘT THỜI HOA LỬA</div>
+                    <p class="header-slogan">Tiếp lửa truyền thống – Tự hào quê hương Hòa Vang anh hùng</p>
+                </div>
+                <img src="images/logo-doan.png" alt="Logo Đoàn TNCS Hồ Chí Minh" class="header-logo">
             </div>
-            <img src="images/logo-doan.png" alt="Logo Đoàn TNCS Hồ Chí Minh" class="header-logo" onerror="this.style.display='none'">
         </div>
     </header>
 
@@ -379,7 +412,6 @@
     </div>
 
     <script>
-        // LINK CSV GOOGLE SHEETS CÂU CHUYỆN LỊCH SỬ XÃ HÒA VANG (81 BÀI)
         const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvy0pxLVMSy8kNVanNlbGdcMRgVHCvE42bvnzcXxtYMkKuG-g32QQgX-f4iJUNE0R96zGaZfK8qUn4/pub?gid=1593109928&single=true&output=csv";
 
         const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80";
