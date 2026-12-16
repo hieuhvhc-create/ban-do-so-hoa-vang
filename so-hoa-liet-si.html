@@ -507,6 +507,14 @@
             [139,140,141,142,143,144,145,146,147]
         ];
 
+        // Cao độ từng tầng địa hình NTLS Hòa Phong (từ sân cổng y=0 lên tới khu trên y=2.4)
+        function getHoaPhongGroundY(z) {
+            if (z > 46.5) return 0.0;
+            if (z > 26.5) return 0.8;
+            if (z > 11.5) return 1.6;
+            return 2.4;
+        }
+
         // Tạo bản đồ tọa độ chuẩn 1:1 cho toàn bộ 934 mộ NTLS Hòa Phong theo sơ đồ thực địa
         function buildHoaPhongLayoutMap() {
             const map = new Map();
@@ -531,13 +539,12 @@
             ];
 
             upperRows.forEach((spec, idx) => {
-                const z = -34 + idx * STEP_Z; // Hàng 1 ở z=-34, Hàng 13 ở z=+7.4
+                const z = -34 + idx * STEP_Z;
                 const aNums = [];
                 for (let n = spec.a1; spec.ad > 0 ? n <= spec.a2 : n >= spec.a2; n += spec.ad) aNums.push(n);
                 const bNums = [];
                 for (let n = spec.b1; spec.bd > 0 ? n <= spec.b2 : n >= spec.b2; n += spec.bd) bNums.push(n);
 
-                // Lô A đặt bên trái sân trung tâm (mép trong tại x = -13.5)
                 aNums.forEach((num, cIdx) => {
                     const distFromInner = (aNums.length - 1) - cIdx;
                     const x = -13.5 - distFromInner * STEP_X;
@@ -551,7 +558,6 @@
                     });
                 });
 
-                // Lô B đặt bên phải sân trung tâm (mép trong tại x = +13.5)
                 bNums.forEach((num, cIdx) => {
                     const x = 13.5 + cIdx * STEP_X;
                     map.set(num, {
@@ -565,13 +571,11 @@
                 });
             });
 
-            // 2. Khu dưới (Hàng 14 -> Hàng 20 + Hàng cuối): Chia 4 cụm (Lô A ngoài, Lô A trong, Lô B trong, Lô B ngoài)
-            // Ngăn cách bởi Bậc thang đi lên & Hàng cây xanh (giữa Hàng 13-14 và Hàng 16-17)
+            // 2. Khu dưới (Hàng 14 -> Hàng 20 + Hàng 21): Chia 4 cụm theo bậc cấp
             const lowerRows = [
                 { r: 14, z: 15.8, a1: 257, a2: 227, ad: -1, aSplit: 15, b1: 731, b2: 701, bd: -1, bSplit: 16 },
                 { r: 15, z: 19.3, a1: 258, a2: 290, ad:  1, aSplit: 16, b1: 732, b2: 764, bd:  1, bSplit: 17 },
                 { r: 16, z: 22.8, a1: 321, a2: 291, ad: -1, aSplit: 15, b1: 795, b2: 765, bd: -1, bSplit: 16 },
-                // Bậc thang đi lên giữa Hàng 16 và Hàng 17 tại z = 26.3
                 { r: 17, z: 29.8, a1: 322, a2: 354, ad:  1, aSplit: 16, b1: 796, b2: 828, bd:  1, bSplit: 17 },
                 { r: 18, z: 33.3, a1: 385, a2: 355, ad: -1, aSplit: 15, b1: 859, b2: 829, bd: -1, bSplit: 16 },
                 { r: 19, z: 36.8, a1: 386, a2: 418, ad:  1, aSplit: 16, b1: 860, b2: 892, bd:  1, bSplit: 17 },
@@ -584,7 +588,6 @@
                 const bNums = [];
                 for (let n = spec.b1; spec.bd > 0 ? n <= spec.b2 : n >= spec.b2; n += spec.bd) bNums.push(n);
 
-                // Lô A: [0..aSplit-1] là Lô A ngoài, [aSplit..end] là Lô A trong (cách lối đi dọc 2.4m)
                 aNums.forEach((num, idx) => {
                     const isOuter = idx < spec.aSplit;
                     let x;
@@ -608,7 +611,6 @@
                     });
                 });
 
-                // Lô B: [0..bSplit-1] là Lô B trong, [bSplit..end] là Lô B ngoài (cách lối đi dọc 2.4m)
                 bNums.forEach((num, idx) => {
                     const isInner = idx < spec.bSplit;
                     let x;
@@ -630,7 +632,6 @@
                 });
             });
 
-            // Hàng cuối cùng gần Lối vào (mộ 450..474 của Lô A và 924..934 của Lô B)
             const zLast = 44.2;
             for (let i = 0; i < 25; i++) {
                 const num = 450 + i;
@@ -776,14 +777,14 @@
         }
 
         // ============================================================
-        // KHÔNG GIAN 3D THREE.JS
+        // KHÔNG GIAN 3D THREE.JS (DỰNG KIẾN TRÚC BẬC CẤP & CỔNG TAM QUAN)
         // ============================================================
         let scene, camera, renderer, controls;
         let worldGroup = new THREE.Group();
         let routeGroup = new THREE.Group();
         let smokeParticles = [];
         let graveMeshes = [];
-        let startPoint3D = new THREE.Vector3(0, 0.3, 28);
+        let startPoint3D = new THREE.Vector3(0, 0.3, 54);
         let camAnim = null;
 
         let unknownTexture = null;
@@ -842,21 +843,28 @@
             return tex;
         }
 
-        function createSignboardTexture(text, bgColor = '#991B1B', textColor = '#FACC15') {
+        function createSignboardTexture(line1, line2 = '', bgColor = '#7F1D1D', textColor = '#FACC15') {
             const canvas = document.createElement('canvas');
-            canvas.width = 256;
-            canvas.height = 96;
+            canvas.width = 512;
+            canvas.height = 160;
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = bgColor;
-            ctx.fillRect(0, 0, 256, 96);
+            ctx.fillRect(0, 0, 512, 160);
             ctx.strokeStyle = textColor;
-            ctx.lineWidth = 6;
-            ctx.strokeRect(4, 4, 248, 88);
+            ctx.lineWidth = 8;
+            ctx.strokeRect(6, 6, 500, 148);
             ctx.fillStyle = textColor;
-            ctx.font = 'bold 26px Arial';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(text, 128, 48);
+            if (line2) {
+                ctx.font = 'bold 26px Arial';
+                ctx.fillText(line1, 256, 56);
+                ctx.font = 'bold 34px Arial';
+                ctx.fillText(line2, 256, 108);
+            } else {
+                ctx.font = 'bold 36px Arial';
+                ctx.fillText(line1, 256, 80);
+            }
             return new THREE.CanvasTexture(canvas);
         }
 
@@ -864,9 +872,9 @@
             const wrap = document.getElementById('canvas-wrap');
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0xD8E6F3);
-            scene.fog = new THREE.Fog(0xD8E6F3, 75, 220);
+            scene.fog = new THREE.Fog(0xD8E6F3, 85, 240);
 
-            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 360);
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 380);
             camera.position.set(0, 26, 38);
 
             renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -878,12 +886,12 @@
             controls.enableDamping = true;
             controls.maxPolarAngle = Math.PI / 2 - 0.06;
             controls.minDistance = 4;
-            controls.maxDistance = 135;
+            controls.maxDistance = 145;
 
-            const amb = new THREE.AmbientLight(0xffffff, 0.82);
+            const amb = new THREE.AmbientLight(0xffffff, 0.84);
             scene.add(amb);
             const dir = new THREE.DirectionalLight(0xFFFBEB, 0.65);
-            dir.position.set(30, 55, 35);
+            dir.position.set(35, 65, 45);
             scene.add(dir);
 
             scene.add(worldGroup);
@@ -916,106 +924,261 @@
             animate();
         }
 
-        // Các hàm tạo tiểu cảnh cây xanh, chậu hoa, bậc thang, tháp chuông, bia ghi danh
-        const treeMats = {
+        // Vật liệu kiến trúc & tiểu cảnh
+        const archMats = {
             trunk: new THREE.MeshLambertMaterial({ color: 0x6D4C41 }),
-            dark: new THREE.MeshLambertMaterial({ color: 0x2E7D32 }),
-            light: new THREE.MeshLambertMaterial({ color: 0x43A047 }),
+            darkLeaf: new THREE.MeshLambertMaterial({ color: 0x1B5E20 }),
+            lightLeaf: new THREE.MeshLambertMaterial({ color: 0x2E7D32 }),
             bush: new THREE.MeshLambertMaterial({ color: 0x388E3C }),
             flower: new THREE.MeshLambertMaterial({ color: 0xFACC15 }),
             pot: new THREE.MeshLambertMaterial({ color: 0xE2E8F0 }),
-            step: new THREE.MeshLambertMaterial({ color: 0xF1F5F9 })
+            redCarpet: new THREE.MeshLambertMaterial({ color: 0x991B1B }),
+            terraceSoil: new THREE.MeshLambertMaterial({ color: 0x2E5A36 }),
+            terraceSide: new THREE.MeshLambertMaterial({ color: 0x5D4037 }),
+            plazaFloor: new THREE.MeshLambertMaterial({ color: 0x9E8C7A }),
+            wallCream: new THREE.MeshLambertMaterial({ color: 0xE7DEC8 }),
+            wallCap: new THREE.MeshLambertMaterial({ color: 0x991B1B }),
+            roofTile: new THREE.MeshLambertMaterial({ color: 0x7F1D1D }),
+            goldTrim: new THREE.MeshLambertMaterial({ color: 0xD97706 }),
+            woodPillar: new THREE.MeshLambertMaterial({ color: 0x78350F }),
+            stoneWhite: new THREE.MeshLambertMaterial({ color: 0xF8FAFC })
         };
 
-        function addTree(x, z, scale = 1) {
+        function addTree(x, y, z, scale = 1) {
             const tree = new THREE.Group();
-            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.24 * scale, 1.4 * scale, 7), treeMats.trunk);
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.24 * scale, 1.4 * scale, 7), archMats.trunk);
             trunk.position.y = 0.7 * scale;
             tree.add(trunk);
 
-            const c1 = new THREE.Mesh(new THREE.ConeGeometry(1.15 * scale, 2.2 * scale, 8), treeMats.dark);
+            const c1 = new THREE.Mesh(new THREE.ConeGeometry(1.15 * scale, 2.2 * scale, 8), archMats.darkLeaf);
             c1.position.y = 2.2 * scale;
             tree.add(c1);
 
-            const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.9 * scale, 8), treeMats.light);
+            const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.9 * scale, 8), archMats.lightLeaf);
             c2.position.y = 3.4 * scale;
             tree.add(c2);
 
-            tree.position.set(x, 0, z);
+            tree.position.set(x, y, z);
             worldGroup.add(tree);
         }
 
-        function addFlowerPot(x, z, size = 1.4) {
-            const pot = new THREE.Mesh(new THREE.BoxGeometry(size, 0.4, size), treeMats.pot);
-            pot.position.set(x, 0.2, z);
+        function addFlowerPot(x, y, z, size = 1.35) {
+            const pot = new THREE.Mesh(new THREE.BoxGeometry(size, 0.4, size), archMats.pot);
+            pot.position.set(x, y + 0.2, z);
             worldGroup.add(pot);
 
-            const bush = new THREE.Mesh(new THREE.BoxGeometry(size * 0.82, 0.32, size * 0.82), treeMats.bush);
-            bush.position.set(x, 0.48, z);
+            const bush = new THREE.Mesh(new THREE.BoxGeometry(size * 0.82, 0.32, size * 0.82), archMats.bush);
+            bush.position.set(x, y + 0.48, z);
             worldGroup.add(bush);
 
-            const flower = new THREE.Mesh(new THREE.DodecahedronGeometry(size * 0.22, 0), treeMats.flower);
-            flower.position.set(x, 0.78, z);
+            const flower = new THREE.Mesh(new THREE.DodecahedronGeometry(size * 0.22, 0), archMats.flower);
+            flower.position.set(x, y + 0.78, z);
             worldGroup.add(flower);
         }
 
-        function addStaircase(x, z, width = 6.5) {
-            for (let i = 0; i < 3; i++) {
+        // Bậc thang thảm đỏ nối liền giữa hai cao độ y1 -> y2
+        function addRedStaircase(x, z, y1, y2, width = 5.4, steps = 4) {
+            const dy = (y2 - y1) / steps;
+            const stepDepth = 0.75;
+            for (let i = 0; i < steps; i++) {
+                const h = dy * (i + 1);
                 const step = new THREE.Mesh(
-                    new THREE.BoxGeometry(width, 0.16, 0.95),
-                    treeMats.step
+                    new THREE.BoxGeometry(width, h, stepDepth),
+                    archMats.redCarpet
                 );
-                step.position.set(x, 0.08 + i * 0.12, z + (1 - i) * 0.85);
+                step.position.set(x, y1 + h / 2, z + (steps / 2 - i - 0.5) * stepDepth);
                 worldGroup.add(step);
             }
         }
 
-        function addBellTower(x, z) {
-            const tower = new THREE.Group();
-            const base = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.7, 4.6), new THREE.MeshLambertMaterial({ color: 0x94A3B8 }));
-            base.position.y = 0.35;
-            tower.add(base);
-
-            const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.8, 3.2), new THREE.MeshLambertMaterial({ color: 0xFEF3C7 }));
-            body.position.y = 3.1;
-            tower.add(body);
-
-            const roof1 = new THREE.Mesh(new THREE.ConeGeometry(3.4, 2.0, 4), new THREE.MeshLambertMaterial({ color: 0x991B1B }));
-            roof1.rotation.y = Math.PI / 4;
-            roof1.position.y = 6.4;
-            tower.add(roof1);
-
-            const roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.7, 4), new THREE.MeshLambertMaterial({ color: 0xB91C1C }));
-            roof2.rotation.y = Math.PI / 4;
-            roof2.position.y = 7.9;
-            tower.add(roof2);
-
-            const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 1.1, 12), new THREE.MeshLambertMaterial({ color: 0xD97706 }));
-            bell.position.y = 3.2;
-            tower.add(bell);
-
-            tower.position.set(x, 0, z);
-            worldGroup.add(tower);
-        }
-
-        function addRollStele(x, z, label) {
+        // Nhà bia ghi danh có mái che ngói đỏ 2 tầng & cây xanh hai bên (như ảnh mẫu)
+        function addStelePavilion(x, z, label) {
             const grp = new THREE.Group();
-            const plinth = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.6, 1.8), new THREE.MeshLambertMaterial({ color: 0x94A3B8 }));
-            plinth.position.y = 0.3;
-            grp.add(plinth);
 
-            const tex = createSignboardTexture(label);
-            const sideMat = new THREE.MeshLambertMaterial({ color: 0x991B1B });
+            // Nền đá tam cấp
+            const base1 = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.25, 4.6), archMats.wallCream);
+            base1.position.y = 0.125;
+            grp.add(base1);
+
+            const base2 = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.25, 3.8), archMats.stoneWhite);
+            base2.position.y = 0.375;
+            grp.add(base2);
+
+            // 4 cột trụ
+            [[-2.2, -1.3], [2.2, -1.3], [-2.2, 1.3], [2.2, 1.3]].forEach(([px, pz]) => {
+                const col = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 3.2, 10), archMats.woodPillar);
+                col.position.set(px, 2.0, pz);
+                grp.add(col);
+            });
+
+            // Tấm bia ghi danh ở giữa
+            const tex = createSignboardTexture(label, 'LIỆT SĨ XÃ HÒA PHONG', '#7F1D1D', '#FACC15');
             const frontMat = new THREE.MeshLambertMaterial({ map: tex });
-            const board = new THREE.Mesh(
-                new THREE.BoxGeometry(6.2, 2.5, 0.45),
-                [sideMat, sideMat, sideMat, sideMat, frontMat, sideMat]
+            const stele = new THREE.Mesh(
+                new THREE.BoxGeometry(3.4, 2.2, 0.35),
+                [archMats.roofTile, archMats.roofTile, archMats.roofTile, archMats.roofTile, frontMat, frontMat]
             );
-            board.position.y = 1.85;
-            grp.add(board);
+            stele.position.y = 1.65;
+            grp.add(stele);
+
+            // Mái ngói đỏ 2 tầng viền vàng
+            const roof1 = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.45, 4.8), archMats.roofTile);
+            roof1.position.y = 3.7;
+            grp.add(roof1);
+            const trim1 = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.12, 5.0), archMats.goldTrim);
+            trim1.position.y = 3.48;
+            grp.add(trim1);
+
+            const roof2 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.55, 3.0), archMats.roofTile);
+            roof2.position.y = 4.2;
+            grp.add(roof2);
+            const ridge = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.16, 0.3), archMats.goldTrim);
+            ridge.position.y = 4.52;
+            grp.add(ridge);
 
             grp.position.set(x, 0, z);
             worldGroup.add(grp);
+
+            // Cây xanh trang trí cạnh nhà bia
+            addTree(x - 4.3, 0, z + 1.4, 1.05);
+            addTree(x + 4.3, 0, z - 1.4, 1.05);
+        }
+
+        // Cổng tam quan truyền thống ở lối vào
+        function addTripleGate(x, z) {
+            const gate = new THREE.Group();
+
+            // 4 trụ cổng chính & phụ
+            [[-4.8, 3.8], [-2.5, 5.2], [2.5, 5.2], [4.8, 3.8]].forEach(([px, ph]) => {
+                const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.75, ph, 0.75), archMats.roofTile);
+                pillar.position.set(px, ph / 2, 0);
+                gate.add(pillar);
+
+                const band = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.25, 0.85), archMats.goldTrim);
+                band.position.set(px, ph - 0.5, 0);
+                gate.add(band);
+            });
+
+            // Hoành phi đề chữ "NGHĨA TRANG LIỆT SĨ XÃ HÒA PHONG"
+            const signTex = createSignboardTexture('NGHĨA TRANG LIỆT SĨ', 'XÃ HÒA PHONG', '#7F1D1D', '#FACC15');
+            const signMat = new THREE.MeshLambertMaterial({ map: signTex });
+            const lintel = new THREE.Mesh(
+                new THREE.BoxGeometry(4.6, 1.35, 0.65),
+                [archMats.roofTile, archMats.roofTile, archMats.roofTile, archMats.roofTile, signMat, signMat]
+            );
+            lintel.position.set(0, 4.4, 0);
+            gate.add(lintel);
+
+            // Mái ngói cổng chính ở giữa
+            const mainRoof = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.45, 1.8), archMats.roofTile);
+            mainRoof.position.set(0, 5.3, 0);
+            gate.add(mainRoof);
+            const mainTrim = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.14, 1.95), archMats.goldTrim);
+            mainTrim.position.set(0, 5.08, 0);
+            gate.add(mainTrim);
+
+            // Mái ngói 2 cổng phụ trái – phải
+            [-3.65, 3.65].forEach(sx => {
+                const subRoof = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.38, 1.4), archMats.roofTile);
+                subRoof.position.set(sx, 3.9, 0);
+                gate.add(subRoof);
+                const subTrim = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.12, 1.52), archMats.goldTrim);
+                subTrim.position.set(sx, 3.7, 0);
+                gate.add(subTrim);
+            });
+
+            gate.position.set(x, 0, z);
+            worldGroup.add(gate);
+        }
+
+        // Tháp chuông 2 tầng mái đỏ
+        function addBellTower(x, y, z) {
+            const tower = new THREE.Group();
+            const base = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.6, 4.4), archMats.wallCream);
+            base.position.y = 0.3;
+            tower.add(base);
+
+            const body = new THREE.Mesh(new THREE.BoxGeometry(3.0, 4.2, 3.0), new THREE.MeshLambertMaterial({ color: 0xFEF3C7 }));
+            body.position.y = 2.7;
+            tower.add(body);
+
+            const roof1 = new THREE.Mesh(new THREE.ConeGeometry(3.3, 1.8, 4), archMats.roofTile);
+            roof1.rotation.y = Math.PI / 4;
+            roof1.position.y = 5.6;
+            tower.add(roof1);
+
+            const roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.2, 1.5, 4), archMats.roofTile);
+            roof2.rotation.y = Math.PI / 4;
+            roof2.position.y = 7.0;
+            tower.add(roof2);
+
+            const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.6, 1.0, 12), archMats.goldTrim);
+            bell.position.y = 2.8;
+            tower.add(bell);
+
+            tower.position.set(x, y, z);
+            worldGroup.add(tower);
+        }
+
+        // Tường rào trụ cột bao quanh toàn bộ khuôn viên
+        function buildPerimeterWall() {
+            const minX = -62, maxX = 62, minZ = -41, maxZ = 60;
+            const postSpacing = 8;
+
+            // Tường hậu phía trên (y nền = 2.4)
+            const backLen = maxX - minX;
+            const backWall = new THREE.Mesh(new THREE.BoxGeometry(backLen, 2.2, 0.5), archMats.wallCream);
+            backWall.position.set(0, 2.4 + 1.1, minZ);
+            worldGroup.add(backWall);
+            const backCap = new THREE.Mesh(new THREE.BoxGeometry(backLen + 0.4, 0.25, 0.7), archMats.wallCap);
+            backCap.position.set(0, 2.4 + 2.25, minZ);
+            worldGroup.add(backCap);
+
+            for (let x = minX; x <= maxX; x += postSpacing) {
+                const post = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.6, 0.85), archMats.wallCream);
+                post.position.set(x, 2.4 + 1.3, minZ);
+                worldGroup.add(post);
+            }
+
+            // Hai tường hông trái & phải (nâng dần theo cao độ nền đất)
+            for (let z = minZ; z < maxZ; z += postSpacing) {
+                const segLen = Math.min(postSpacing, maxZ - z);
+                const midZ = z + segLen / 2;
+                const gy = getHoaPhongGroundY(midZ);
+
+                [minX, maxX].forEach(wx => {
+                    const seg = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.2, segLen), archMats.wallCream);
+                    seg.position.set(wx, gy + 1.1, midZ);
+                    worldGroup.add(seg);
+
+                    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.25, segLen), archMats.wallCap);
+                    cap.position.set(wx, gy + 2.25, midZ);
+                    worldGroup.add(cap);
+
+                    const post = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.6, 0.85), archMats.wallCream);
+                    post.position.set(wx, gy + 1.3, z);
+                    worldGroup.add(post);
+                });
+            }
+
+            // Tường mặt tiền hai bên cổng tam quan (chừa khoảng mở x = -5.2 .. +5.2)
+            [[-62, -5.2], [5.2, 62]].forEach(([x1, x2]) => {
+                const len = x2 - x1;
+                const cx = (x1 + x2) / 2;
+                const wMesh = new THREE.Mesh(new THREE.BoxGeometry(len, 2.2, 0.5), archMats.wallCream);
+                wMesh.position.set(cx, 1.1, maxZ);
+                worldGroup.add(wMesh);
+
+                const cMesh = new THREE.Mesh(new THREE.BoxGeometry(len, 0.25, 0.7), archMats.wallCap);
+                cMesh.position.set(cx, 2.25, maxZ);
+                worldGroup.add(cMesh);
+
+                for (let px = x1; px <= x2; px += postSpacing) {
+                    const post = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.6, 0.85), archMats.wallCream);
+                    post.position.set(px, 1.3, maxZ);
+                    worldGroup.add(post);
+                }
+            });
         }
 
         function buildCemetery3D() {
@@ -1032,10 +1195,10 @@
             const knownBaseMat = new THREE.MeshLambertMaterial({ color: 0xB8B5AD });
             const unknownBaseMat = new THREE.MeshLambertMaterial({ color: 0x94A3B8 });
 
-            function placeGrave(data, x, z, rowLabel, zoneLabel, metaInfo = {}) {
+            function placeGrave(data, x, y, z, rowLabel, zoneLabel, metaInfo = {}) {
                 const isKnown = data && data.name && !data.name.toLowerCase().includes('chưa');
                 const gGroup = new THREE.Group();
-                gGroup.position.set(x, 0, z);
+                gGroup.position.set(x, y, z);
 
                 const body = new THREE.Mesh(baseGeo, isKnown ? knownBaseMat.clone() : unknownBaseMat.clone());
                 body.position.y = 0.21;
@@ -1051,7 +1214,7 @@
                 const graveObj = {
                     data: data || { name: 'Mộ liệt sĩ chưa rõ thông tin', grave_number: '?', row: rowLabel, zone: zoneLabel },
                     isKnown,
-                    pos: new THREE.Vector3(x, 0, z),
+                    pos: new THREE.Vector3(x, y, z),
                     rowLabel,
                     zoneLabel,
                     metaInfo,
@@ -1077,12 +1240,11 @@
                 walkway.position.y = 0.02;
                 worldGroup.add(walkway);
 
-                // Đài tưởng niệm phía trước
-                const monBase = new THREE.Mesh(new THREE.BoxGeometry(7, 1.2, 7), new THREE.MeshLambertMaterial({ color: 0x991B1B }));
+                const monBase = new THREE.Mesh(new THREE.BoxGeometry(7, 1.2, 7), archMats.redCarpet);
                 monBase.position.set(0, 0.6, -18);
                 worldGroup.add(monBase);
 
-                const monPillar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 11, 2.2), new THREE.MeshLambertMaterial({ color: 0xF8FAFC }));
+                const monPillar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 11, 2.2), archMats.stoneWhite);
                 monPillar.position.set(0, 6.5, -18);
                 worldGroup.add(monPillar);
 
@@ -1094,118 +1256,146 @@
                         const x = (cIdx - half + 0.5) * 1.85 + sideOffset;
                         const found = ntData.find(d => String(d.grave_number) === String(num));
                         const item = found || { grave_number: String(num), name: 'Mộ chưa rõ thông tin', row: String(rIdx + 1), zone: cIdx < half ? 'Cánh Trái' : 'Cánh Phải' };
-                        placeGrave(item, x, z, `Hàng ${rIdx + 1}`, cIdx < half ? 'Cánh Trái' : 'Cánh Phải', { tier: 'phu' });
+                        placeGrave(item, x, 0, z, `Hàng ${rIdx + 1}`, cIdx < half ? 'Cánh Trái' : 'Cánh Phải', { tier: 'phu' });
                     });
                 });
 
-                // Cây xanh & bồn hoa Hòa Phú
                 for (let z = -14; z <= 24; z += 7.5) {
                     if (Math.abs(z - (-18)) < 6) continue;
-                    addTree(-3.4, z, 0.95);
-                    addTree(3.4, z, 0.95);
+                    addTree(-3.4, 0, z, 0.95);
+                    addTree(3.4, 0, z, 0.95);
                 }
                 for (let z = -20; z <= 28; z += 9) {
-                    addTree(-22, z, 1.35);
-                    addTree(22, z, 1.35);
+                    addTree(-22, 0, z, 1.35);
+                    addTree(22, 0, z, 1.35);
                 }
-                for (let x = -22; x <= 22; x += 8) addTree(x, -22, 1.35);
-                [[-4.8, -4.8], [4.8, -4.8], [-4.8, 4.8], [4.8, 4.8]].forEach(([dx, dz]) => addFlowerPot(dx, -18 + dz, 2.0));
+                for (let x = -22; x <= 22; x += 8) addTree(x, 0, -22, 1.35);
+                [[-4.8, -4.8], [4.8, -4.8], [-4.8, 4.8], [4.8, 4.8]].forEach(([dx, dz]) => addFlowerPot(dx, 0, -18 + dz, 2.0));
 
                 startPoint3D.set(0, 0.3, 25);
             } else {
                 // ============================================================
-                // MẶT SÂN & KIẾN TRÚC CHUẨN NTLS HÒA PHONG (934 MỘ)
+                // KIẾN TRÚC 3D GIẬT CẤP CHUẨN NTLS HÒA PHONG (934 MỘ)
                 // ============================================================
-                const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshLambertMaterial({ color: 0xC4D7B2 }));
-                ground.rotation.x = -Math.PI / 2;
-                worldGroup.add(ground);
+                // Nền cỏ sân trước (y = 0)
+                const baseGround = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshLambertMaterial({ color: 0x2F6B38 }));
+                baseGround.rotation.x = -Math.PI / 2;
+                worldGroup.add(baseGround);
 
-                // Sân hành lễ trung tâm (từ Hàng 1 đến Hàng 13)
-                const upperPlaza = new THREE.Mesh(new THREE.PlaneGeometry(23.5, 48), new THREE.MeshLambertMaterial({ color: 0xD8E2DC }));
-                upperPlaza.rotation.x = -Math.PI / 2;
-                upperPlaza.position.set(0, 0.02, -13);
-                worldGroup.add(upperPlaza);
+                // Tường rào & Cổng tam quan phía trước
+                buildPerimeterWall();
+                addTripleGate(0, 60);
 
-                // Lối đi trục chính từ Lối vào (z=53) lên tới sân trung tâm (z=11)
-                const mainAxis = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 44), new THREE.MeshLambertMaterial({ color: 0xCBD5E1 }));
-                mainAxis.rotation.x = -Math.PI / 2;
-                mainAxis.position.set(0, 0.02, 32);
-                worldGroup.add(mainAxis);
+                // 2 Nhà bia ghi danh có mái che ngói đỏ ở sân trước
+                addStelePavilion(-26, 53.0, 'BIA GHI DANH');
+                addStelePavilion(26, 53.0, 'BIA GHI DANH');
 
-                // 2 lối đi dọc phân tách Cánh trong và Cánh ngoài ở khu dưới (z=14..46)
-                [-29.5, 29.5].forEach(lx => {
-                    const sideWalk = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 32), new THREE.MeshLambertMaterial({ color: 0xCBD5E1 }));
-                    sideWalk.rotation.x = -Math.PI / 2;
-                    sideWalk.position.set(lx, 0.02, 30);
-                    worldGroup.add(sideWalk);
+                // Bậc cấp 1 (y = 0.8, z = 26.5 .. 46.5): Khu mộ Hàng 17 - Hàng 21
+                const tier1 = new THREE.Mesh(new THREE.BoxGeometry(124, 0.8, 20.0), archMats.terraceSoil);
+                tier1.position.set(0, 0.4, 36.5);
+                worldGroup.add(tier1);
+                addRedStaircase(0, 46.5, 0.0, 0.8, 5.6, 3);
+
+                // Bậc cấp 2 (y = 1.6, z = 11.5 .. 26.5): Khu mộ Hàng 14 - Hàng 16
+                const tier2 = new THREE.Mesh(new THREE.BoxGeometry(124, 1.6, 15.0), archMats.terraceSoil);
+                tier2.position.set(0, 0.8, 19.0);
+                worldGroup.add(tier2);
+                addRedStaircase(0, 26.5, 0.8, 1.6, 5.4, 3);
+
+                // Bậc cấp 3 (y = 2.4, z = -41.0 .. 11.5): Khu mộ trên Hàng 1 - Hàng 13
+                const tier3 = new THREE.Mesh(new THREE.BoxGeometry(124, 2.4, 52.5), archMats.terraceSoil);
+                tier3.position.set(0, 1.2, -14.75);
+                worldGroup.add(tier3);
+                addRedStaircase(0, 11.5, 1.6, 2.4, 5.8, 3);
+
+                // Lối đi dọc trục chính qua các tầng
+                const frontWalk = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 14.5), new THREE.MeshLambertMaterial({ color: 0xCBD5E1 }));
+                frontWalk.rotation.x = -Math.PI / 2;
+                frontWalk.position.set(0, 0.02, 53.5);
+                worldGroup.add(frontWalk);
+
+                // SÂN ĐÀI TƯỞNG NIỆM TRUNG TÂM NÂNG CAO (y = 3.4) CÓ LAN CAN BAO QUANH
+                const monDeck = new THREE.Mesh(new THREE.BoxGeometry(23.0, 1.0, 41.0), archMats.plazaFloor);
+                monDeck.position.set(0, 2.4 + 0.5, -15.5);
+                worldGroup.add(monDeck);
+
+                // Lan can bao quanh sân Đài tưởng niệm
+                const railY = 3.4 + 0.45;
+                [[-11.3, -15.5, 0.35, 41.0], [11.3, -15.5, 0.35, 41.0], [0, -35.8, 23.0, 0.35]].forEach(([rx, rz, rw, rd]) => {
+                    const rail = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.9, rd), archMats.wallCream);
+                    rail.position.set(rx, railY, rz);
+                    worldGroup.add(rail);
+                });
+                [[-7.2, 4.8, 8.2, 0.35], [7.2, 4.8, 8.2, 0.35]].forEach(([rx, rz, rw, rd]) => {
+                    const rail = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.9, rd), archMats.wallCream);
+                    rail.position.set(rx, railY, rz);
+                    worldGroup.add(rail);
                 });
 
-                // Lối đi ngang ngăn cách Hàng 13-14 và Hàng 16-17
-                [12.2, 26.3].forEach(hz => {
-                    const crossWalk = new THREE.Mesh(new THREE.PlaneGeometry(118, 2.8), new THREE.MeshLambertMaterial({ color: 0xCBD5E1 }));
-                    crossWalk.rotation.x = -Math.PI / 2;
-                    crossWalk.position.set(0, 0.02, hz);
-                    worldGroup.add(crossWalk);
-                });
+                // Bậc thang thảm đỏ lên Sân Đài tưởng niệm (chính diện & 2 bên hông)
+                addRedStaircase(0, 6.2, 2.4, 3.4, 5.8, 4);
+                const sideStairL = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 4.0), archMats.redCarpet);
+                sideStairL.position.set(-12.4, 2.9, -12.0);
+                worldGroup.add(sideStairL);
+                const sideStairR = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 4.0), archMats.redCarpet);
+                sideStairR.position.set(12.4, 2.9, -12.0);
+                worldGroup.add(sideStairR);
 
-                // 1. THÁP CHUÔNG (phía trên sân trung tâm, ngang Hàng 2)
-                addBellTower(0, -30.5);
+                // ĐÀI TƯỞNG NIỆM TỔ QUỐC GHI CÔNG (trên mặt sân lễ đài y = 3.4)
+                const monBase1 = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.55, 8.2), archMats.redCarpet);
+                monBase1.position.set(0, 3.4 + 0.275, -12.0);
+                worldGroup.add(monBase1);
 
-                // 2. ĐÀI TƯỞNG NIỆM (giữa sân hành lễ, ngang giữa Hàng 10 và Hàng 11)
-                const monBase = new THREE.Mesh(new THREE.BoxGeometry(8.5, 1.3, 8.5), new THREE.MeshLambertMaterial({ color: 0x991B1B }));
-                monBase.position.set(0, 0.65, -1.2);
-                worldGroup.add(monBase);
+                const monBase2 = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.5, 6.2), archMats.terraceSide);
+                monBase2.position.set(0, 3.4 + 0.8, -12.0);
+                worldGroup.add(monBase2);
 
-                const monPillar = new THREE.Mesh(new THREE.BoxGeometry(2.4, 12.5, 2.4), new THREE.MeshLambertMaterial({ color: 0xF8FAFC }));
-                monPillar.position.set(0, 7.2, -1.2);
+                const monPillar = new THREE.Mesh(new THREE.BoxGeometry(2.1, 11.5, 1.6), archMats.stoneWhite);
+                monPillar.position.set(0, 3.4 + 6.8, -12.5);
                 worldGroup.add(monPillar);
 
-                // 3. DÃY CHẬU HOA (Hàng 12: 2 chậu; Hàng 13: dãy chậu hoa hai bên lối lên Đài tưởng niệm)
-                addFlowerPot(-3.2, 4.0, 1.45);
-                addFlowerPot(3.2, 4.0, 1.45);
-                [-9.5, -7.5, -5.5, -3.5, 3.5, 5.5, 7.5, 9.5].forEach(fx => addFlowerPot(fx, 7.6, 1.35));
+                const monWingL = new THREE.Mesh(new THREE.BoxGeometry(1.1, 8.2, 1.2), archMats.wallCream);
+                monWingL.position.set(-1.5, 3.4 + 5.1, -12.5);
+                worldGroup.add(monWingL);
 
-                // 4. BẬC THANG ĐI LÊN (trục giữa tại z=12.2 và z=26.3)
-                addStaircase(0, 12.2, 6.2);
-                addStaircase(0, 26.3, 5.4);
+                const monWingR = new THREE.Mesh(new THREE.BoxGeometry(1.1, 8.2, 1.2), archMats.wallCream);
+                monWingR.position.set(1.5, 3.4 + 5.1, -12.5);
+                worldGroup.add(monWingR);
 
-                // 5. HÀNG CÂY XANH NGANG ĐẦU HÀNG 14 & 2 CÂY TRỤC GIỮA HÀNG 14
+                // Ngôi sao vàng 5 cánh trên đỉnh Đài tưởng niệm
+                const starMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), archMats.goldTrim);
+                starMesh.position.set(0, 3.4 + 13.3, -12.5);
+                worldGroup.add(starMesh);
+
+                // Lư hương đồng phía trước Đài tưởng niệm
+                const censer = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.65, 1.3, 12), archMats.terraceSide);
+                censer.position.set(0, 3.4 + 1.65, -9.2);
+                worldGroup.add(censer);
+
+                // THÁP CHUÔNG phía sau trên sân lễ đài (y = 3.4)
+                addBellTower(0, 3.4, -30.5);
+
+                // DÃY CHẬU HOA (Hàng 12 & Hàng 13)
+                addFlowerPot(-3.2, 2.4, 7.2, 1.35);
+                addFlowerPot(3.2, 2.4, 7.2, 1.35);
+                [-9.5, -7.5, -5.5, -3.5, 3.5, 5.5, 7.5, 9.5].forEach(fx => addFlowerPot(fx, 2.4, 9.6, 1.25));
+
+                // HÀNG CÂY XANH NGANG ĐẦU HÀNG 14 & 2 CÂY TRỤC GIỮA
                 for (let tx = -54; tx <= 54; tx += 6) {
                     if (Math.abs(tx) < 4.5) continue;
-                    addTree(tx, 13.5, 0.92);
+                    addTree(tx, 1.6, 13.4, 0.9);
                 }
-                addTree(-1.3, 15.8, 0.85);
-                addTree(1.3, 15.8, 0.85);
+                addTree(-1.3, 1.6, 15.8, 0.85);
+                addTree(1.3, 1.6, 15.8, 0.85);
 
-                // Hàng cây xanh tán lớn bao quanh khuôn viên ngoài
-                for (let tz = -38; tz <= 52; tz += 9.5) {
-                    addTree(-62, tz, 1.4);
-                    addTree(62, tz, 1.4);
-                }
-                for (let tx = -60; tx <= 60; tx += 9.5) {
-                    addTree(tx, -39, 1.4);
+                // Hàng cây xanh khuôn viên dọc hai bên tường
+                for (let tz = -36; tz <= 44; tz += 10) {
+                    const gy = getHoaPhongGroundY(tz);
+                    addTree(-58, gy, tz, 1.25);
+                    addTree(58, gy, tz, 1.25);
                 }
 
-                // 6. LỐI VÀO & 2 BIA GHI DANH Ở PHÍA DƯỚI CÙNG
-                addRollStele(-26, 51.5, 'BIA GHI DANH');
-                addRollStele(26, 51.5, 'BIA GHI DANH');
-
-                const gateMat = createSignboardTexture('LỐI VÀO', '#004C99', '#FFFFFF');
-                const gatePlinth = new THREE.Mesh(
-                    new THREE.BoxGeometry(8.5, 0.45, 2.2),
-                    [
-                        new THREE.MeshLambertMaterial({ color: 0x004C99 }),
-                        new THREE.MeshLambertMaterial({ color: 0x004C99 }),
-                        new THREE.MeshLambertMaterial({ map: gateMat }),
-                        new THREE.MeshLambertMaterial({ color: 0x004C99 }),
-                        new THREE.MeshLambertMaterial({ color: 0x004C99 }),
-                        new THREE.MeshLambertMaterial({ color: 0x004C99 })
-                    ]
-                );
-                gatePlinth.position.set(0, 0.22, 52.5);
-                worldGroup.add(gatePlinth);
-
-                // 7. ĐẶT TOÀN BỘ 934 NGÔI MỘ ĐÚNG TỌA ĐỘ SƠ ĐỒ
+                // ĐẶT TOÀN BỘ 934 NGÔI MỘ ĐÚNG TỌA ĐỘ & CAO ĐỘ BẬC CẤP
                 const dataByNum = new Map();
                 ntData.forEach(d => {
                     const n = parseInt(d.grave_number);
@@ -1215,24 +1405,25 @@
                 for (let num = 1; num <= 934; num++) {
                     const slot = hoaPhongLayoutMap.get(num);
                     if (!slot) continue;
+                    const gy = getHoaPhongGroundY(slot.z);
                     const item = dataByNum.get(num) || {
                         grave_number: String(num),
                         name: 'Mộ liệt sĩ chưa xác định được thông tin',
                         row: String(slot.rowNum),
                         zone: slot.zoneLabel
                     };
-                    placeGrave(item, slot.x, slot.z, slot.rowLabel, slot.zoneLabel, slot);
+                    placeGrave(item, slot.x, gy, slot.z, slot.rowLabel, slot.zoneLabel, slot);
                 }
 
-                startPoint3D.set(0, 0.3, 50.2);
+                startPoint3D.set(0, 0.25, 55.0);
             }
 
             // Vị trí bảng QR theo tham số URL (?from=cong-vao | lo-a | lo-b)
             if (qrFrom === 'khu-a' || qrFrom === 'lo-a') {
-                startPoint3D.set(activeNT === 'nt_hoa_phu' ? -6 : -14, 0.3, activeNT === 'nt_hoa_phu' ? 18 : 49);
+                startPoint3D.set(activeNT === 'nt_hoa_phu' ? -6 : -16, 0.25, activeNT === 'nt_hoa_phu' ? 18 : 53);
             }
             if (qrFrom === 'khu-b' || qrFrom === 'lo-b') {
-                startPoint3D.set(activeNT === 'nt_hoa_phu' ? 6 : 14, 0.3, activeNT === 'nt_hoa_phu' ? 18 : 49);
+                startPoint3D.set(activeNT === 'nt_hoa_phu' ? 6 : 16, 0.25, activeNT === 'nt_hoa_phu' ? 18 : 53);
             }
 
             const qrMarker = new THREE.Mesh(
@@ -1253,8 +1444,8 @@
             selectedGraveObj = graveObj;
             graveObj.bodyMesh.material.color.setHex(0xFDE047);
 
-            const targetPos = new THREE.Vector3(graveObj.pos.x, 3.0, graveObj.pos.z + 5.0);
-            const targetLook = new THREE.Vector3(graveObj.pos.x, 1.0, graveObj.pos.z);
+            const targetPos = new THREE.Vector3(graveObj.pos.x, graveObj.pos.y + 3.0, graveObj.pos.z + 5.0);
+            const targetLook = new THREE.Vector3(graveObj.pos.x, graveObj.pos.y + 1.0, graveObj.pos.z);
             camAnim = {
                 fromPos: camera.position.clone(),
                 toPos: targetPos,
@@ -1300,13 +1491,14 @@
                 tip.position.set(dx, 1.0, -0.35);
                 selectedGraveObj.group.add(tip);
 
+                const baseSmokeY = selectedGraveObj.pos.y + 1.05;
                 for (let i = 0; i < 4; i++) {
                     const p = new THREE.Mesh(
                         new THREE.SphereGeometry(0.06, 6, 6),
                         new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.5 })
                     );
-                    p.position.set(selectedGraveObj.pos.x + dx, 1.05 + i * 0.25, selectedGraveObj.pos.z - 0.35);
-                    p.userData = { baseY: 1.05, offset: i * 0.25 };
+                    p.position.set(selectedGraveObj.pos.x + dx, baseSmokeY + i * 0.25, selectedGraveObj.pos.z - 0.35);
+                    p.userData = { baseY: baseSmokeY, offset: i * 0.25 };
                     worldGroup.add(p);
                     smokeParticles.push(p);
                 }
@@ -1322,15 +1514,37 @@
             clearRoute();
 
             const gPos = selectedGraveObj.pos;
-            const pts = [
-                new THREE.Vector3(startPoint3D.x, 0.35, startPoint3D.z),
-                new THREE.Vector3(0, 0.35, startPoint3D.z),
-                new THREE.Vector3(0, 0.35, gPos.z + 1.35),
-                new THREE.Vector3(gPos.x, 0.35, gPos.z + 1.35)
-            ];
+            let pts = [];
 
-            const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.06);
-            const tubeGeo = new THREE.TubeGeometry(curve, 56, 0.25, 8, false);
+            if (activeNT === 'nt_hoa_phu') {
+                pts = [
+                    new THREE.Vector3(startPoint3D.x, 0.35, startPoint3D.z),
+                    new THREE.Vector3(0, 0.35, startPoint3D.z),
+                    new THREE.Vector3(0, 0.35, gPos.z + 1.35),
+                    new THREE.Vector3(gPos.x, 0.35, gPos.z + 1.35)
+                ];
+            } else {
+                // Đường dẫn leo theo đúng cao độ từng bậc thang thảm đỏ của NTLS Hòa Phong
+                const targetZ = gPos.z + 1.35;
+                const targetY = gPos.y + 0.25;
+                pts.push(new THREE.Vector3(startPoint3D.x, 0.25, startPoint3D.z));
+                pts.push(new THREE.Vector3(0, 0.25, startPoint3D.z));
+                pts.push(new THREE.Vector3(0, 0.25, 47.6));
+                pts.push(new THREE.Vector3(0, 1.05, 45.4)); // Qua bậc thang 1
+                if (targetZ < 26.5) {
+                    pts.push(new THREE.Vector3(0, 1.05, 27.6));
+                    pts.push(new THREE.Vector3(0, 1.85, 25.4)); // Qua bậc thang 2
+                }
+                if (targetZ < 11.5) {
+                    pts.push(new THREE.Vector3(0, 1.85, 12.6));
+                    pts.push(new THREE.Vector3(0, 2.65, 10.4)); // Qua bậc thang 3 lên khu trên
+                }
+                pts.push(new THREE.Vector3(0, targetY, targetZ));
+                pts.push(new THREE.Vector3(gPos.x, targetY, targetZ));
+            }
+
+            const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.04);
+            const tubeGeo = new THREE.TubeGeometry(curve, 72, 0.26, 8, false);
             const tubeMat = new THREE.MeshBasicMaterial({ color: 0x00A8FF });
             const tube = new THREE.Mesh(tubeGeo, tubeMat);
             routeGroup.add(tube);
@@ -1339,19 +1553,20 @@
             let stairNote = '';
             if (activeNT === 'nt_hoa_phong' && selectedGraveObj.metaInfo) {
                 const rNum = selectedGraveObj.metaInfo.rowNum || 20;
-                if (rNum <= 13) stairNote = ' (qua 2 bậc thang lên khu Đài tưởng niệm)';
-                else if (rNum <= 16) stairNote = ' (qua bậc thang thứ nhất)';
+                if (rNum <= 13) stairNote = ' (qua 3 nhịp bậc thang đỏ lên khu trên)';
+                else if (rNum <= 16) stairNote = ' (qua 2 nhịp bậc thang đỏ)';
+                else stairNote = ' (qua bậc thang đỏ đầu tiên)';
             }
 
-            document.getElementById('guideText').innerHTML = `🧭 <strong>Từ bảng QR:</strong> Đi thẳng lối chính giữa${stairNote} → tới <strong>${selectedGraveObj.rowLabel}</strong> thì <strong>${sideDir}</strong> vào <strong>${selectedGraveObj.zoneLabel}</strong> → đến <strong>Mộ ${selectedGraveObj.data.grave_number}</strong>.`;
+            document.getElementById('guideText').innerHTML = `🧭 <strong>Từ cổng QR:</strong> Đi thẳng lối chính giữa${stairNote} → tới <strong>${selectedGraveObj.rowLabel}</strong> thì <strong>${sideDir}</strong> vào <strong>${selectedGraveObj.zoneLabel}</strong> → đến <strong>Mộ ${selectedGraveObj.data.grave_number}</strong>.`;
             document.getElementById('guideBanner').style.display = 'flex';
             closeSheet();
 
             camAnim = {
                 fromPos: camera.position.clone(),
-                toPos: new THREE.Vector3(gPos.x * 0.35, activeNT === 'nt_hoa_phu' ? 24 : 38, Math.max(startPoint3D.z, gPos.z) + 14),
+                toPos: new THREE.Vector3(gPos.x * 0.35, activeNT === 'nt_hoa_phu' ? 24 : 42, Math.max(startPoint3D.z, gPos.z) + 16),
                 fromLook: controls.target.clone(),
-                toLook: new THREE.Vector3(gPos.x * 0.45, 0, (startPoint3D.z + gPos.z) / 2),
+                toLook: new THREE.Vector3(gPos.x * 0.45, gPos.y * 0.5, (startPoint3D.z + gPos.z) / 2),
                 t: 0
             };
         }
@@ -1366,9 +1581,9 @@
             const isPhu = activeNT === 'nt_hoa_phu';
             camAnim = {
                 fromPos: camera.position.clone(),
-                toPos: new THREE.Vector3(0, isPhu ? 26 : 58, isPhu ? 36 : 74),
+                toPos: new THREE.Vector3(0, isPhu ? 26 : 56, isPhu ? 36 : 82),
                 fromLook: controls.target.clone(),
-                toLook: new THREE.Vector3(0, 0, isPhu ? 4 : 8),
+                toLook: new THREE.Vector3(0, isPhu ? 0 : 1.5, isPhu ? 4 : 10),
                 t: 0
             };
         }
