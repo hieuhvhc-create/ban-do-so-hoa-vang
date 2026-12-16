@@ -32,7 +32,7 @@
             z-index: 1;
         }
 
-        /* THANH ĐIỀU KHIỂN NỔI SIÊU GỌN (CHỈ 2 DÒNG) */
+        /* THANH ĐIỀU KHIỂN NỔI SIÊU GỌN (2 DÒNG) */
         .floating-top {
             position: fixed;
             top: 8px;
@@ -135,7 +135,7 @@
         .search-dropdown {
             background: rgba(255,255,255,0.98);
             border-radius: 14px;
-            max-height: 210px;
+            max-height: 220px;
             overflow-y: auto;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             display: none;
@@ -147,8 +147,17 @@
             font-size: 0.85rem;
         }
         .search-item:hover { background: #EBF5FF; }
-        .search-item strong { color: var(--red); display: block; }
+        .search-item strong { color: var(--red); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
         .search-item span { font-size: 0.76rem; color: #64748B; }
+        .story-mini-badge {
+            background: #DBEAFE;
+            color: #004C99;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
 
         /* HỘP CHỈ ĐƯỜNG GỌN Ở CẠNH DƯỚI MÀN HÌNH */
         .guide-banner {
@@ -219,7 +228,7 @@
             padding: 18px 20px 24px;
             transform: translateY(110%);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            max-height: 76vh;
+            max-height: 78vh;
             overflow-y: auto;
         }
         .bottom-sheet.open { transform: translateY(0); }
@@ -313,13 +322,67 @@
             margin-top: 14px;
             background: #FFFDF5;
             border-left: 4px solid #D97706;
-            padding: 11px 13px;
-            border-radius: 0 10px 10px 0;
+            padding: 12px 13px;
+            border-radius: 0 12px 12px 0;
             font-size: 0.88rem;
             line-height: 1.55;
             color: #334155;
         }
-        .story-box strong { color: #B45309; display: block; margin-bottom: 4px; }
+        .story-box > strong { color: #B45309; display: block; margin-bottom: 6px; }
+
+        /* THẺ LIÊN KẾT SANG TRANG CÂU CHUYỆN LỊCH SỬ */
+        .linked-story-card {
+            margin-top: 8px;
+            background: #FFFFFF;
+            border: 1px solid #BFDBFE;
+            border-radius: 12px;
+            padding: 11px 12px;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.08);
+        }
+        .linked-story-meta {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0066CC;
+            margin-bottom: 4px;
+        }
+        .linked-story-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1.35;
+            margin-bottom: 5px;
+        }
+        .linked-story-summary {
+            font-size: 0.82rem;
+            color: #475569;
+            line-height: 1.45;
+            margin-bottom: 9px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .btn-read-story {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 9px 12px;
+            background: #EBF5FF;
+            color: #004C99;
+            border: 1.5px solid #60A5FA;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-read-story:hover {
+            background: #0066CC;
+            color: #fff;
+            border-color: #0066CC;
+        }
 
         /* CHẾ ĐỘ DANH SÁCH */
         .list-overlay {
@@ -346,7 +409,15 @@
             cursor: pointer;
         }
         .list-card:hover { border-color: var(--primary); }
-        .list-card h4 { color: var(--red); margin-bottom: 5px; font-size: 1rem; }
+        .list-card h4 {
+            color: var(--red);
+            margin-bottom: 5px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
         .list-card p { font-size: 0.84rem; color: #475569; margin: 2px 0; }
     </style>
 </head>
@@ -413,7 +484,11 @@
     </div>
 
     <script>
+        // 1. LINK GOOGLE SHEETS DANH SÁCH MỘ LIỆT SĨ
         const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs0Fjhcj_Jo7-OYNNwAVAiEq_ajBh6AGVxDi9Vynv_-qGGR_hZvbtrUrp-Z_w_iw/pub?output=csv";
+
+        // 2. LINK GOOGLE SHEETS KHO CÂU CHUYỆN LỊCH SỬ ĐÃ SỐ HÓA (ĐỂ ĐỐI CHIẾU TỰ ĐỘNG)
+        const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvy0pxLVMSy8kNVanNlbGdcMRgVHCvE42bvnzcXxtYMkKuG-g32QQgX-f4iJUNE0R96zGaZfK8qUn4/pub?gid=1593109928&single=true&output=csv";
 
         const urlParams = new URLSearchParams(window.location.search);
         const qrFrom = (urlParams.get("from") || "cong-vao").toLowerCase();
@@ -432,10 +507,106 @@
         ];
 
         let allMartyrs = [];
+        let allDigitizedStories = [];
         let activeNT = 'nt_hoa_phu';
         let isListMode = false;
         let selectedGraveObj = null;
 
+        // ============================================================
+        // HỆ THỐNG ĐỐI CHIẾU TÊN LIỆT SĨ SANG KHO CÂU CHUYỆN LỊCH SỬ
+        // ============================================================
+        function normalizeViText(str) {
+            return (str || "")
+                .normalize("NFC")
+                .toLowerCase()
+                .replace(/[^\p{L}\p{N}]+/gu, " ")
+                .trim();
+        }
+
+        function extractNameCandidates(rawName) {
+            const base = (rawName || "").replace(/\([^)]*\)/g, " ");
+            const cleanBase = normalizeViText(base);
+            if (!cleanBase || cleanBase.includes("chưa") || cleanBase.includes("vô danh")) return [];
+            const parts = cleanBase.split(" ").filter(Boolean);
+            if (parts.length < 2) return [];
+
+            const list = [cleanBase];
+            const aliasMatches = (rawName || "").match(/\(([^)]+)\)/g) || [];
+            aliasMatches.forEach(m => {
+                const cleanAlias = normalizeViText(m.replace(/[()]/g, " "));
+                if (cleanAlias.split(" ").filter(Boolean).length >= 2 && !list.includes(cleanAlias)) {
+                    list.push(cleanAlias);
+                }
+            });
+            return list;
+        }
+
+        function findMatchingStories(martyrName) {
+            if (!allDigitizedStories.length) return [];
+            const candidates = extractNameCandidates(martyrName);
+            if (!candidates.length) return [];
+
+            const scored = [];
+            allDigitizedStories.forEach(st => {
+                let tier = 0;
+                for (const cand of candidates) {
+                    const needle = " " + cand + " ";
+                    if (st.normHeader.includes(needle)) {
+                        tier = 1; // Khớp trực tiếp trong Tiêu đề hoặc Nhân vật
+                        break;
+                    }
+                    if (st.normLead.includes(needle)) {
+                        tier = Math.max(tier, 2); // Khớp ở đoạn mở đầu bài viết (ví dụ bài ghép 3 liệt sĩ)
+                    } else if (st.normBody.includes(needle)) {
+                        tier = Math.max(tier, 3); // Được nhắc tới trong nội dung trận đánh / hồi ký
+                    }
+                }
+                if (tier > 0) {
+                    scored.push({ story: st, tier });
+                }
+            });
+
+            // Ưu tiên bài tiểu sử chính (tier 1 -> 2 -> 3)
+            scored.sort((a, b) => a.tier - b.tier);
+            return scored.map(item => item.story);
+        }
+
+        function renderGraveStorySection(graveObj) {
+            if (!graveObj) return;
+            const d = graveObj.data;
+            const sheetStory = (d.story || d.note || "").trim();
+            const matchedStories = findMatchingStories(d.name);
+
+            let html = "";
+
+            if (sheetStory) {
+                html += `<div style="margin-bottom:${matchedStories.length ? '10px' : '0'};">${sheetStory}</div>`;
+            }
+
+            if (matchedStories.length > 0) {
+                html += matchedStories.map(st => {
+                    const mediaTag = st.audioUrl ? " • 🎧 Có Audio" : (st.videoUrl ? " • 🎬 Có Video" : "");
+                    return `
+                        <div class="linked-story-card">
+                            <div class="linked-story-meta">📚 Tư liệu đã số hóa • ${st.category}${mediaTag}</div>
+                            <div class="linked-story-title">${st.title}</div>
+                            ${st.summary ? `<div class="linked-story-summary">${st.summary}</div>` : ""}
+                            <a href="cau-chuyen-lich-su.html?id=${encodeURIComponent(st.id)}" class="btn-read-story">
+                                📖 Đọc toàn văn &amp; Nghe kể chuyện →
+                            </a>
+                        </div>
+                    `;
+                }).join("");
+            } else if (!sheetStory) {
+                html = `<div>Đang tiếp tục sưu tầm và cập nhật tư liệu chiến đấu của liệt sĩ.</div>`;
+            }
+
+            document.getElementById('shStory').innerHTML = html;
+        }
+
+        // ============================================================
+        // KHÔNG GIAN 3D THREE.JS
+        // ============================================================
         let scene, camera, renderer, controls;
         let worldGroup = new THREE.Group();
         let routeGroup = new THREE.Group();
@@ -766,8 +937,8 @@
             document.getElementById('shHome').textContent = d.hometown || 'Chưa cập nhật';
             document.getElementById('shUnit').textContent = d.unit || 'Chưa cập nhật';
 
-            const story = d.story || d.note || 'Đang tiếp tục sưu tầm và cập nhật tư liệu chiến đấu của liệt sĩ.';
-            document.getElementById('shStory').textContent = story;
+            // Tự động đối chiếu và hiển thị câu chuyện lịch sử
+            renderGraveStorySection(graveObj);
 
             const btnInc = document.getElementById('btnIncense');
             btnInc.textContent = graveObj.lit ? '🕯️ Đã thắp hương' : '🕯️ Thắp hương';
@@ -891,10 +1062,12 @@
                 (!kw || m.name.toLowerCase().includes(kw) || m.hometown.toLowerCase().includes(kw) || m.grave_number === kw)
             );
             items.slice(0, 150).forEach(m => {
+                const hasLinkedStory = findMatchingStories(m.name).length > 0;
+                const badge = hasLinkedStory ? `<span class="story-mini-badge">📖 Có tư liệu</span>` : "";
                 const card = document.createElement('div');
                 card.className = 'list-card';
                 card.innerHTML = `
-                    <h4>${m.name || 'Chưa rõ họ tên'}</h4>
+                    <h4><span>${m.name || 'Chưa rõ họ tên'}</span>${badge}</h4>
                     <p><strong>Mộ ${m.grave_number || '?'}</strong> · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''}</p>
                     <p>Quê quán: ${m.hometown || 'Chưa cập nhật'}</p>
                 `;
@@ -919,12 +1092,16 @@
             ).slice(0, 8);
 
             if (!matches.length) { dd.style.display = 'none'; return; }
-            dd.innerHTML = matches.map(m => `
-                <div class="search-item" onclick="selectSearchResult('${m.grave_number}', '${m.name.replace(/'/g, "\\'")}')">
-                    <strong>${m.name}</strong>
-                    <span>Mộ ${m.grave_number} · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''} · ${m.hometown || ''}</span>
-                </div>
-            `).join('');
+            dd.innerHTML = matches.map(m => {
+                const hasLinkedStory = findMatchingStories(m.name).length > 0;
+                const badge = hasLinkedStory ? `<span class="story-mini-badge">📖 Có tư liệu</span>` : "";
+                return `
+                    <div class="search-item" onclick="selectSearchResult('${m.grave_number}', '${m.name.replace(/'/g, "\\'")}')">
+                        <strong><span>${m.name}</span>${badge}</strong>
+                        <span>Mộ ${m.grave_number} · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''} · ${m.hometown || ''}</span>
+                    </div>
+                `;
+            }).join('');
             dd.style.display = 'block';
         }
 
@@ -964,7 +1141,41 @@
             renderer.render(scene, camera);
         }
 
+        // KHỞI CHẠY 3D & TẢI SONG SONG 2 BẢNG GOOGLE SHEETS
         initThree();
+
+        // Tải bảng Câu chuyện Lịch sử để đối chiếu tự động
+        Papa.parse(STORIES_SHEET_CSV_URL, {
+            download: true,
+            header: true,
+            skipEmptyLines: true,
+            complete: function(res) {
+                allDigitizedStories = res.data
+                    .map((row, idx) => {
+                        const title = (row["Tiêu đề"] || row["title"] || "").trim();
+                        const characters = (row["Nhân vật"] || row["characters"] || "").trim();
+                        const content = (row["Nội dung"] || row["content"] || "").trim();
+                        return {
+                            id: String(row["id"] || row["ID"] || (idx + 1)).trim(),
+                            title,
+                            category: (row["Chuyên mục"] || row["category"] || "Lịch sử địa phương").trim(),
+                            characters,
+                            summary: (row["Tóm tắt"] || row["summary"] || "").trim(),
+                            audioUrl: (row["Link audio"] || row["audioUrl"] || "").trim(),
+                            videoUrl: (row["Link video"] || row["videoUrl"] || "").trim(),
+                            normHeader: " " + normalizeViText(title + " " + characters) + " ",
+                            normLead: " " + normalizeViText(content.slice(0, 600)) + " ",
+                            normBody: " " + normalizeViText(content) + " "
+                        };
+                    })
+                    .filter(item => item.title !== "");
+
+                if (selectedGraveObj) renderGraveStorySection(selectedGraveObj);
+                if (isListMode) renderListView();
+            }
+        });
+
+        // Tải bảng Danh sách Mộ Liệt sĩ
         Papa.parse(GOOGLE_SHEET_CSV_URL, {
             download: true,
             header: true,
