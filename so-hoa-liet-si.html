@@ -546,37 +546,49 @@
             const candidates = extractNameCandidates(martyrName);
             if (!candidates.length) return [];
 
-            const scored = [];
+            const primaryMatches = [];
+            const secondaryMatches = [];
+
             allDigitizedStories.forEach(st => {
-                let tier = 0;
+                let isPrimary = false;
+                let isSecondary = false;
+
                 for (const cand of candidates) {
                     const needle = " " + cand + " ";
+                    // Mức 1: Khớp trực tiếp tên liệt sĩ trong Tiêu đề hoặc cột Nhân vật
                     if (st.normHeader.includes(needle)) {
-                        tier = 1; // Khớp trực tiếp trong Tiêu đề hoặc Nhân vật
+                        isPrimary = true;
                         break;
                     }
-                    if (st.normLead.includes(needle)) {
-                        tier = Math.max(tier, 2); // Khớp ở đoạn mở đầu bài viết (ví dụ bài ghép 3 liệt sĩ)
-                    } else if (st.normBody.includes(needle)) {
-                        tier = Math.max(tier, 3); // Được nhắc tới trong nội dung trận đánh / hồi ký
+                    // Mức 2: Bài tổng hợp nhiều liệt sĩ (VD: "TÓM TẮT TIỂU SỬ ... CỦA 3 LIỆT SĨ") có tên ở phần mở đầu
+                    if (st.isMultiBio && st.normLead.includes(needle)) {
+                        isPrimary = true;
+                        break;
+                    }
+                    // Mức 3: Nhắc tên trong các bài Trận đánh lịch sử / Truyền thống (không lấy bài tiểu sử của người khác)
+                    if (!st.isSingleBio && st.normBody.includes(needle)) {
+                        isSecondary = true;
                     }
                 }
-                if (tier > 0) {
-                    scored.push({ story: st, tier });
-                }
+
+                if (isPrimary) primaryMatches.push(st);
+                else if (isSecondary) secondaryMatches.push(st);
             });
 
-            // Ưu tiên bài tiểu sử chính (tier 1 -> 2 -> 3)
-            scored.sort((a, b) => a.tier - b.tier);
-            return scored.map(item => item.story);
+            // Ưu tiên chỉ hiện bài viết riêng của liệt sĩ đó; chỉ hiện bài trận đánh nếu liệt sĩ chưa có bài tiểu sử riêng
+            return primaryMatches.length > 0 ? primaryMatches : secondaryMatches;
         }
 
         function renderGraveStorySection(graveObj) {
             if (!graveObj) return;
             const d = graveObj.data;
-            const sheetStory = (d.story || d.note || "").trim();
-            const matchedStories = findMatchingStories(d.name);
+            let sheetStory = (d.story || d.note || "").trim();
+            // Bỏ qua dòng ghi chú đánh dấu "Có câu chuyện lịch sử" để tránh lặp ý
+            if (normalizeViText(sheetStory) === "có câu chuyện lịch sử") {
+                sheetStory = "";
+            }
 
+            const matchedStories = findMatchingStories(d.name);
             let html = "";
 
             if (sheetStory) {
@@ -937,7 +949,6 @@
             document.getElementById('shHome').textContent = d.hometown || 'Chưa cập nhật';
             document.getElementById('shUnit').textContent = d.unit || 'Chưa cập nhật';
 
-            // Tự động đối chiếu và hiển thị câu chuyện lịch sử
             renderGraveStorySection(graveObj);
 
             const btnInc = document.getElementById('btnIncense');
@@ -1153,16 +1164,28 @@
                 allDigitizedStories = res.data
                     .map((row, idx) => {
                         const title = (row["Tiêu đề"] || row["title"] || "").trim();
+                        const category = (row["Chuyên mục"] || row["category"] || "Lịch sử địa phương").trim();
                         const characters = (row["Nhân vật"] || row["characters"] || "").trim();
                         const content = (row["Nội dung"] || row["content"] || "").trim();
+                        const normTitle = normalizeViText(title);
+                        const isMultiBio = normTitle.includes("3 liệt sĩ") || normTitle.includes("nhiều liệt sĩ");
+                        const isSingleBio = !isMultiBio && (
+                            category === "Gương Anh hùng - Liệt sĩ" ||
+                            category === "Mẹ Việt Nam Anh hùng" ||
+                            normTitle.startsWith("tóm tắt tiểu sử") ||
+                            normTitle.startsWith("kể chuyện về") ||
+                            normTitle.startsWith("chuyện kể về")
+                        );
                         return {
                             id: String(row["id"] || row["ID"] || (idx + 1)).trim(),
                             title,
-                            category: (row["Chuyên mục"] || row["category"] || "Lịch sử địa phương").trim(),
+                            category,
                             characters,
                             summary: (row["Tóm tắt"] || row["summary"] || "").trim(),
                             audioUrl: (row["Link audio"] || row["audioUrl"] || "").trim(),
                             videoUrl: (row["Link video"] || row["videoUrl"] || "").trim(),
+                            isMultiBio,
+                            isSingleBio,
                             normHeader: " " + normalizeViText(title + " " + characters) + " ",
                             normLead: " " + normalizeViText(content.slice(0, 600)) + " ",
                             normBody: " " + normalizeViText(content) + " "
