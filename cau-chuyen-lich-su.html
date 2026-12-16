@@ -287,8 +287,8 @@
     </div>
 
     <script>
-        // LINK CSV GOOGLE SHEETS CÂU CHUYỆN LỊCH SỬ XÃ HÒA VANG
-        const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQN-YFDzjmOUjTkmBwRivNGqV8Yv6JgLx_7wxAcD9Q_i5kcD7VCCNI-L9SceLbPyDwv_uVwHFpQkbtu/pub?gid=0&single=true&output=csv";
+        // LINK CSV GOOGLE SHEETS CÂU CHUYỆN LỊCH SỬ XÃ HÒA VANG (81 BÀI)
+        const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvy0pxLVMSy8kNVanNlbGdcMRgVHCvE42bvnzcXxtYMkKuG-g32QQgX-f4iJUNE0R96zGaZfK8qUn4/pub?gid=1593109928&single=true&output=csv";
 
         const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80";
 
@@ -365,7 +365,7 @@
                 complete: function(res) {
                     allStories = res.data
                         .map((row, idx) => ({
-                            id: (row["id"] || row["ID"] || `story-${idx + 1}`).trim(),
+                            id: String(row["id"] || row["ID"] || (idx + 1)).trim(),
                             title: (row["Tiêu đề"] || row["title"] || "").trim(),
                             category: (row["Chuyên mục"] || row["category"] || "Lịch sử địa phương").trim(),
                             period: (row["Giai đoạn"] || row["period"] || "").trim(),
@@ -398,9 +398,10 @@
             const categories = [...new Set(allStories.map(s => s.category))];
             bar.innerHTML = `<button class="filter-btn active" onclick="setCategory('all', this)">Tất cả (${allStories.length})</button>`;
             categories.forEach(cat => {
+                const count = allStories.filter(s => s.category === cat).length;
                 const btn = document.createElement("button");
                 btn.className = "filter-btn";
-                btn.textContent = cat;
+                btn.textContent = `${cat} (${count})`;
                 btn.onclick = () => setCategory(cat, btn);
                 bar.appendChild(btn);
             });
@@ -460,7 +461,7 @@
         }
 
         function openStory(id) {
-            const s = allStories.find(item => item.id === id);
+            const s = allStories.find(item => String(item.id) === String(id));
             if (!s) return;
 
             const metaTag = s.period ? `${s.category} • ${s.period}` : s.category;
