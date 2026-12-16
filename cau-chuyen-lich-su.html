@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu chuyện Lịch sử – Xã Hòa Vang</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        :root {
+            --primary: #0066CC;
+            --primary-dark: #004C99;
+            --primary-light: #EBF5FF;
+            --bg: #F5F9FF;
+            --text: #1E293B;
+            --muted: #64748B;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0052A3, #0077E6);
+            color: #fff;
+            text-align: center;
+            padding: 20px 15px;
+        }
+        header h1 { font-size: 1.35rem; margin: 4px 0; }
+        header p { font-size: 0.88rem; opacity: 0.92; }
+
+        /* MENU ĐỒNG BỘ */
+        .main-nav-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 10px;
+            background: #fff;
+            border-bottom: 2px solid #DBEAFE;
+        }
+        .nav-link-btn {
+            padding: 7px 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 20px;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            border: 1px solid #BFDBFE;
+            transition: all 0.2s;
+        }
+        .nav-link-btn:hover, .nav-link-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* TÌM KIẾM & LỌC CHUYÊN MỤC */
+        .controls-wrap {
+            background: #fff;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid #DBEAFE;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.06);
+        }
+        .search-box input {
+            width: 100%;
+            padding: 11px 15px;
+            border: 1.5px solid #BFDBFE;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primary); }
+
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .filter-btn {
+            padding: 6px 13px;
+            border-radius: 20px;
+            border: 1px solid #BFDBFE;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .status-text {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* DANH SÁCH THẺ CÂU CHUYỆN */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .story-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #DBEAFE;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.08);
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .story-card:hover { transform: translateY(-4px); }
+        .story-card img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            background: #E2E8F0;
+        }
+        .story-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .story-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .story-body h3 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+        .story-body p {
+            font-size: 0.88rem;
+            color: #475569;
+            margin-bottom: 12px;
+            flex: 1;
+            line-height: 1.5;
+        }
+        .card-footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* MODAL ĐỌC CHI TIẾT */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 30, 70, 0.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 14px;
+        }
+        .modal-content {
+            background: #fff;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            padding: 22px;
+            position: relative;
+        }
+        .close-btn {
+            position: sticky;
+            top: 0;
+            float: right;
+            font-size: 26px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: #F1F5F9;
+            cursor: pointer;
+            color: #475569;
+            line-height: 1;
+        }
+        .modal-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 12px 0 14px;
+        }
+        .audio-box, .video-box {
+            margin: 14px 0;
+            background: #F8FAFC;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #DBEAFE;
+        }
+        .audio-box strong, .video-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+        }
+        .story-paragraphs p {
+            margin-bottom: 11px;
+            line-height: 1.7;
+            text-align: justify;
+            font-size: 0.95rem;
+            color: #1E293B;
+        }
+        .lesson-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 18px;
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 0.8rem; font-weight: 700; opacity: 0.92;">ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</div>
+        <h1>KÝ ỨC & CÂU CHUYỆN LỊCH SỬ</h1>
+        <p>Tiếp lửa truyền thống – Tự hào quê hương Hòa Vang anh hùng</p>
+    </header>
+
+    <nav class="main-nav-bar">
+        <a href="index.html" class="nav-link-btn">🏠 Trang chủ</a>
+        <a href="di-tich.html" class="nav-link-btn">🏛️ Di tích</a>
+        <a href="du-lich-phu-tuc.html" class="nav-link-btn">🌿 Phú Túc</a>
+        <a href="so-hoa-liet-si.html" class="nav-link-btn">⭐ NTLS</a>
+        <a href="cau-chuyen-lich-su.html" class="nav-link-btn active">📖 Câu chuyện Lịch sử</a>
+    </nav>
+
+    <main class="container">
+        <div class="controls-wrap">
+            <div class="search-box">
+                <input type="text" id="storySearch" placeholder="Tìm tên nhân vật, sự kiện hoặc câu chuyện lịch sử..." oninput="renderStories()">
+            </div>
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" onclick="setCategory('all', this)">Tất cả</button>
+            </div>
+            <div class="status-text" id="statusText">Đang tải dữ liệu câu chuyện từ Google Sheets...</div>
+        </div>
+
+        <div class="stories-grid" id="storiesGrid"></div>
+    </main>
+
+    <!-- MODAL CHI TIẾT -->
+    <div class="modal" id="storyModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal()" title="Đóng">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DÁN LINK CSV XUẤT BẢN TỪ GOOGLE SHEETS CỦA BẠN VÀO ĐÂY
+        // ============================================================
+        const STORIES_SHEET_CSV_URL = "DAN_LINK_CSV_GOOGLE_SHEETS_CUA_BAN_VAO_DAY";
+
+        const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80";
+
+        let allStories = [];
+        let activeCategory = 'all';
+
+        // 1. Trích xuất FILE_ID từ mọi định dạng link chia sẻ Google Drive
+        function extractDriveId(url) {
+            if (!url) return null;
+            const match1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (match1) return match1[1];
+            const match2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (match2) return match2[1];
+            return null;
+        }
+
+        // 2. Tự động chuyển link Drive thành link ảnh hiển thị được
+        function formatImageUrl(rawUrl) {
+            const url = (rawUrl || "").trim();
+            if (!url) return DEFAULT_IMAGE;
+            const driveId = extractDriveId(url);
+            if (driveId) {
+                return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`;
+            }
+            return url;
+        }
+
+        // 3. Tự động tạo trình phát Audio (hỗ trợ cả link Drive và link MP3 trực tiếp)
+        function buildAudioHtml(rawUrl) {
+            const url = (rawUrl || "").trim();
+            if (!url) return "";
+            const driveId = extractDriveId(url);
+            if (driveId) {
+                return `
+                    <div class="audio-box">
+                        <strong>🎧 Nghe kể chuyện lịch sử:</strong>
+                        <iframe src="https://drive.google.com/file/d/${driveId}/preview"
+                                width="100%" height="75" allow="autoplay"
+                                style="border:none; border-radius:8px;"></iframe>
+                    </div>`;
+            }
+            return `
+                <div class="audio-box">
+                    <strong>🎧 Nghe kể chuyện lịch sử:</strong>
+                    <audio controls src="${url}" style="width:100%;"></audio>
+                </div>`;
+        }
+
+        // 4. Tự động nhúng Video YouTube (nếu có dán link)
+        function buildVideoHtml(rawUrl) {
+            const url = (rawUrl || "").trim();
+            if (!url) return "";
+            let ytId = null;
+            const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (m) ytId = m[1];
+            if (!ytId) return "";
+            return `
+                <div class="video-box">
+                    <strong>🎬 Video tư liệu:</strong>
+                    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:10px;">
+                        <iframe src="https://www.youtube.com/embed/${ytId}"
+                                style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                                allowfullscreen></iframe>
+                    </div>
+                </div>`;
+        }
+
+        // 5. Tải dữ liệu từ Google Sheets
+        function loadStories() {
+            if (!STORIES_SHEET_CSV_URL || STORIES_SHEET_CSV_URL.includes("DAN_LINK_CSV")) {
+                document.getElementById("statusText").innerHTML =
+                    `<span style="color:#B91C1C;">Chưa gắn link Google Sheets CSV. Hãy dán link vào biến <b>STORIES_SHEET_CSV_URL</b> trong file code.</span>`;
+                return;
+            }
+
+            Papa.parse(STORIES_SHEET_CSV_URL, {
+                download: true,
+                header: true,
+                skipEmptyLines: true,
+                complete: function(res) {
+                    allStories = res.data
+                        .map((row, idx) => ({
+                            id: (row["id"] || row["ID"] || `story-${idx + 1}`).trim(),
+                            title: (row["Tiêu đề"] || row["title"] || "").trim(),
+                            category: (row["Chuyên mục"] || row["category"] || "Lịch sử địa phương").trim(),
+                            period: (row["Giai đoạn"] || row["period"] || "").trim(),
+                            characters: (row["Nhân vật"] || row["characters"] || "").trim(),
+                            image: formatImageUrl(row["Link ảnh"] || row["image"]),
+                            summary: (row["Tóm tắt"] || row["summary"] || "").trim(),
+                            content: (row["Nội dung"] || row["content"] || "").trim(),
+                            lesson: (row["Bài học"] || row["lesson"] || "").trim(),
+                            audioUrl: (row["Link audio"] || row["audioUrl"] || "").trim(),
+                            videoUrl: (row["Link video"] || row["videoUrl"] || "").trim()
+                        }))
+                        .filter(item => item.title !== "");
+
+                    buildCategoryFilters();
+                    renderStories();
+
+                    // Tự động mở đúng bài nếu quét mã QR có ?id=...
+                    const qrId = new URLSearchParams(window.location.search).get('id');
+                    if (qrId) openStory(qrId);
+                },
+                error: function() {
+                    document.getElementById("statusText").innerHTML =
+                        `<span style="color:#B91C1C;">Không thể tải dữ liệu Google Sheets. Vui lòng kiểm tra lại link đã xuất bản CSV.</span>`;
+                }
+            });
+        }
+
+        function buildCategoryFilters() {
+            const bar = document.getElementById("filterBar");
+            const categories = [...new Set(allStories.map(s => s.category))];
+            bar.innerHTML = `<button class="filter-btn active" onclick="setCategory('all', this)">Tất cả (${allStories.length})</button>`;
+            categories.forEach(cat => {
+                const btn = document.createElement("button");
+                btn.className = "filter-btn";
+                btn.textContent = cat;
+                btn.onclick = () => setCategory(cat, btn);
+                bar.appendChild(btn);
+            });
+        }
+
+        function setCategory(cat, btnEl) {
+            activeCategory = cat;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            renderStories();
+        }
+
+        function renderStories() {
+            const kw = document.getElementById('storySearch').value.toLowerCase().trim();
+            const grid = document.getElementById('storiesGrid');
+            grid.innerHTML = '';
+
+            const filtered = allStories.filter(s => {
+                const matchCat = activeCategory === 'all' || s.category === activeCategory;
+                const matchKw = !kw ||
+                    s.title.toLowerCase().includes(kw) ||
+                    s.summary.toLowerCase().includes(kw) ||
+                    s.characters.toLowerCase().includes(kw) ||
+                    s.content.toLowerCase().includes(kw);
+                return matchCat && matchKw;
+            });
+
+            document.getElementById("statusText").innerHTML =
+                `Hiển thị <strong>${filtered.length}</strong> câu chuyện lịch sử (đồng bộ từ Google Sheets)`;
+
+            if (!filtered.length) {
+                grid.innerHTML = '<p style="color:#64748B;">Không tìm thấy câu chuyện phù hợp.</p>';
+                return;
+            }
+
+            filtered.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                card.onclick = () => openStory(s.id);
+                const metaTag = s.period ? `${s.category} • ${s.period}` : s.category;
+                const hasMedia = s.audioUrl ? '🎧 Có Audio' : (s.videoUrl ? '🎬 Có Video' : '📖 Đọc bài');
+
+                card.innerHTML = `
+                    <img src="${s.image}" alt="${s.title}" onerror="this.src='${DEFAULT_IMAGE}'">
+                    <div class="story-body">
+                        <span class="story-tag">${metaTag}</span>
+                        <h3>${s.title}</h3>
+                        <p>${s.summary || s.content.slice(0, 120) + '...'}</p>
+                        <div class="card-footer-meta">
+                            <span>${hasMedia}</span>
+                            <span>Xem chi tiết →</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openStory(id) {
+            const s = allStories.find(item => item.id === id);
+            if (!s) return;
+
+            const metaTag = s.period ? `${s.category} • ${s.period}` : s.category;
+            const paragraphsHtml = s.content
+                .split(/\r?\n+/)
+                .filter(line => line.trim() !== "")
+                .map(line => `<p>${line}</p>`)
+                .join('');
+
+            const lessonHtml = s.lesson ? `
+                <div class="lesson-box">
+                    <strong>🔥 Bài học cho thế hệ trẻ:</strong><br>${s.lesson.replace(/\r?\n/g, '<br>')}
+                </div>` : '';
+
+            document.getElementById('modalBody').innerHTML = `
+                <span class="story-tag">${metaTag}</span>
+                <h2 style="color:#004C99; font-size:1.3rem; margin-bottom:6px; line-height:1.35;">${s.title}</h2>
+                ${s.characters ? `<div style="font-size:0.86rem; color:#64748B;">Nhân vật / Đơn vị: <strong>${s.characters}</strong></div>` : ''}
+                <img src="${s.image}" class="modal-img" alt="${s.title}" onerror="this.src='${DEFAULT_IMAGE}'">
+                ${buildAudioHtml(s.audioUrl)}
+                ${buildVideoHtml(s.videoUrl)}
+                <div class="story-paragraphs">${paragraphsHtml}</div>
+                ${lessonHtml}
+            `;
+            document.getElementById('storyModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('storyModal').style.display = 'none';
+            document.getElementById('modalBody').innerHTML = '';
+        }
+
+        loadStories();
+    </script>
+</body>
+</html>
