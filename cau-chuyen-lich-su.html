@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Câu chuyện Lịch sử – Xã Hòa Vang</title>
+    <title>Ký ức & Câu chuyện Lịch sử – Xã Hòa Vang</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         :root {
@@ -22,14 +22,99 @@
             padding-bottom: 50px;
         }
 
-        header {
-            background: linear-gradient(135deg, #0052A3, #0077E6);
+        /* HEADER BANNER TRỐNG ĐỒNG XANH LAM – VIỀN ĐỎ VÀNG */
+        .hero-header {
+            position: relative;
+            background-color: #003B7A;
+            background-image:
+                linear-gradient(rgba(0, 42, 92, 0.28), rgba(0, 42, 92, 0.35)),
+                url('images/banner-lich-su.png');
+            background-size: cover;
+            background-position: center;
             color: #fff;
-            text-align: center;
-            padding: 20px 15px;
+            padding: 26px 20px;
+            box-shadow: 0 4px 16px rgba(0, 45, 98, 0.28);
+            border-bottom: 3px solid #D97706;
         }
-        header h1 { font-size: 1.35rem; margin: 4px 0; }
-        header p { font-size: 0.88rem; opacity: 0.92; }
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+        .header-logo {
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+        }
+        .header-center {
+            text-align: center;
+            flex: 1;
+            max-width: 740px;
+        }
+        .header-org {
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+            margin-bottom: 6px;
+        }
+        .header-title {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #FFF7CC 0%, #FACC15 55%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+            margin-bottom: 5px;
+        }
+        .header-subtitle {
+            font-size: 1.18rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #FDBA74;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+            margin-bottom: 6px;
+        }
+        .header-slogan {
+            font-size: 0.92rem;
+            font-style: italic;
+            color: #E0F2FE;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* TỐI ƯU HEADER TRÊN ĐIỆN THOẠI */
+        @media (max-width: 720px) {
+            .hero-header {
+                padding: 18px 12px;
+            }
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 10px 18px;
+            }
+            .header-logo {
+                width: 58px;
+                height: 58px;
+            }
+            .header-center {
+                order: 3;
+                flex-basis: 100%;
+            }
+            .header-org { font-size: 0.78rem; }
+            .header-title { font-size: 1.35rem; }
+            .header-subtitle { font-size: 0.96rem; }
+            .header-slogan { font-size: 0.82rem; }
+        }
 
         /* MENU ĐỒNG BỘ */
         .main-nav-bar {
@@ -250,10 +335,17 @@
 </head>
 <body>
 
-    <header>
-        <div style="font-size: 0.8rem; font-weight: 700; opacity: 0.92;">ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</div>
-        <h1>KÝ ỨC & CÂU CHUYỆN LỊCH SỬ</h1>
-        <p>Tiếp lửa truyền thống – Tự hào quê hương Hòa Vang anh hùng</p>
+    <header class="hero-header">
+        <div class="header-inner">
+            <img src="images/logo-ccb.png" alt="Logo Hội Cựu chiến binh" class="header-logo" onerror="this.style.display='none'">
+            <div class="header-center">
+                <div class="header-org">HỘI CỰU CHIẾN BINH – ĐOÀN TNCS HỒ CHÍ MINH XÃ HÒA VANG</div>
+                <h1 class="header-title">KÝ ỨC &amp; CÂU CHUYỆN LỊCH SỬ</h1>
+                <div class="header-subtitle">HÒA VANG – DẤU SON MỘT THỜI HOA LỬA</div>
+                <p class="header-slogan">Tiếp lửa truyền thống – Tự hào quê hương Hòa Vang anh hùng</p>
+            </div>
+            <img src="images/logo-doan.png" alt="Logo Đoàn TNCS Hồ Chí Minh" class="header-logo" onerror="this.style.display='none'">
+        </div>
     </header>
 
     <nav class="main-nav-bar">
@@ -295,7 +387,6 @@
         let allStories = [];
         let activeCategory = 'all';
 
-        // 1. Trích xuất FILE_ID từ mọi định dạng link chia sẻ Google Drive
         function extractDriveId(url) {
             if (!url) return null;
             const match1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -305,7 +396,6 @@
             return null;
         }
 
-        // 2. Tự động chuyển link Drive thành link ảnh hiển thị được
         function formatImageUrl(rawUrl) {
             const url = (rawUrl || "").trim();
             if (!url) return DEFAULT_IMAGE;
@@ -316,7 +406,6 @@
             return url;
         }
 
-        // 3. Tự động tạo trình phát Audio (hỗ trợ cả link Drive và link MP3 trực tiếp)
         function buildAudioHtml(rawUrl) {
             const url = (rawUrl || "").trim();
             if (!url) return "";
@@ -337,7 +426,6 @@
                 </div>`;
         }
 
-        // 4. Tự động nhúng Video YouTube (nếu có dán link)
         function buildVideoHtml(rawUrl) {
             const url = (rawUrl || "").trim();
             if (!url) return "";
@@ -356,7 +444,6 @@
                 </div>`;
         }
 
-        // 5. Tải dữ liệu từ Google Sheets
         function loadStories() {
             Papa.parse(STORIES_SHEET_CSV_URL, {
                 download: true,
@@ -382,7 +469,6 @@
                     buildCategoryFilters();
                     renderStories();
 
-                    // Tự động mở đúng bài nếu quét mã QR có ?id=...
                     const qrId = new URLSearchParams(window.location.search).get('id');
                     if (qrId) openStory(qrId);
                 },
