@@ -287,10 +287,8 @@
     </div>
 
     <script>
-        // ============================================================
-        // DÁN LINK CSV XUẤT BẢN TỪ GOOGLE SHEETS CỦA BẠN VÀO ĐÂY
-        // ============================================================
-        const STORIES_SHEET_CSV_URL = "DAN_LINK_CSV_GOOGLE_SHEETS_CUA_BAN_VAO_DAY";
+        // LINK CSV GOOGLE SHEETS CÂU CHUYỆN LỊCH SỬ XÃ HÒA VANG
+        const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQN-YFDzjmOUjTkmBwRivNGqV8Yv6JgLx_7wxAcD9Q_i5kcD7VCCNI-L9SceLbPyDwv_uVwHFpQkbtu/pub?gid=0&single=true&output=csv";
 
         const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80";
 
@@ -360,12 +358,6 @@
 
         // 5. Tải dữ liệu từ Google Sheets
         function loadStories() {
-            if (!STORIES_SHEET_CSV_URL || STORIES_SHEET_CSV_URL.includes("DAN_LINK_CSV")) {
-                document.getElementById("statusText").innerHTML =
-                    `<span style="color:#B91C1C;">Chưa gắn link Google Sheets CSV. Hãy dán link vào biến <b>STORIES_SHEET_CSV_URL</b> trong file code.</span>`;
-                return;
-            }
-
             Papa.parse(STORIES_SHEET_CSV_URL, {
                 download: true,
                 header: true,
