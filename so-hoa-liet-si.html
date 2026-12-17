@@ -332,10 +332,11 @@
         }
 
         .martyr-name {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: #0F172A;
             margin: 6px 0 12px;
+            line-height: 1.35;
         }
         .info-row {
             display: flex;
@@ -537,6 +538,8 @@
 
         // 2. LINK GOOGLE SHEETS KHO CÂU CHUYỆN LỊCH SỬ ĐÃ SỐ HÓA
         const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvy0pxLVMSy8kNVanNlbGdcMRgVHCvE42bvnzcXxtYMkKuG-g32QQgX-f4iJUNE0R96zGaZfK8qUn4/pub?gid=1593109928&single=true&output=csv";
+
+        const UNKNOWN_TRIBUTE_TEXT = "Liệt sĩ chưa biết tên anh nhưng chiến công anh bất diệt";
 
         const urlParams = new URLSearchParams(window.location.search);
         const qrFrom = (urlParams.get("from") || "cong-vao").toLowerCase();
@@ -759,6 +762,11 @@
         let isListMode = false;
         let selectedGraveObj = null;
 
+        function isKnownMartyrName(rawName) {
+            const lower = (rawName || "").toLowerCase().trim();
+            return Boolean(lower && !lower.includes("chưa") && !lower.includes("vô danh"));
+        }
+
         // ============================================================
         // HỆ THỐNG ĐỐI CHIẾU TÊN LIỆT SĨ SANG KHO CÂU CHUYỆN LỊCH SỬ
         // ============================================================
@@ -943,22 +951,47 @@
             ctx.font = 'bold 17px Arial';
             ctx.fillText('LIỆT SĨ', 128, 108);
 
-            const rawDisplay = isKnown ? name.toUpperCase() : 'CHƯA XÁC ĐỊNH\nTHÔNG TIN';
-            const fitted = fitTextLines(ctx, rawDisplay, 208, 24, 15);
-            ctx.fillStyle = '#991B1B';
-            ctx.font = `bold ${fitted.fontSize}px Arial`;
-            const lineGap = fitted.fontSize + 7;
-            const totalTextH = fitted.lines.length * lineGap;
-            const topTextY = 166 - totalTextH / 2 + fitted.fontSize * 0.45;
-            fitted.lines.forEach((l, i) => {
-                ctx.fillText(l, 128, topTextY + i * lineGap);
-            });
+            if (isKnown) {
+                const fitted = fitTextLines(ctx, name.toUpperCase(), 208, 24, 15);
+                ctx.fillStyle = '#991B1B';
+                ctx.font = `bold ${fitted.fontSize}px Arial`;
+                const lineGap = fitted.fontSize + 7;
+                const totalTextH = fitted.lines.length * lineGap;
+                const topTextY = 166 - totalTextH / 2 + fitted.fontSize * 0.45;
+                fitted.lines.forEach((l, i) => {
+                    ctx.fillText(l, 128, topTextY + i * lineGap);
+                });
 
-            if (deathYear && isKnown) {
-                const hsText = 'HS: ' + deathYear.slice(0, 14);
-                ctx.fillStyle = '#334155';
-                ctx.font = 'bold 16px Arial';
-                ctx.fillText(hsText, 128, 308);
+                if (deathYear) {
+                    const hsText = 'HS: ' + deathYear.slice(0, 14);
+                    ctx.fillStyle = '#334155';
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillText(hsText, 128, 308);
+                }
+            } else {
+                // Dòng chữ tri ân trang trọng cho liệt sĩ chưa biết tên (tự co chữ vừa khít khung bia)
+                const tributeLines = [
+                    'CHƯA BIẾT TÊN ANH',
+                    'NHƯNG CHIẾN CÔNG',
+                    'ANH BẤT DIỆT'
+                ];
+                let fontSize = 20;
+                for (let sz = 20; sz >= 14; sz -= 1) {
+                    ctx.font = `bold ${sz}px Arial`;
+                    const widest = Math.max(...tributeLines.map(l => ctx.measureText(l).width));
+                    if (widest <= 204) {
+                        fontSize = sz;
+                        break;
+                    }
+                    fontSize = sz;
+                }
+                ctx.fillStyle = '#991B1B';
+                ctx.font = `bold ${fontSize}px Arial`;
+                const lineGap = fontSize + 10;
+                const startY = 148;
+                tributeLines.forEach((l, i) => {
+                    ctx.fillText(l, 128, startY + i * lineGap);
+                });
             }
 
             const tex = new THREE.CanvasTexture(canvas);
@@ -1309,7 +1342,6 @@
             const minX = -25.5, maxX = 25.5, minZ = -26.5, maxZ = 29.5;
             const postSpacing = 6.5;
 
-            // Tường hậu phía sau Đài tưởng niệm
             const backLen = maxX - minX;
             const backWall = new THREE.Mesh(new THREE.BoxGeometry(backLen, 2.0, 0.45), archMats.wallCream);
             backWall.position.set(0, 1.0, minZ);
@@ -1324,7 +1356,6 @@
                 worldGroup.add(post);
             }
 
-            // Tường hai bên hông trái & phải
             const sideLen = maxZ - minZ;
             const midZ = (minZ + maxZ) / 2;
             [minX, maxX].forEach(wx => {
@@ -1342,7 +1373,6 @@
                 }
             });
 
-            // Tường mặt tiền hai bên Cổng tam quan (chừa khoảng mở x = -5.2 .. +5.2)
             [[-25.5, -5.2], [5.2, 25.5]].forEach(([x1, x2]) => {
                 const len = x2 - x1;
                 const cx = (x1 + x2) / 2;
@@ -1455,7 +1485,7 @@
             const ntData = allMartyrs.filter(m => m.cemetery_id === activeNT);
 
             function placeGrave(data, x, y, z, rowLabel, zoneLabel, metaInfo = {}) {
-                const isKnown = data && data.name && !data.name.toLowerCase().includes('chưa');
+                const isKnown = isKnownMartyrName(data ? data.name : '');
                 const gGroup = new THREE.Group();
                 gGroup.position.set(x, y, z);
 
@@ -1518,7 +1548,7 @@
                 gGroup.add(vaseGrp);
 
                 const graveObj = {
-                    data: data || { name: 'Mộ liệt sĩ chưa rõ thông tin', grave_number: '?', row: rowLabel, zone: zoneLabel },
+                    data: data || { name: UNKNOWN_TRIBUTE_TEXT, grave_number: '?', row: rowLabel, zone: zoneLabel },
                     isKnown,
                     pos: new THREE.Vector3(x, y, z),
                     rowLabel,
@@ -1544,12 +1574,10 @@
                 outerGround.rotation.x = -Math.PI / 2;
                 worldGroup.add(outerGround);
 
-                // Nền sân khuôn viên bên trong tường rào
                 const innerCourtyard = new THREE.Mesh(new THREE.BoxGeometry(51, 0.08, 56), archMats.terraceSoil);
                 innerCourtyard.position.set(0, 0.04, 1.5);
                 worldGroup.add(innerCourtyard);
 
-                // Nền 2 cánh mộ trái – phải
                 const leftPad = new THREE.Mesh(new THREE.BoxGeometry(17.5, 0.08, 35.5), archMats.lotPad);
                 leftPad.position.set(-11.4, 0.09, 5.7);
                 worldGroup.add(leftPad);
@@ -1558,7 +1586,6 @@
                 rightPad.position.set(11.4, 0.09, 5.7);
                 worldGroup.add(rightPad);
 
-                // Lối đi trục chính lát gạch & thảm đỏ lên Đài tưởng niệm
                 const walkway = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.08, 44), archMats.plazaFloor);
                 walkway.position.set(0, 0.09, 7.5);
                 worldGroup.add(walkway);
@@ -1567,7 +1594,6 @@
                 redPath.position.set(0, 0.10, 8.2);
                 worldGroup.add(redPath);
 
-                // Sân hành lễ Đài tưởng niệm Hòa Phú
                 const monDeck = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.35, 11.5), archMats.plazaFloor);
                 monDeck.position.set(0, 0.22, -18.5);
                 worldGroup.add(monDeck);
@@ -1601,11 +1627,9 @@
                 censer.position.set(0, 1.95, -15.8);
                 worldGroup.add(censer);
 
-                // Hàng rào bao quanh & Cổng tam quan Hòa Phú
                 buildHoaPhuPerimeterWall();
                 addTripleGate(0, 29.5, 'XÃ HÒA PHÚ');
 
-                // Đặt trọn bộ 147 ngôi mộ theo sơ đồ 10 hàng
                 phuRows.forEach((nums, rIdx) => {
                     const z = -10 + rIdx * 3.5;
                     const half = nums.length / 2;
@@ -1618,7 +1642,6 @@
                     });
                 });
 
-                // Cây xanh dọc lối đi & trong khuôn viên tường rào
                 for (let z = -10; z <= 24; z += 7.0) {
                     addTree(-3.2, 0.08, z, 0.92);
                     addTree(3.2, 0.08, z, 0.92);
@@ -1826,7 +1849,9 @@
             const d = graveObj.data;
             document.getElementById('shCode').textContent = `MỘ ${d.grave_number || '?'} · ${graveObj.rowLabel} · ${graveObj.zoneLabel}`;
             document.getElementById('shStatus').textContent = graveObj.isKnown ? 'Có thông tin' : 'Chưa rõ thông tin';
-            document.getElementById('shName').textContent = d.name || 'Chưa rõ họ tên';
+            document.getElementById('shName').textContent = graveObj.isKnown
+                ? (d.name || 'Chưa rõ họ tên')
+                : UNKNOWN_TRIBUTE_TEXT;
             document.getElementById('shBirth').textContent = d.birth || 'Chưa cập nhật';
             document.getElementById('shDeath').textContent = d.death || 'Chưa cập nhật';
             document.getElementById('shHome').textContent = d.hometown || 'Chưa cập nhật';
@@ -1990,12 +2015,14 @@
                 (!kw || m.name.toLowerCase().includes(kw) || m.hometown.toLowerCase().includes(kw) || m.grave_number === kw)
             );
             items.slice(0, 150).forEach(m => {
+                const known = isKnownMartyrName(m.name);
+                const displayName = known ? m.name : UNKNOWN_TRIBUTE_TEXT;
                 const hasLinkedStory = findMatchingStories(m.name).length > 0;
                 const badge = hasLinkedStory ? `<span class="story-mini-badge">📖 Có tư liệu</span>` : "";
                 const card = document.createElement('div');
                 card.className = 'list-card';
                 card.innerHTML = `
-                    <h4><span>${m.name || 'Chưa rõ họ tên'}</span>${badge}</h4>
+                    <h4><span>${displayName}</span>${badge}</h4>
                     <p><strong>Mộ ${m.grave_number || '?'}</strong> · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''}</p>
                     <p>Quê quán: ${m.hometown || 'Chưa cập nhật'}</p>
                 `;
@@ -2025,11 +2052,12 @@
 
             if (!matches.length) { dd.style.display = 'none'; return; }
             dd.innerHTML = matches.map(m => {
+                const displayName = isKnownMartyrName(m.name) ? m.name : UNKNOWN_TRIBUTE_TEXT;
                 const hasLinkedStory = findMatchingStories(m.name).length > 0;
                 const badge = hasLinkedStory ? `<span class="story-mini-badge">📖 Có tư liệu</span>` : "";
                 return `
                     <div class="search-item" onclick="selectSearchResult('${m.grave_number}', '${m.name.replace(/'/g, "\\'")}', '${(m.zone || '').replace(/'/g, "\\'")}')">
-                        <strong><span>${m.name}</span>${badge}</strong>
+                        <strong><span>${displayName}</span>${badge}</strong>
                         <span>Mộ ${m.grave_number} · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''} · ${m.hometown || ''}</span>
                     </div>
                 `;
