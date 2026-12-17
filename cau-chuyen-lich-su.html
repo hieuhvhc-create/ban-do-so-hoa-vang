@@ -189,7 +189,7 @@
         /* THANH TÌM KIẾM & ĐIỀU HƯỚNG 2 LỚP */
         .controls-wrap {
             background: #fff;
-            padding: 14px;
+            padding: 12px 14px;
             border-radius: 14px;
             border: 1px solid #DBEAFE;
             margin-bottom: 20px;
@@ -590,7 +590,7 @@
                     <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" title="Xóa từ khóa">&times;</button>
                 </div>
             </div>
-            <div class="status-text" id="statusText">Đang tải dữ liệu câu chuyện từ Google Sheets...</div>
+            <div class="status-text" id="statusText">Đang tải dữ liệu...</div>
         </div>
 
         <!-- LỚP 1: MÀN HÌNH CHỌN CHUYÊN MỤC -->
@@ -624,9 +624,8 @@
         const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80";
 
         let allStories = [];
-        let activeCategory = null; // null = Lớp 1 (Chọn chuyên mục), 'all' hoặc tên chuyên mục = Lớp 2
+        let activeCategory = null;
 
-        // Cấu hình biểu tượng, màu sắc và mô tả cho từng chuyên mục
         function getCategoryMeta(catName) {
             const key = (catName || "").toLowerCase();
             if (catName === 'all') {
@@ -799,13 +798,13 @@
                     }
                 },
                 error: function() {
-                    document.getElementById("statusText").innerHTML =
-                        `<span style="color:#B91C1C;">Không thể tải dữ liệu Google Sheets. Vui lòng kiểm tra lại link đã xuất bản CSV.</span>`;
+                    const st = document.getElementById("statusText");
+                    st.style.display = 'block';
+                    st.innerHTML = `<span style="color:#B91C1C;">Không thể tải dữ liệu Google Sheets. Vui lòng kiểm tra lại link đã xuất bản CSV.</span>`;
                 }
             });
         }
 
-        // LỚP 1: Dựng lưới thẻ chuyên mục
         function renderCategoryCards() {
             const grid = document.getElementById('categoriesGrid');
             grid.innerHTML = '';
@@ -840,7 +839,6 @@
             });
         }
 
-        // Thanh chuyển nhanh chuyên mục ở Lớp 2
         function buildQuickFilterBar() {
             const bar = document.getElementById("filterBar");
             bar.innerHTML = '';
@@ -914,7 +912,6 @@
             updateView();
         }
 
-        // Điều phối hiển thị giữa Lớp 1 (Chuyên mục) và Lớp 2 (Danh sách câu chuyện)
         function updateView() {
             const kw = document.getElementById('storySearch').value.toLowerCase().trim();
             const catLayer = document.getElementById('categoryLayer');
@@ -923,17 +920,17 @@
             const searchInput = document.getElementById('storySearch');
             const statusText = document.getElementById('statusText');
 
-            // Đang ở Lớp 1 và không nhập tìm kiếm -> Hiện thẻ chuyên mục
+            // Lớp 1: Ẩn hoàn toàn dòng trạng thái cho giao diện gọn đẹp
             if (!activeCategory && !kw) {
                 catLayer.style.display = 'block';
                 layer2Header.style.display = 'none';
                 storiesGrid.style.display = 'none';
-                searchInput.placeholder = 'Tìm nhanh tên nhân vật, sự kiện trong toàn bộ ' + allStories.length + ' câu chuyện...';
-                statusText.innerHTML = `Kho tư liệu gồm <strong>${allStories.length}</strong> câu chuyện thuộc <strong>${getOrderedCategories().length}</strong> chuyên mục (đồng bộ từ Google Sheets). Hãy chọn 1 chuyên mục bên dưới để đọc.`;
+                statusText.style.display = 'none';
+                searchInput.placeholder = 'Tìm nhanh tên nhân vật, sự kiện hoặc câu chuyện lịch sử...';
                 return;
             }
 
-            // Đang ở Lớp 2 hoặc đang tìm kiếm -> Hiện danh sách câu chuyện
+            // Lớp 2 hoặc đang tìm kiếm
             catLayer.style.display = 'none';
             storiesGrid.style.display = 'grid';
 
@@ -964,10 +961,13 @@
                 return matchCat && matchKw;
             });
 
-            if (kw && !activeCategory) {
-                statusText.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> câu chuyện khớp với từ khóa "<strong>${kw}</strong>" (xóa ô tìm kiếm để quay lại chuyên mục)`;
+            if (kw) {
+                statusText.style.display = 'block';
+                statusText.innerHTML = !activeCategory
+                    ? `Tìm thấy <strong>${filtered.length}</strong> câu chuyện khớp với "<strong>${kw}</strong>" (xóa ô tìm kiếm để quay lại chuyên mục)`
+                    : `Tìm thấy <strong>${filtered.length}</strong> câu chuyện khớp với "<strong>${kw}</strong>" trong mục <strong>${meta.title}</strong>`;
             } else {
-                statusText.innerHTML = `Đang hiển thị <strong>${filtered.length}</strong> câu chuyện trong mục <strong>${meta.title}</strong>`;
+                statusText.style.display = 'none';
             }
 
             storiesGrid.innerHTML = '';
@@ -1040,7 +1040,6 @@
             document.getElementById('modalBody').innerHTML = '';
         }
 
-        // Hỗ trợ nút Back của trình duyệt / điện thoại quay về lớp Chuyên mục
         window.addEventListener('popstate', function(e) {
             if (document.getElementById('storyModal').style.display === 'flex') {
                 closeModal();
