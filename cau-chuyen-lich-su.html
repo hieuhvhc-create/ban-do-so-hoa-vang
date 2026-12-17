@@ -73,9 +73,7 @@
             flex-shrink: 0;
             filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
         }
-        .logo-ccb {
-            transform: scale(1.14);
-        }
+        .logo-ccb { transform: scale(1.14); }
         .header-center {
             text-align: center;
             flex: 1;
@@ -121,7 +119,6 @@
             line-height: 1.4;
         }
 
-        /* TỐI ƯU HEADER TRÊN ĐIỆN THOẠI – CHỐNG RỚT CHỮ */
         @media (max-width: 720px) {
             .hero-header { padding: 7px; }
             .hero-frame {
@@ -133,15 +130,8 @@
                 flex-wrap: wrap;
                 gap: 8px 22px;
             }
-            .header-logo {
-                width: 60px;
-                height: 60px;
-            }
-            .header-center {
-                order: 3;
-                flex-basis: 100%;
-                width: 100%;
-            }
+            .header-logo { width: 60px; height: 60px; }
+            .header-center { order: 3; flex-basis: 100%; width: 100%; }
             .header-org {
                 font-size: clamp(0.7rem, 3.1vw, 0.84rem);
                 letter-spacing: 0.2px;
@@ -196,38 +186,206 @@
             padding: 0 15px;
         }
 
-        /* TÌM KIẾM & LỌC CHUYÊN MỤC */
+        /* THANH TÌM KIẾM & ĐIỀU HƯỚNG 2 LỚP */
         .controls-wrap {
             background: #fff;
             padding: 14px;
             border-radius: 14px;
             border: 1px solid #DBEAFE;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             box-shadow: 0 2px 8px rgba(0, 102, 204, 0.06);
+        }
+        .search-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            position: relative;
         }
         .search-box input {
             width: 100%;
-            padding: 11px 15px;
+            padding: 11px 36px 11px 15px;
             border: 1.5px solid #BFDBFE;
             border-radius: 10px;
             font-size: 0.95rem;
             outline: none;
         }
         .search-box input:focus { border-color: var(--primary); }
-
-        .filter-bar {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 10px;
+        .clear-search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: #E2E8F0;
+            color: #475569;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: none;
+            line-height: 1;
         }
-        .filter-btn {
-            padding: 6px 13px;
-            border-radius: 20px;
+
+        .status-text {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* LỚP 1: LƯỚI THẺ CHUYÊN MỤC */
+        .section-heading {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .cat-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #DBEAFE;
+            box-shadow: 0 4px 14px rgba(0, 60, 130, 0.08);
+            cursor: pointer;
+            transition: transform 0.22s, box-shadow 0.22s;
+            display: flex;
+            flex-direction: column;
+        }
+        .cat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(0, 60, 130, 0.16);
+        }
+        .cat-card-banner {
+            padding: 20px 18px 18px;
+            color: #fff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .cat-icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+        .cat-count-pill {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .cat-card-body {
+            padding: 16px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .cat-card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 7px;
+            line-height: 1.35;
+        }
+        .cat-card-body p {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.55;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+        .cat-card-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--primary);
+            padding-top: 10px;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        /* LỚP 2: THANH TIÊU ĐỀ CHUYÊN MỤC & NÚT QUAY LẠI */
+        .layer2-header {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .layer2-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #fff;
+            padding: 13px 16px;
+            border-radius: 14px;
             border: 1px solid #BFDBFE;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.06);
+        }
+        .btn-back-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1.5px solid #93C5FD;
             background: var(--primary-light);
             color: var(--primary-dark);
-            font-size: 0.82rem;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-back-cat:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .active-cat-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid #BFDBFE;
+            background: #fff;
+            color: var(--primary-dark);
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -238,15 +396,9 @@
             border-color: var(--primary);
         }
 
-        .status-text {
-            margin-top: 10px;
-            font-size: 0.84rem;
-            color: var(--muted);
-        }
-
-        /* DANH SÁCH THẺ CÂU CHUYỆN */
+        /* DANH SÁCH THẺ CÂU CHUYỆN (LỚP 2) */
         .stories-grid {
-            display: grid;
+            display: none;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 18px;
         }
@@ -307,7 +459,27 @@
             color: var(--primary);
         }
 
-        /* MODAL ĐỌC CHI TIẾT */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: #fff;
+            border: 1px dashed #93C5FD;
+            border-radius: 14px;
+            padding: 24px 18px;
+            text-align: center;
+            color: #475569;
+        }
+        .empty-state button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* MODAL ĐỌC CHI TIẾT (LỚP 3) */
         .modal {
             position: fixed;
             inset: 0;
@@ -410,20 +582,36 @@
     </nav>
 
     <main class="container">
+        <!-- THANH TÌM KIẾM -->
         <div class="controls-wrap">
-            <div class="search-box">
-                <input type="text" id="storySearch" placeholder="Tìm tên nhân vật, sự kiện hoặc câu chuyện lịch sử..." oninput="renderStories()">
-            </div>
-            <div class="filter-bar" id="filterBar">
-                <button class="filter-btn active" onclick="setCategory('all', this)">Tất cả</button>
+            <div class="search-row">
+                <div class="search-box">
+                    <input type="text" id="storySearch" placeholder="Tìm nhanh tên nhân vật, sự kiện hoặc câu chuyện lịch sử..." oninput="onSearchChange()">
+                    <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" title="Xóa từ khóa">&times;</button>
+                </div>
             </div>
             <div class="status-text" id="statusText">Đang tải dữ liệu câu chuyện từ Google Sheets...</div>
+        </div>
+
+        <!-- LỚP 1: MÀN HÌNH CHỌN CHUYÊN MỤC -->
+        <section id="categoryLayer">
+            <h2 class="section-heading">📂 Chọn chuyên mục Ký ức &amp; Câu chuyện Lịch sử</h2>
+            <div class="categories-grid" id="categoriesGrid"></div>
+        </section>
+
+        <!-- LỚP 2: THANH QUAY LẠI & DANH SÁCH CÂU CHUYỆN TRONG CHUYÊN MỤC -->
+        <div class="layer2-header" id="layer2Header">
+            <div class="layer2-top">
+                <button class="btn-back-cat" onclick="backToCategories()">← Quay lại chuyên mục</button>
+                <div class="active-cat-title" id="activeCatTitle">Chuyên mục</div>
+            </div>
+            <div class="filter-bar" id="filterBar"></div>
         </div>
 
         <div class="stories-grid" id="storiesGrid"></div>
     </main>
 
-    <!-- MODAL CHI TIẾT -->
+    <!-- MODAL CHI TIẾT (LỚP 3) -->
     <div class="modal" id="storyModal" onclick="closeModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="close-btn" onclick="closeModal()" title="Đóng">&times;</button>
@@ -433,11 +621,76 @@
 
     <script>
         const STORIES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvy0pxLVMSy8kNVanNlbGdcMRgVHCvE42bvnzcXxtYMkKuG-g32QQgX-f4iJUNE0R96zGaZfK8qUn4/pub?gid=1593109928&single=true&output=csv";
-
         const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80";
 
         let allStories = [];
-        let activeCategory = 'all';
+        let activeCategory = null; // null = Lớp 1 (Chọn chuyên mục), 'all' hoặc tên chuyên mục = Lớp 2
+
+        // Cấu hình biểu tượng, màu sắc và mô tả cho từng chuyên mục
+        function getCategoryMeta(catName) {
+            const key = (catName || "").toLowerCase();
+            if (catName === 'all') {
+                return {
+                    icon: '📚',
+                    title: 'Toàn bộ Ký ức & Tư liệu',
+                    desc: 'Xem và tra cứu đầy đủ toàn bộ các câu chuyện, nhân vật và tư liệu lịch sử đã số hóa của xã Hòa Vang.',
+                    gradient: 'linear-gradient(135deg, #1E293B 0%, #334155 100%)',
+                    order: 99
+                };
+            }
+            if (key.includes('truyền thống')) {
+                return {
+                    icon: '🏛️',
+                    title: catName,
+                    desc: 'Lời mở đầu và lược sử truyền thống yêu nước, đấu tranh cách mạng vẻ vang của Đảng bộ và Nhân dân xã Hòa Vang.',
+                    gradient: 'linear-gradient(135deg, #003B7A 0%, #0066CC 100%)',
+                    order: 1
+                };
+            }
+            if (key.includes('anh hùng') && key.includes('liệt')) {
+                return {
+                    icon: '⭐',
+                    title: catName,
+                    desc: 'Tiểu sử, quá trình hoạt động cách mạng và tấm gương chiến đấu, hy sinh anh dũng của các Anh hùng – Liệt sĩ.',
+                    gradient: 'linear-gradient(135deg, #991B1B 0%, #DC2626 100%)',
+                    order: 2
+                };
+            }
+            if (key.includes('mẹ việt nam')) {
+                return {
+                    icon: '🌺',
+                    title: catName,
+                    desc: 'Khắc ghi công ơn, sự hy sinh thầm lặng và tấm lòng sắt son của các Mẹ Việt Nam Anh hùng quê hương Hòa Vang.',
+                    gradient: 'linear-gradient(135deg, #9D174D 0%, #DB2777 100%)',
+                    order: 3
+                };
+            }
+            if (key.includes('trận đánh')) {
+                return {
+                    icon: '🔥',
+                    title: catName,
+                    desc: 'Ký ức những trận đánh tiêu biểu, mưu trí và chiến công oanh liệt trong hai cuộc kháng chiến chống giặc ngoại xâm.',
+                    gradient: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)',
+                    order: 4
+                };
+            }
+            if (key.includes('thơ ca') || key.includes('tri ân')) {
+                return {
+                    icon: '📜',
+                    title: catName,
+                    desc: 'Những vần thơ, bài vè, lời tri ân sâu lắng thể hiện tình đồng đội và đạo lý "Uống nước nhớ nguồn".',
+                    gradient: 'linear-gradient(135deg, #0F766E 0%, #0D9488 100%)',
+                    order: 5
+                };
+            }
+            return {
+                icon: '📖',
+                title: catName,
+                desc: 'Tuyển tập câu chuyện và tư liệu lịch sử quý báu về mảnh đất và con người Hòa Vang anh hùng.',
+                gradient: 'linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%)',
+                order: 50
+            };
+        }
 
         function extractDriveId(url) {
             if (!url) return null;
@@ -496,6 +749,12 @@
                 </div>`;
         }
 
+        function getOrderedCategories() {
+            const uniqueCats = [...new Set(allStories.map(s => s.category))];
+            uniqueCats.sort((a, b) => getCategoryMeta(a).order - getCategoryMeta(b).order);
+            return uniqueCats;
+        }
+
         function loadStories() {
             Papa.parse(STORIES_SHEET_CSV_URL, {
                 download: true,
@@ -518,11 +777,26 @@
                         }))
                         .filter(item => item.title !== "");
 
-                    buildCategoryFilters();
-                    renderStories();
+                    renderCategoryCards();
+                    buildQuickFilterBar();
 
-                    const qrId = new URLSearchParams(window.location.search).get('id');
-                    if (qrId) openStory(qrId);
+                    const params = new URLSearchParams(window.location.search);
+                    const urlCat = params.get('cat');
+                    const qrId = params.get('id');
+
+                    if (urlCat) {
+                        openCategory(urlCat, false);
+                    } else {
+                        updateView();
+                    }
+
+                    if (qrId) {
+                        const target = allStories.find(item => String(item.id) === String(qrId));
+                        if (target && !urlCat) {
+                            openCategory(target.category, false);
+                        }
+                        openStory(qrId);
+                    }
                 },
                 error: function() {
                     document.getElementById("statusText").innerHTML =
@@ -531,34 +805,157 @@
             });
         }
 
-        function buildCategoryFilters() {
+        // LỚP 1: Dựng lưới thẻ chuyên mục
+        function renderCategoryCards() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+
+            const categories = getOrderedCategories();
+            const cardKeys = [...categories, 'all'];
+
+            cardKeys.forEach(catKey => {
+                const meta = getCategoryMeta(catKey);
+                const count = catKey === 'all'
+                    ? allStories.length
+                    : allStories.filter(s => s.category === catKey).length;
+
+                const card = document.createElement('div');
+                card.className = 'cat-card';
+                card.onclick = () => openCategory(catKey, true);
+                card.innerHTML = `
+                    <div class="cat-card-banner" style="background: ${meta.gradient};">
+                        <div class="cat-icon-circle">${meta.icon}</div>
+                        <span class="cat-count-pill">${count} câu chuyện</span>
+                    </div>
+                    <div class="cat-card-body">
+                        <h3>${meta.title}</h3>
+                        <p>${meta.desc}</p>
+                        <div class="cat-card-cta">
+                            <span>Xem danh sách bài viết</span>
+                            <span>Khám phá →</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Thanh chuyển nhanh chuyên mục ở Lớp 2
+        function buildQuickFilterBar() {
             const bar = document.getElementById("filterBar");
-            const categories = [...new Set(allStories.map(s => s.category))];
-            bar.innerHTML = `<button class="filter-btn active" onclick="setCategory('all', this)">Tất cả (${allStories.length})</button>`;
-            categories.forEach(cat => {
-                const count = allStories.filter(s => s.category === cat).length;
+            bar.innerHTML = '';
+            const categories = ['all', ...getOrderedCategories()];
+
+            categories.forEach(catKey => {
+                const meta = getCategoryMeta(catKey);
+                const count = catKey === 'all'
+                    ? allStories.length
+                    : allStories.filter(s => s.category === catKey).length;
+
                 const btn = document.createElement("button");
                 btn.className = "filter-btn";
-                btn.textContent = `${cat} (${count})`;
-                btn.onclick = () => setCategory(cat, btn);
+                btn.dataset.cat = catKey;
+                btn.textContent = catKey === 'all' ? `Tất cả (${count})` : `${meta.icon} ${catKey} (${count})`;
+                btn.onclick = () => openCategory(catKey, true);
                 bar.appendChild(btn);
             });
         }
 
-        function setCategory(cat, btnEl) {
-            activeCategory = cat;
-            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-            btnEl.classList.add("active");
-            renderStories();
+        function openCategory(catKey, pushHistory = true) {
+            activeCategory = catKey;
+            document.getElementById('storySearch').value = '';
+            document.getElementById('clearSearchBtn').style.display = 'none';
+
+            if (pushHistory) {
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('cat', catKey);
+                    url.searchParams.delete('id');
+                    window.history.pushState({ cat: catKey }, '', url.toString());
+                } catch (e) {}
+            }
+
+            updateView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function renderStories() {
+        function backToCategories(pushHistory = true) {
+            activeCategory = null;
+            document.getElementById('storySearch').value = '';
+            document.getElementById('clearSearchBtn').style.display = 'none';
+
+            if (pushHistory) {
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.delete('cat');
+                    url.searchParams.delete('id');
+                    window.history.pushState({ cat: null }, '', url.toString());
+                } catch (e) {}
+            }
+
+            updateView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function onSearchChange() {
+            const kw = document.getElementById('storySearch').value.trim();
+            document.getElementById('clearSearchBtn').style.display = kw ? 'block' : 'none';
+            updateView();
+        }
+
+        function clearSearch() {
+            document.getElementById('storySearch').value = '';
+            document.getElementById('clearSearchBtn').style.display = 'none';
+            updateView();
+        }
+
+        function searchAllWithCurrentKeyword() {
+            activeCategory = 'all';
+            updateView();
+        }
+
+        // Điều phối hiển thị giữa Lớp 1 (Chuyên mục) và Lớp 2 (Danh sách câu chuyện)
+        function updateView() {
             const kw = document.getElementById('storySearch').value.toLowerCase().trim();
-            const grid = document.getElementById('storiesGrid');
-            grid.innerHTML = '';
+            const catLayer = document.getElementById('categoryLayer');
+            const layer2Header = document.getElementById('layer2Header');
+            const storiesGrid = document.getElementById('storiesGrid');
+            const searchInput = document.getElementById('storySearch');
+            const statusText = document.getElementById('statusText');
+
+            // Đang ở Lớp 1 và không nhập tìm kiếm -> Hiện thẻ chuyên mục
+            if (!activeCategory && !kw) {
+                catLayer.style.display = 'block';
+                layer2Header.style.display = 'none';
+                storiesGrid.style.display = 'none';
+                searchInput.placeholder = 'Tìm nhanh tên nhân vật, sự kiện trong toàn bộ ' + allStories.length + ' câu chuyện...';
+                statusText.innerHTML = `Kho tư liệu gồm <strong>${allStories.length}</strong> câu chuyện thuộc <strong>${getOrderedCategories().length}</strong> chuyên mục (đồng bộ từ Google Sheets). Hãy chọn 1 chuyên mục bên dưới để đọc.`;
+                return;
+            }
+
+            // Đang ở Lớp 2 hoặc đang tìm kiếm -> Hiện danh sách câu chuyện
+            catLayer.style.display = 'none';
+            storiesGrid.style.display = 'grid';
+
+            const effectiveCat = activeCategory || 'all';
+            const meta = getCategoryMeta(effectiveCat);
+
+            if (activeCategory) {
+                layer2Header.style.display = 'flex';
+                document.getElementById('activeCatTitle').innerHTML = `${meta.icon} ${meta.title}`;
+                searchInput.placeholder = activeCategory === 'all'
+                    ? 'Tìm trong toàn bộ ' + allStories.length + ' câu chuyện...'
+                    : `Tìm trong chuyên mục "${activeCategory}"...`;
+
+                document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.cat === activeCategory);
+                });
+            } else {
+                layer2Header.style.display = 'none';
+            }
 
             const filtered = allStories.filter(s => {
-                const matchCat = activeCategory === 'all' || s.category === activeCategory;
+                const matchCat = effectiveCat === 'all' || s.category === effectiveCat;
                 const matchKw = !kw ||
                     s.title.toLowerCase().includes(kw) ||
                     s.summary.toLowerCase().includes(kw) ||
@@ -567,11 +964,22 @@
                 return matchCat && matchKw;
             });
 
-            document.getElementById("statusText").innerHTML =
-                `Hiển thị <strong>${filtered.length}</strong> câu chuyện lịch sử (đồng bộ từ Google Sheets)`;
+            if (kw && !activeCategory) {
+                statusText.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> câu chuyện khớp với từ khóa "<strong>${kw}</strong>" (xóa ô tìm kiếm để quay lại chuyên mục)`;
+            } else {
+                statusText.innerHTML = `Đang hiển thị <strong>${filtered.length}</strong> câu chuyện trong mục <strong>${meta.title}</strong>`;
+            }
+
+            storiesGrid.innerHTML = '';
 
             if (!filtered.length) {
-                grid.innerHTML = '<p style="color:#64748B;">Không tìm thấy câu chuyện phù hợp.</p>';
+                const canExpand = activeCategory && activeCategory !== 'all' && kw;
+                storiesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div>Không tìm thấy câu chuyện phù hợp${canExpand ? ` trong mục "${activeCategory}"` : ''}.</div>
+                        ${canExpand ? `<button onclick="searchAllWithCurrentKeyword()">Tìm trong toàn bộ ${allStories.length} câu chuyện</button>` : ''}
+                    </div>
+                `;
                 return;
             }
 
@@ -594,7 +1002,7 @@
                         </div>
                     </div>
                 `;
-                grid.appendChild(card);
+                storiesGrid.appendChild(card);
             });
         }
 
@@ -631,6 +1039,16 @@
             document.getElementById('storyModal').style.display = 'none';
             document.getElementById('modalBody').innerHTML = '';
         }
+
+        // Hỗ trợ nút Back của trình duyệt / điện thoại quay về lớp Chuyên mục
+        window.addEventListener('popstate', function(e) {
+            if (document.getElementById('storyModal').style.display === 'flex') {
+                closeModal();
+            }
+            const params = new URLSearchParams(window.location.search);
+            activeCategory = (e.state && e.state.cat !== undefined) ? e.state.cat : params.get('cat');
+            updateView();
+        });
 
         loadStories();
     </script>
