@@ -1,467 +1,750 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VZHXVRX7XZ"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-VZHXVRX7XZ');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VZHXVRX7XZ');
     </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Không gian số Văn hóa – Lịch sử Xã Hòa Vang</title>
-    <meta property="og:title" content="Không gian số Văn hóa – Lịch sử Xã Hòa Vang" />
-    <meta property="og:description" content="Cổng thông tin tích hợp: Bản đồ Di tích, Du lịch Phú Túc, Số hóa Nghĩa trang Liệt sĩ và Câu chuyện Lịch sử – Đoàn TNCS Hồ Chí Minh Xã Hòa Vang." />
-    <meta property="og:image" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/images/thumb-facebook.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bản đồ số Di tích Lịch sử – Văn hóa Xã Hòa Vang</title>
+
+    <!-- Open Graph cho chia sẻ Facebook / Zalo -->
+    <meta property="og:title" content="Bản đồ số Di tích Lịch sử - Văn hóa Xã Hòa Vang" />
+    <meta property="og:description" content="Khám phá Hòa Vang – Chạm vào những dấu son lịch sử. Công trình số hóa của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
+    <meta property="og:image" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/images/bia-di-tich.jpg" />
+    <meta property="og:url" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/" />
+    <meta property="og:type" content="website" />
 
     <style>
         :root {
             --primary: #0066CC;
             --primary-dark: #004C99;
             --primary-light: #EBF5FF;
-            --bg: #F5F9FF;
-            --text: #1E293B;
-            --muted: #64748B;
+            --bg: #F4F8FD;
+            --surface: #FFFFFF;
+            --text: #0F172A;
+            --muted: #475569;
+            --border: #DBEAFE;
+            --bottom-nav-h: 64px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
-            padding-bottom: 70px;
+            padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px);
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* HEADER XANH THANH NIÊN */
-        .portal-header {
-            background: linear-gradient(135deg, #0052A3 0%, #0077E6 100%);
-            color: #fff;
-            padding: 18px 16px 24px;
-            text-align: center;
-            box-shadow: 0 4px 16px rgba(0, 102, 204, 0.2);
+        /* THANH THƯƠNG HIỆU MỎNG TRÊN CÙNG */
+        .app-topbar {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(0, 56, 118, 0.06);
         }
-        .header-brand {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-        .header-brand img {
-            width: 42px;
-            height: 42px;
-            object-fit: contain;
-            background: #fff;
-            border-radius: 50%;
-            padding: 3px;
-        }
-        .header-org {
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            opacity: 0.95;
-            text-transform: uppercase;
-        }
-        .portal-header h1 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin: 4px 0;
-        }
-        .portal-header p {
-            font-size: 0.9rem;
-            opacity: 0.92;
-        }
-
-        /* KHUNG NỘI DUNG CHÍNH */
-        .main-wrap {
+        .topbar-inner {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 16px;
-        }
-
-        /* HERO SLIDER */
-        .hero-slider {
-            position: relative;
-            border-radius: 18px;
-            overflow: hidden;
-            height: 280px;
-            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.15);
-            margin-bottom: 22px;
-            background: #004C99;
-        }
-        @media (min-width: 768px) { .hero-slider { height: 360px; } }
-        .slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.6s ease;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: flex-end;
-        }
-        .slide.active { opacity: 1; z-index: 2; }
-        .slide-overlay {
-            width: 100%;
-            padding: 24px 20px 20px;
-            background: linear-gradient(to top, rgba(0, 56, 122, 0.92) 0%, rgba(0, 102, 204, 0.45) 60%, transparent 100%);
-            color: #fff;
-        }
-        .slide-badge {
-            display: inline-block;
-            background: #38BDF8;
-            color: #003366;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-        }
-        .slide-overlay h2 { font-size: 1.25rem; margin-bottom: 4px; }
-        .slide-overlay p { font-size: 0.88rem; opacity: 0.92; }
-
-        .slider-dots {
-            position: absolute;
-            bottom: 12px;
-            right: 16px;
-            z-index: 5;
-            display: flex;
-            gap: 6px;
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.45);
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-        .dot.active { width: 22px; border-radius: 10px; background: #fff; }
-
-        /* TIÊU ĐỀ MỤC */
-        .section-title {
+            padding: 9px 16px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin: 8px 0 14px;
+            gap: 10px;
         }
-        .section-title h3 {
-            font-size: 1.1rem;
+        .topbar-logo {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .topbar-text {
+            min-width: 0;
+            line-height: 1.25;
+        }
+        .topbar-title {
+            font-size: 0.96rem;
             font-weight: 800;
             color: var(--primary-dark);
-            border-left: 4px solid var(--primary);
-            padding-left: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .topbar-sub {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #64748B;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* 4 THẺ PHÂN HỆ (VISUAL CARDS) */
-        .modules-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin-bottom: 26px;
-        }
-        @media (min-width: 900px) {
-            .modules-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        }
-        .module-card {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            height: 210px;
-            text-decoration: none;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            background-size: cover;
-            background-position: center;
-            box-shadow: 0 6px 16px rgba(0, 102, 204, 0.14);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            border: 2px solid #fff;
-        }
-        .module-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0, 102, 204, 0.25);
-        }
-        .module-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0, 48, 107, 0.92) 10%, rgba(0, 102, 204, 0.35) 65%, rgba(0,0,0,0.1) 100%);
-        }
-        .module-content {
-            position: relative;
-            z-index: 2;
-            padding: 14px;
-        }
-        .module-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(4px);
-            border-radius: 10px;
-            font-size: 1.2rem;
-            margin-bottom: 8px;
-        }
-        .module-content h4 {
-            font-size: 1rem;
-            font-weight: 800;
-            margin-bottom: 4px;
-            line-height: 1.3;
-        }
-        .module-content p {
-            font-size: 0.78rem;
-            opacity: 0.9;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        /* KHUNG CHÍNH */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 16px 8px;
         }
 
-        /* THƯ VIỆN ẢNH NỔI BẬT CUỘN NGANG */
-        .gallery-strip {
-            display: flex;
-            gap: 12px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            scrollbar-width: none;
-        }
-        .gallery-strip::-webkit-scrollbar { display: none; }
-        .gallery-item {
-            flex: 0 0 230px;
-            background: #fff;
-            border-radius: 14px;
-            overflow: hidden;
-            text-decoration: none;
-            color: var(--text);
-            border: 1px solid #DBEAFE;
-            box-shadow: 0 4px 10px rgba(0, 102, 204, 0.08);
-            transition: transform 0.2s;
-        }
-        .gallery-item:hover { transform: translateY(-3px); }
-        .gallery-item img {
+        /* BANNER TRƯỢT (HERO CAROUSEL) */
+        .hero-carousel {
+            position: relative;
             width: 100%;
-            height: 135px;
+            height: clamp(220px, 44vw, 430px);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #0B223D;
+            box-shadow: 0 10px 28px rgba(0, 50, 110, 0.18);
+            margin-bottom: 26px;
+            touch-action: pan-y;
+        }
+        .slides-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .hero-slide {
+            position: relative;
+            min-width: 100%;
+            height: 100%;
+            text-decoration: none;
+            color: #FFFFFF;
+            overflow: hidden;
+            display: block;
+            background: #0B223D;
+        }
+        .hero-slide.slide-history {
+            background: linear-gradient(90deg, #2D0F07 0%, #4E1B0E 50%, #240B06 100%);
+        }
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             display: block;
         }
-        .gallery-caption {
-            padding: 10px 12px;
+        .hero-slide.slide-ditich img { object-position: center 62%; }
+        .hero-slide.slide-phutuc img { object-position: center 55%; }
+        .hero-slide.slide-ntls img { object-position: center 64%; }
+        .hero-slide.slide-history img {
+            object-fit: contain;
+            object-position: center center;
         }
-        .gallery-caption span {
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(5, 18, 38, 0.05) 0%,
+                rgba(5, 18, 38, 0.22) 48%,
+                rgba(4, 15, 34, 0.88) 100%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: 24px 28px 26px;
+        }
+        .slide-badge {
+            display: inline-block;
+            background: #0EA5E9;
+            color: #FFFFFF;
             font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--primary-light);
-            padding: 2px 8px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+        .slide-badge.green { background: #16A34A; }
+        .slide-badge.red { background: #DC2626; }
+        .slide-badge.amber { background: #D97706; }
+
+        .slide-title {
+            font-size: clamp(1.12rem, 2.8vw, 1.85rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            max-width: 720px;
+        }
+        .slide-desc {
+            font-size: clamp(0.8rem, 1.35vw, 0.96rem);
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.45;
+            max-width: 650px;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        /* NÚT CHUYỂN SLIDE */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            color: #FFFFFF;
+            font-size: 1.25rem;
+            cursor: pointer;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .carousel-btn:hover { background: rgba(0, 102, 204, 0.85); }
+        .carousel-btn.prev { left: 12px; }
+        .carousel-btn.next { right: 12px; }
+
+        .carousel-dots {
+            position: absolute;
+            right: 20px;
+            bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 5;
+        }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            transition: all 0.25s;
+            padding: 0;
+        }
+        .carousel-dot.active {
+            width: 24px;
+            background: #FFFFFF;
+        }
+
+        /* TIÊU ĐỀ MỤC */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 11px;
+            margin: 0 0 14px;
+            line-height: 1.3;
+        }
+
+        /* 4 PHÂN HỆ KHÔNG GIAN SỐ (ẢNH 16:9 NGUYÊN BẢN + THÔNG TIN RÕ RÀNG) */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .module-card {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(0, 60, 130, 0.07);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 60, 130, 0.14);
+            border-color: #93C5FD;
+        }
+        .module-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0B223D;
+            overflow: hidden;
+        }
+        .module-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .module-card:hover .module-thumb img {
+            transform: scale(1.05);
+        }
+        .module-icon-badge {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         }
-        .gallery-caption h5 {
-            font-size: 0.88rem;
-            margin-top: 6px;
-            color: var(--text);
+        .module-body {
+            padding: 13px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
-
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 20px 16px;
+        .module-body h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        .module-body p {
+            font-size: 0.83rem;
             color: var(--muted);
-            font-size: 0.85rem;
-            margin-top: 12px;
-            border-top: 1px solid #DBEAFE;
-            background: #fff;
+            line-height: 1.48;
+            flex: 1;
+            margin-bottom: 10px;
         }
-        footer strong { color: var(--primary-dark); }
+        .module-cta {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid #F1F5F9;
+        }
 
-        /* THANH ĐIỀU HƯỚNG DƯỚI CÙNG CHO ĐIỆN THOẠI / ZALO */
+        /* KHÁM PHÁ NHANH QUA HÌNH ẢNH */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .gallery-item {
+            position: relative;
+            display: block;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0B223D;
+            box-shadow: 0 4px 12px rgba(0, 50, 110, 0.09);
+            text-decoration: none;
+            border: 1px solid rgba(219, 234, 254, 0.9);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+        .gallery-caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 18px 10px 8px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(4, 15, 34, 0.82) 100%);
+            color: #FFFFFF;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* CHÂN TRANG GỌN */
+        .site-footer {
+            text-align: center;
+            padding: 16px 12px 10px;
+            border-top: 1px solid var(--border);
+            color: #64748B;
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+        .site-footer strong {
+            color: var(--primary-dark);
+        }
+
+        /* THANH ĐIỀU HƯỚNG CỐ ĐỊNH DƯỚI CÙNG */
         .bottom-nav {
             position: fixed;
-            bottom: 0;
             left: 0;
             right: 0;
-            background: #fff;
+            bottom: 0;
+            height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+            padding-bottom: env(safe-area-inset-bottom);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-top: 1px solid #DBEAFE;
-            display: flex;
-            justify-content: space-around;
-            padding: 6px 4px;
-            z-index: 999;
-            box-shadow: 0 -4px 12px rgba(0, 102, 204, 0.08);
+            box-shadow: 0 -4px 18px rgba(0, 50, 110, 0.08);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            z-index: 60;
         }
-        .bottom-nav a {
-            text-decoration: none;
-            color: var(--muted);
-            font-size: 0.7rem;
-            font-weight: 600;
+        .bottom-nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
-            padding: 4px 6px;
-            border-radius: 8px;
+            justify-content: center;
+            gap: 3px;
+            text-decoration: none;
+            color: #64748B;
+            font-size: 0.74rem;
+            font-weight: 600;
+            transition: color 0.2s;
         }
-        .bottom-nav a.active {
+        .bottom-nav-item .nav-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .bottom-nav-item.active {
             color: var(--primary);
-            background: var(--primary-light);
+            font-weight: 800;
         }
-        .bottom-nav .nav-ico { font-size: 1.2rem; }
+        .bottom-nav-item:hover {
+            color: var(--primary-dark);
+        }
+
+        /* RESPONSIVE CHO TABLET & ĐIỆN THOẠI */
+        @media (max-width: 960px) {
+            .modules-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 12px 12px 6px; }
+            .hero-carousel {
+                height: clamp(205px, 56vw, 260px);
+                border-radius: 16px;
+                margin-bottom: 22px;
+            }
+            .slide-overlay {
+                padding: 14px 14px 18px;
+            }
+            .slide-desc {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                padding-right: 48px;
+            }
+            .carousel-btn { display: none; }
+            .carousel-dots {
+                right: 12px;
+                bottom: 12px;
+            }
+            .section-title {
+                font-size: 1.05rem;
+                margin-bottom: 12px;
+            }
+            .modules-grid { gap: 10px; }
+            .module-body { padding: 10px 11px 12px; }
+            .module-body h3 { font-size: 0.92rem; }
+            .module-body p {
+                font-size: 0.78rem;
+                margin-bottom: 8px;
+            }
+            .module-cta { font-size: 0.74rem; }
+            .module-icon-badge {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+                top: 7px;
+                left: 7px;
+            }
+            .gallery-caption { font-size: 0.74rem; }
+            .bottom-nav-item { font-size: 0.68rem; }
+        }
     </style>
 </head>
 <body>
 
-    <header class="portal-header">
-        <div class="header-brand">
-            <img src="images/logo-doan.png" alt="Logo Đoàn">
-            <div class="header-org">Đoàn TNCS Hồ Chí Minh Xã Hòa Vang</div>
+    <!-- THANH TIÊU ĐỀ GỌN -->
+    <header class="app-topbar">
+        <div class="topbar-inner">
+            <img src="images/logo-doan.png" alt="Logo Đoàn TNCS Hồ Chí Minh" class="topbar-logo" onerror="this.style.display='none'">
+            <div class="topbar-text">
+                <div class="topbar-title">Bản đồ số Di tích Lịch sử – Văn hóa Xã Hòa Vang</div>
+                <div class="topbar-sub">Đoàn TNCS Hồ Chí Minh xã Hòa Vang · TP. Đà Nẵng</div>
+            </div>
         </div>
-        <h1>KHÔNG GIAN SỐ VĂN HÓA – LỊCH SỬ</h1>
-        <p>Tuổi trẻ Hòa Vang xung kích chuyển đổi số – Giữ gìn hồn cốt quê hương</p>
     </header>
 
-    <main class="main-wrap">
-        <!-- BANNER TRÌNH CHIẾU -->
-        <section class="hero-slider" id="heroSlider">
-            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80');">
-                <div class="slide-overlay">
-                    <span class="slide-badge">Di sản Hòa Vang</span>
-                    <h2>Bản đồ số Di tích Lịch sử – Văn hóa</h2>
-                    <p>Khám phá Đình làng Túy Loan và các địa chỉ đỏ cách mạng trên nền tảng số.</p>
-                </div>
+    <main class="container">
+
+        <!-- BANNER TRƯỢT 4 ẢNH THỰC TẾ -->
+        <section class="hero-carousel" id="heroCarousel" aria-label="Tiêu điểm Không gian số Hòa Vang">
+            <div class="slides-track" id="slidesTrack">
+                <!-- Slide 1: Di tích -->
+                <a href="di-tich.html" class="hero-slide slide-ditich">
+                    <img src="images/bia-di-tich.jpg" alt="Đình làng Túy Loan – xã Hòa Vang" loading="eager">
+                    <div class="slide-overlay">
+                        <span class="slide-badge">Di sản Hòa Vang</span>
+                        <h1 class="slide-title">Bản đồ số Di tích Lịch sử – Văn hóa</h1>
+                        <p class="slide-desc">Khám phá Đình làng Túy Loan và các địa chỉ đỏ cách mạng trên nền tảng số.</p>
+                    </div>
+                </a>
+
+                <!-- Slide 2: Phú Túc -->
+                <a href="du-lich-phu-tuc.html" class="hero-slide slide-phutuc">
+                    <img src="images/bia-phu-tuc.jpg" alt="Nhà Gươl và múa Tung Tung Za Za tại Phú Túc" loading="lazy">
+                    <div class="slide-overlay">
+                        <span class="slide-badge green">Văn hóa &amp; Du lịch</span>
+                        <h2 class="slide-title">Khám phá Văn hóa &amp; Du lịch Phú Túc</h2>
+                        <p class="slide-desc">Nhà Gươl, điệu múa Tung Tung Za Za, ẩm thực Cơ Tu và 11 điểm du lịch sinh thái.</p>
+                    </div>
+                </a>
+
+                <!-- Slide 3: Số hóa NTLS -->
+                <a href="so-hoa-liet-si.html" class="hero-slide slide-ntls">
+                    <img src="images/bia-ntls.jpg" alt="Nghĩa trang liệt sĩ xã Hòa Vang" loading="lazy">
+                    <div class="slide-overlay">
+                        <span class="slide-badge red">Tri ân &amp; Tưởng niệm</span>
+                        <h2 class="slide-title">Số hóa Nghĩa trang Liệt sĩ 3D</h2>
+                        <p class="slide-desc">Sơ đồ 3D và tra cứu vị trí mộ liệt sĩ tại NTLS Hòa Phú – Hòa Phong.</p>
+                    </div>
+                </a>
+
+                <!-- Slide 4: Câu chuyện lịch sử -->
+                <a href="cau-chuyen-lich-su.html" class="hero-slide slide-history">
+                    <img src="images/bia-lich-su.jpg" alt="Câu chuyện thời hoa lửa xã Hòa Vang" loading="lazy">
+                    <div class="slide-overlay">
+                        <span class="slide-badge amber">Ký ức cách mạng</span>
+                        <h2 class="slide-title">Ký ức &amp; Câu chuyện Lịch sử</h2>
+                        <p class="slide-desc">Gương anh hùng liệt sĩ, Mẹ Việt Nam Anh hùng và những trận đánh hào hùng.</p>
+                    </div>
+                </a>
             </div>
-            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80');">
-                <div class="slide-overlay">
-                    <span class="slide-badge">Văn hóa & Du lịch</span>
-                    <h2>Điểm đến Phú Túc – Bản sắc đại ngàn Cơ Tu</h2>
-                    <p>Trải nghiệm Nhà Gươl, lễ hội cồng chiêng, ẩm thực và 11 khu du lịch sinh thái.</p>
-                </div>
-            </div>
-            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80');">
-                <div class="slide-overlay">
-                    <span class="slide-badge">Đền ơn đáp nghĩa</span>
-                    <h2>Số hóa Nghĩa trang Liệt sĩ & Câu chuyện Lịch sử</h2>
-                    <p>Tra cứu trực tuyến hơn 1.080 phần mộ liệt sĩ Hòa Phú – Hòa Phong và ký ức hào hùng.</p>
-                </div>
-            </div>
-            <div class="slider-dots" id="sliderDots"></div>
+
+            <button class="carousel-btn prev" id="prevSlide" aria-label="Ảnh trước">‹</button>
+            <button class="carousel-btn next" id="nextSlide" aria-label="Ảnh tiếp">›</button>
+            <div class="carousel-dots" id="carouselDots"></div>
         </section>
 
-        <!-- 4 PHÂN HỆ CHÍNH -->
-        <div class="section-title">
-            <h3>4 Phân hệ Không gian số</h3>
-        </div>
-
+        <!-- 4 PHÂN HỆ KHÔNG GIAN SỐ -->
+        <h2 class="section-title">4 Phân hệ Không gian số</h2>
         <section class="modules-grid">
-            <a href="di-tich.html" class="module-card" style="background-image: url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80');">
-                <div class="module-content">
-                    <div class="module-icon">🏛️</div>
-                    <h4>Di tích Lịch sử</h4>
+            <a href="di-tich.html" class="module-card">
+                <div class="module-thumb">
+                    <img src="images/bia-di-tich.jpg" alt="Di tích Lịch sử xã Hòa Vang" loading="eager">
+                    <span class="module-icon-badge" aria-hidden="true">🏛️</span>
+                </div>
+                <div class="module-body">
+                    <h3>Di tích Lịch sử</h3>
                     <p>Bản đồ số tương tác các di tích văn hóa, lịch sử xã Hòa Vang.</p>
+                    <div class="module-cta"><span>Khám phá</span><span>→</span></div>
                 </div>
             </a>
 
-            <a href="du-lich-phu-tuc.html" class="module-card" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80');">
-                <div class="module-content">
-                    <div class="module-icon">🌿</div>
-                    <h4>Văn hóa Phú Túc</h4>
+            <a href="du-lich-phu-tuc.html" class="module-card">
+                <div class="module-thumb">
+                    <img src="images/bia-phu-tuc.jpg" alt="Văn hóa và Du lịch Phú Túc" loading="eager">
+                    <span class="module-icon-badge" aria-hidden="true">🌿</span>
+                </div>
+                <div class="module-body">
+                    <h3>Văn hóa Phú Túc</h3>
                     <p>Nhà Gươl, làng nghề Cơ Tu, ẩm thực và 11 KDL sinh thái.</p>
+                    <div class="module-cta"><span>Khám phá</span><span>→</span></div>
                 </div>
             </a>
 
-            <a href="so-hoa-liet-si.html" class="module-card" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80');">
-                <div class="module-content">
-                    <div class="module-icon">⭐</div>
-                    <h4>Số hóa NTLS</h4>
+            <a href="so-hoa-liet-si.html" class="module-card">
+                <div class="module-thumb">
+                    <img src="images/bia-ntls.jpg" alt="Số hóa Nghĩa trang Liệt sĩ" loading="eager">
+                    <span class="module-icon-badge" aria-hidden="true">⭐</span>
+                </div>
+                <div class="module-body">
+                    <h3>Số hóa NTLS</h3>
                     <p>Sơ đồ 3D và tra cứu mộ liệt sĩ Hòa Phú – Hòa Phong.</p>
+                    <div class="module-cta"><span>Tra cứu 3D</span><span>→</span></div>
                 </div>
             </a>
 
-            <a href="cau-chuyen-lich-su.html" class="module-card" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80');">
-                <div class="module-content">
-                    <div class="module-icon">📖</div>
-                    <h4>Câu chuyện Lịch sử</h4>
+            <a href="cau-chuyen-lich-su.html" class="module-card">
+                <div class="module-thumb">
+                    <img src="images/bia-lich-su.jpg" alt="Câu chuyện Lịch sử Hòa Vang" loading="eager">
+                    <span class="module-icon-badge" aria-hidden="true">📖</span>
+                </div>
+                <div class="module-body">
+                    <h3>Câu chuyện Lịch sử</h3>
                     <p>Ký ức kháng chiến, gương anh hùng và audio kể chuyện.</p>
+                    <div class="module-cta"><span>Đọc &amp; nghe</span><span>→</span></div>
                 </div>
             </a>
         </section>
 
-        <!-- KHOẢNH KHẮC NỔI BẬT -->
-        <div class="section-title">
-            <h3>Khám phá nhanh qua hình ảnh</h3>
-        </div>
-
-        <section class="gallery-strip">
+        <!-- KHÁM PHÁ NHANH QUA HÌNH ẢNH -->
+        <h2 class="section-title">Khám phá nhanh qua hình ảnh</h2>
+        <section class="gallery-grid">
             <a href="di-tich.html" class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=500&q=80" alt="Đình làng Túy Loan">
-                <div class="gallery-caption">
-                    <span>Di tích</span>
-                    <h5>Đình làng Túy Loan cổ kính</h5>
-                </div>
+                <img src="images/bia-di-tich.jpg" alt="Đình làng Túy Loan" loading="lazy">
+                <span class="gallery-caption">Đình làng Túy Loan</span>
             </a>
             <a href="du-lich-phu-tuc.html" class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" alt="Nhà Gươl Phú Túc">
-                <div class="gallery-caption">
-                    <span>Phú Túc</span>
-                    <h5>Nhà Gươl & Văn hóa Cơ Tu</h5>
-                </div>
+                <img src="images/bia-phu-tuc.jpg" alt="Nhà Gươl &amp; múa Tung Tung Za Za" loading="lazy">
+                <span class="gallery-caption">Văn hóa Phú Túc</span>
             </a>
             <a href="so-hoa-liet-si.html" class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" alt="Nghĩa trang Liệt sĩ">
-                <div class="gallery-caption">
-                    <span>Tri ân</span>
-                    <h5>Tra cứu NTLS Hòa Phú – Hòa Phong</h5>
-                </div>
+                <img src="images/bia-ntls.jpg" alt="Nghĩa trang liệt sĩ xã Hòa Vang" loading="lazy">
+                <span class="gallery-caption">Nghĩa trang Liệt sĩ</span>
             </a>
             <a href="cau-chuyen-lich-su.html" class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80" alt="Câu chuyện lịch sử">
-                <div class="gallery-caption">
-                    <span>Ký ức</span>
-                    <h5>Trung đội nữ Lê Thị Hồng Gấm</h5>
-                </div>
+                <img src="images/bia-lich-su.jpg" alt="Câu chuyện thời hoa lửa" loading="lazy">
+                <span class="gallery-caption">Thời hoa lửa</span>
             </a>
         </section>
+
+        <footer class="site-footer">
+            <p><strong>Bản đồ số Di tích Lịch sử – Văn hóa Xã Hòa Vang</strong></p>
+            <p>Công trình chuyển đổi số của Đoàn TNCS Hồ Chí Minh xã Hòa Vang</p>
+        </footer>
     </main>
 
-    <footer>
-        <p><strong>Không gian số Văn hóa – Lịch sử Xã Hòa Vang</strong></p>
-        <p>Công trình Thanh niên chuyển đổi số – Đoàn TNCS Hồ Chí Minh Xã Hòa Vang</p>
-    </footer>
-
     <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
-    <nav class="bottom-nav">
-        <a href="index.html" class="active"><span class="nav-ico">🏠</span><span>Trang chủ</span></a>
-        <a href="di-tich.html"><span class="nav-ico">🏛️</span><span>Di tích</span></a>
-        <a href="du-lich-phu-tuc.html"><span class="nav-ico">🌿</span><span>Phú Túc</span></a>
-        <a href="so-hoa-liet-si.html"><span class="nav-ico">⭐</span><span>NTLS</span></a>
-        <a href="cau-chuyen-lich-su.html"><span class="nav-ico">📖</span><span>Lịch sử</span></a>
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="bottom-nav-item active">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span>Trang chủ</span>
+        </a>
+        <a href="di-tich.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">🏛️</span>
+            <span>Di tích</span>
+        </a>
+        <a href="du-lich-phu-tuc.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">🌿</span>
+            <span>Phú Túc</span>
+        </a>
+        <a href="so-hoa-liet-si.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">⭐</span>
+            <span>NTLS</span>
+        </a>
+        <a href="cau-chuyen-lich-su.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">📖</span>
+            <span>Lịch sử</span>
+        </a>
     </nav>
 
     <script>
-        const slides = document.querySelectorAll('.slide');
-        const dotsWrap = document.getElementById('sliderDots');
-        let currentSlide = 0;
+        (function () {
+            const carousel = document.getElementById('heroCarousel');
+            const track = document.getElementById('slidesTrack');
+            const slides = track.querySelectorAll('.hero-slide');
+            const dotsWrap = document.getElementById('carouselDots');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            const total = slides.length;
+            let current = 0;
+            let timer = null;
 
-        slides.forEach((_, idx) => {
-            const dot = document.createElement('div');
-            dot.className = 'dot' + (idx === 0 ? ' active' : '');
-            dot.onclick = () => goToSlide(idx);
-            dotsWrap.appendChild(dot);
-        });
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Chuyển đến ảnh ' + (idx + 1));
+                dot.addEventListener('click', () => {
+                    goTo(idx);
+                    restartAuto();
+                });
+                dotsWrap.appendChild(dot);
+            });
 
-        function goToSlide(n) {
-            slides[currentSlide].classList.remove('active');
-            dotsWrap.children[currentSlide].classList.remove('active');
-            currentSlide = (n + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-            dotsWrap.children[currentSlide].classList.add('active');
-        }
+            const dots = dotsWrap.querySelectorAll('.carousel-dot');
 
-        setInterval(() => goToSlide(currentSlide + 1), 4500);
+            function goTo(index) {
+                current = (index + total) % total;
+                track.style.transform = `translateX(-${current * 100}%)`;
+                dots.forEach((d, i) => d.classList.toggle('active', i === current));
+            }
+
+            function startAuto() {
+                if (timer) return;
+                timer = setInterval(() => goTo(current + 1), 5000);
+            }
+
+            function stopAuto() {
+                clearInterval(timer);
+                timer = null;
+            }
+
+            function restartAuto() {
+                stopAuto();
+                startAuto();
+            }
+
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                goTo(current - 1);
+                restartAuto();
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                goTo(current + 1);
+                restartAuto();
+            });
+
+            carousel.addEventListener('mouseenter', stopAuto);
+            carousel.addEventListener('mouseleave', startAuto);
+
+            // Vuốt tay trên điện thoại
+            let startX = 0;
+            let deltaX = 0;
+            let isSwiping = false;
+
+            carousel.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                deltaX = 0;
+                isSwiping = true;
+                stopAuto();
+            }, { passive: true });
+
+            carousel.addEventListener('touchmove', (e) => {
+                if (!isSwiping) return;
+                deltaX = e.touches[0].clientX - startX;
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', () => {
+                if (!isSwiping) return;
+                if (Math.abs(deltaX) > 45) {
+                    goTo(deltaX < 0 ? current + 1 : current - 1);
+                }
+                isSwiping = false;
+                startAuto();
+            });
+
+            startAuto();
+        })();
     </script>
 </body>
 </html>
