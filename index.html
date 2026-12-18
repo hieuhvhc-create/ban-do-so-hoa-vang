@@ -12,11 +12,11 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Bản đồ số Di tích Lịch sử – Văn hóa Xã Hòa Vang</title>
+    <title>Không gian Tuổi trẻ số Hòa Vang</title>
 
     <!-- Open Graph cho chia sẻ Facebook / Zalo -->
-    <meta property="og:title" content="Bản đồ số Di tích Lịch sử - Văn hóa Xã Hòa Vang" />
-    <meta property="og:description" content="Khám phá Hòa Vang – Chạm vào những dấu son lịch sử. Công trình số hóa của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
+    <meta property="og:title" content="Không gian Tuổi trẻ số Hòa Vang" />
+    <meta property="og:description" content="Lịch sử · Văn hóa · Du lịch · Tri ân — Khám phá di tích, văn hóa Phú Túc, Nghĩa trang liệt sĩ 3D và ký ức thời hoa lửa. Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
     <meta property="og:image" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/images/bia-di-tich.jpg" />
     <meta property="og:url" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/" />
     <meta property="og:type" content="website" />
@@ -61,17 +61,17 @@
             gap: 10px;
         }
         .topbar-logo {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             object-fit: contain;
             flex-shrink: 0;
         }
         .topbar-text {
             min-width: 0;
-            line-height: 1.25;
+            line-height: 1.28;
         }
         .topbar-title {
-            font-size: 0.96rem;
+            font-size: 1rem;
             font-weight: 800;
             color: var(--primary-dark);
             white-space: nowrap;
@@ -247,7 +247,7 @@
             line-height: 1.3;
         }
 
-        /* 4 PHÂN HỆ KHÔNG GIAN SỐ (ẢNH 16:9 NGUYÊN BẢN + THÔNG TIN RÕ RÀNG) */
+        /* 4 PHÂN HỆ KHÔNG GIAN SỐ */
         .modules-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -295,15 +295,23 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(15, 23, 42, 0.74);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
+            color: #FFFFFF;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+        .module-icon-badge.gold {
+            color: #FDE047;
+        }
+        .module-icon-badge svg {
+            width: 18px;
+            height: 18px;
+            display: block;
         }
         .module-body {
             padding: 13px 14px 14px;
@@ -413,7 +421,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 4px;
             text-decoration: none;
             color: #64748B;
             font-size: 0.74rem;
@@ -421,8 +429,16 @@
             transition: color 0.2s;
         }
         .bottom-nav-item .nav-icon {
-            font-size: 1.25rem;
-            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+        }
+        .bottom-nav-item .nav-icon svg {
+            width: 21px;
+            height: 21px;
+            display: block;
         }
         .bottom-nav-item.active {
             color: var(--primary);
@@ -444,6 +460,11 @@
             }
         }
         @media (max-width: 600px) {
+            .topbar-inner { padding: 8px 12px; }
+            .topbar-logo { width: 32px; height: 32px; }
+            .topbar-title { font-size: 0.94rem; }
+            .topbar-sub { font-size: 0.69rem; }
+
             .container { padding: 12px 12px 6px; }
             .hero-carousel {
                 height: clamp(205px, 56vw, 260px);
@@ -480,9 +501,13 @@
             .module-icon-badge {
                 width: 28px;
                 height: 28px;
-                font-size: 0.9rem;
+                border-radius: 8px;
                 top: 7px;
                 left: 7px;
+            }
+            .module-icon-badge svg {
+                width: 15px;
+                height: 15px;
             }
             .gallery-caption { font-size: 0.74rem; }
             .bottom-nav-item { font-size: 0.68rem; }
@@ -496,7 +521,7 @@
         <div class="topbar-inner">
             <img src="images/logo-doan.png" alt="Logo Đoàn TNCS Hồ Chí Minh" class="topbar-logo" onerror="this.style.display='none'">
             <div class="topbar-text">
-                <div class="topbar-title">Bản đồ số Di tích Lịch sử – Văn hóa Xã Hòa Vang</div>
+                <div class="topbar-title">Không gian Tuổi trẻ số Hòa Vang</div>
                 <div class="topbar-sub">Đoàn TNCS Hồ Chí Minh xã Hòa Vang · TP. Đà Nẵng</div>
             </div>
         </div>
@@ -505,7 +530,7 @@
     <main class="container">
 
         <!-- BANNER TRƯỢT 4 ẢNH THỰC TẾ -->
-        <section class="hero-carousel" id="heroCarousel" aria-label="Tiêu điểm Không gian số Hòa Vang">
+        <section class="hero-carousel" id="heroCarousel" aria-label="Tiêu điểm Không gian Tuổi trẻ số Hòa Vang">
             <div class="slides-track" id="slidesTrack">
                 <!-- Slide 1: Di tích -->
                 <a href="di-tich.html" class="hero-slide slide-ditich">
@@ -559,7 +584,9 @@
             <a href="di-tich.html" class="module-card">
                 <div class="module-thumb">
                     <img src="images/bia-di-tich.jpg" alt="Di tích Lịch sử xã Hòa Vang" loading="eager">
-                    <span class="module-icon-badge" aria-hidden="true">🏛️</span>
+                    <span class="module-icon-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 3 8 12 3"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="10" y1="10" x2="10" y2="18"/><line x1="14" y1="10" x2="14" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="4" y1="18" x2="20" y2="18"/><line x1="3" y1="21" x2="21" y2="21"/></svg>
+                    </span>
                 </div>
                 <div class="module-body">
                     <h3>Di tích Lịch sử</h3>
@@ -571,7 +598,9 @@
             <a href="du-lich-phu-tuc.html" class="module-card">
                 <div class="module-thumb">
                     <img src="images/bia-phu-tuc.jpg" alt="Văn hóa và Du lịch Phú Túc" loading="eager">
-                    <span class="module-icon-badge" aria-hidden="true">🌿</span>
+                    <span class="module-icon-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                    </span>
                 </div>
                 <div class="module-body">
                     <h3>Văn hóa Phú Túc</h3>
@@ -583,7 +612,9 @@
             <a href="so-hoa-liet-si.html" class="module-card">
                 <div class="module-thumb">
                     <img src="images/bia-ntls.jpg" alt="Số hóa Nghĩa trang Liệt sĩ" loading="eager">
-                    <span class="module-icon-badge" aria-hidden="true">⭐</span>
+                    <span class="module-icon-badge gold" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><polygon points="12 2.8 14.9 8.6 21.3 9.5 16.6 14 17.7 20.4 12 17.4 6.3 20.4 7.4 14 2.7 9.5 9.1 8.6 12 2.8"/></svg>
+                    </span>
                 </div>
                 <div class="module-body">
                     <h3>Số hóa NTLS</h3>
@@ -595,7 +626,9 @@
             <a href="cau-chuyen-lich-su.html" class="module-card">
                 <div class="module-thumb">
                     <img src="images/bia-lich-su.jpg" alt="Câu chuyện Lịch sử Hòa Vang" loading="eager">
-                    <span class="module-icon-badge" aria-hidden="true">📖</span>
+                    <span class="module-icon-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+                    </span>
                 </div>
                 <div class="module-body">
                     <h3>Câu chuyện Lịch sử</h3>
@@ -627,31 +660,41 @@
         </section>
 
         <footer class="site-footer">
-            <p><strong>Bản đồ số Di tích Lịch sử – Văn hóa Xã Hòa Vang</strong></p>
-            <p>Công trình chuyển đổi số của Đoàn TNCS Hồ Chí Minh xã Hòa Vang</p>
+            <p><strong>Không gian Tuổi trẻ số Hòa Vang</strong></p>
+            <p>Lịch sử · Văn hóa · Du lịch · Tri ân — Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang</p>
         </footer>
     </main>
 
-    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG (ICON SVG ĐỒNG BỘ MỌI THIẾT BỊ) -->
     <nav class="bottom-nav" aria-label="Điều hướng chính">
         <a href="index.html" class="bottom-nav-item active">
-            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+            </span>
             <span>Trang chủ</span>
         </a>
         <a href="di-tich.html" class="bottom-nav-item">
-            <span class="nav-icon" aria-hidden="true">🏛️</span>
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 3 8 12 3"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="10" y1="10" x2="10" y2="18"/><line x1="14" y1="10" x2="14" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="4" y1="18" x2="20" y2="18"/><line x1="3" y1="21" x2="21" y2="21"/></svg>
+            </span>
             <span>Di tích</span>
         </a>
         <a href="du-lich-phu-tuc.html" class="bottom-nav-item">
-            <span class="nav-icon" aria-hidden="true">🌿</span>
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
             <span>Phú Túc</span>
         </a>
         <a href="so-hoa-liet-si.html" class="bottom-nav-item">
-            <span class="nav-icon" aria-hidden="true">⭐</span>
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.8 14.9 8.6 21.3 9.5 16.6 14 17.7 20.4 12 17.4 6.3 20.4 7.4 14 2.7 9.5 9.1 8.6 12 2.8"/></svg>
+            </span>
             <span>NTLS</span>
         </a>
         <a href="cau-chuyen-lich-su.html" class="bottom-nav-item">
-            <span class="nav-icon" aria-hidden="true">📖</span>
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
             <span>Lịch sử</span>
         </a>
     </nav>
