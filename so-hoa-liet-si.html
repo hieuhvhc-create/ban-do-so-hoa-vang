@@ -75,7 +75,7 @@
             z-index: 1;
         }
 
-        /* THANH ĐIỀU KHIỂN NỔI SIÊU GỌN (NẰM NGAY DƯỚI BANNER) */
+        /* THANH ĐIỀU KHIỂN NỔI GỌN */
         .floating-top {
             position: fixed;
             top: calc(var(--banner-h) + 8px);
@@ -174,6 +174,47 @@
             flex-shrink: 0;
         }
 
+        /* DÒNG 3: NÚT CHÚ THÍCH & LÀM NỔI BẬT MỘ CÓ CÂU CHUYỆN */
+        .story-legend-row {
+            display: flex;
+            justify-content: center;
+        }
+        .story-legend-btn {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #FEF3C7;
+            border: 1px solid rgba(250, 204, 21, 0.65);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .story-legend-btn .gold-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #FACC15;
+            box-shadow: 0 0 8px rgba(250, 204, 21, 0.95);
+            flex-shrink: 0;
+        }
+        .story-legend-btn:hover {
+            background: rgba(120, 53, 15, 0.92);
+        }
+        .story-legend-btn.active {
+            background: linear-gradient(135deg, #B45309, #991B1B);
+            border-color: #FDE047;
+            color: #FFFBEB;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+        }
+
         /* GỢI Ý TÌM KIẾM */
         .search-dropdown {
             background: rgba(255,255,255,0.98);
@@ -193,8 +234,9 @@
         .search-item strong { color: var(--red); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
         .search-item span { font-size: 0.76rem; color: #64748B; }
         .story-mini-badge {
-            background: #DBEAFE;
-            color: #004C99;
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FCD34D;
             font-size: 0.68rem;
             font-weight: 700;
             padding: 2px 7px;
@@ -290,15 +332,26 @@
             text-transform: uppercase;
             letter-spacing: 0.4px;
         }
+        .chip-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 4px;
+        }
         .status-chip {
             display: inline-block;
-            margin-top: 4px;
             background: #F1F5F9;
             color: #334155;
             font-size: 0.74rem;
             font-weight: 600;
             padding: 3px 10px;
             border-radius: 999px;
+        }
+        .status-chip.has-story {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FCD34D;
         }
         .sheet-actions {
             display: flex;
@@ -315,6 +368,7 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .btn-incense.lit {
             background: #FEF3C7;
@@ -329,6 +383,7 @@
             font-size: 1.2rem;
             cursor: pointer;
             color: #475569;
+            flex-shrink: 0;
         }
 
         .martyr-name {
@@ -434,7 +489,7 @@
             inset: 0;
             background: #F5F9FF;
             z-index: 20;
-            padding: calc(var(--banner-h) + 96px) 14px 20px;
+            padding: calc(var(--banner-h) + 128px) 14px 20px;
             overflow-y: auto;
             display: none;
         }
@@ -451,6 +506,10 @@
             border-radius: 12px;
             padding: 14px;
             cursor: pointer;
+        }
+        .list-card.has-story {
+            border-color: #F59E0B;
+            background: #FFFDF5;
         }
         .list-card:hover { border-color: var(--primary); }
         .list-card h4 {
@@ -475,7 +534,7 @@
     <!-- KHÔNG GIAN 3D -->
     <div id="canvas-wrap"></div>
 
-    <!-- THANH ĐIỀU KHIỂN NỔI GỌN 2 DÒNG -->
+    <!-- THANH ĐIỀU KHIỂN NỔI GỌN -->
     <div class="floating-top">
         <div class="top-row">
             <a href="index.html" class="pill-btn" title="Về Trang chủ">🏠</a>
@@ -490,6 +549,14 @@
                 <button onclick="executeFirstSearch()">Tìm</button>
             </div>
             <button class="pill-btn icon-only-btn" onclick="resetOverview()" title="Quay lại sơ đồ tổng quát">🗺️</button>
+        </div>
+
+        <!-- CHÚ THÍCH & BẬT/TẮT LÀM NỔI BẬT MỘ CÓ CÂU CHUYỆN LỊCH SỬ -->
+        <div class="story-legend-row">
+            <button class="story-legend-btn" id="btnStoryFocus" onclick="toggleStoryFocus()" title="Làm sáng riêng các phần mộ có câu chuyện lịch sử">
+                <span class="gold-dot"></span>
+                <span id="storyFocusLabel">Mộ có câu chuyện (0)</span>
+            </button>
         </div>
 
         <div class="search-dropdown" id="searchDropdown"></div>
@@ -513,7 +580,10 @@
         <div class="sheet-header">
             <div>
                 <div class="grave-code" id="shCode">MỘ 01</div>
-                <span class="status-chip" id="shStatus">Có thông tin</span>
+                <div class="chip-row">
+                    <span class="status-chip" id="shStatus">Có thông tin</span>
+                    <span class="status-chip has-story" id="shStoryChip" style="display:none;">📖 Có câu chuyện lịch sử</span>
+                </div>
             </div>
             <div class="sheet-actions">
                 <button class="btn-incense" id="btnIncense" onclick="lightIncense()">🕯️ Thắp hương</button>
@@ -558,7 +628,7 @@
             [139,140,141,142,143,144,145,146,147]
         ];
 
-        // Cấu trúc 7 Tầng giật cấp của NTLS Hòa Phong (từ Sân cổng Y=0 lên đến Tầng 1 Y=5.6)
+        // Cấu trúc 7 Tầng giật cấp của NTLS Hòa Phong
         const HOA_PHONG_TIERS = [
             { tier: 1, y: 5.6, zMin: -48.0, zMax: -32.5, label: 'Tầng 1' },
             { tier: 2, y: 4.8, zMin: -32.5, zMax: -24.0, label: 'Tầng 2' },
@@ -581,7 +651,7 @@
             return 0.0;
         }
 
-        // Định nghĩa 19 Lô mộ thực địa của NTLS Hòa Phong (Khu B bên trái x<0, Khu A bên phải x>0)
+        // Định nghĩa 19 Lô mộ thực địa của NTLS Hòa Phong
         const HOA_PHONG_19_LOTS = [
             {
                 id: 'B1', title: 'Khu B - Lô 1', zoneKey: 'Khu B', tier: 1, y: 5.6,
@@ -760,7 +830,10 @@
         let allDigitizedStories = [];
         let activeNT = 'nt_hoa_phu';
         let isListMode = false;
+        let storyFocusMode = false;
         let selectedGraveObj = null;
+        let allGraveObjs = [];
+        let storySprites = [];
 
         function isKnownMartyrName(rawName) {
             const lower = (rawName || "").toLowerCase().trim();
@@ -768,7 +841,7 @@
         }
 
         // ============================================================
-        // HỆ THỐNG ĐỐI CHIẾU TÊN LIỆT SĨ SANG KHO CÂU CHUYỆN LỊCH SỬ
+        // ĐỐI CHIẾU TÊN LIỆT SĨ SANG KHO CÂU CHUYỆN LỊCH SỬ
         // ============================================================
         function normalizeViText(str) {
             return (str || "")
@@ -830,6 +903,16 @@
             return primaryMatches.length > 0 ? primaryMatches : secondaryMatches;
         }
 
+        function hasGraveStory(data) {
+            if (!data) return false;
+            let sheetStory = (data.story || data.note || "").trim();
+            if (normalizeViText(sheetStory) === "có câu chuyện lịch sử") {
+                sheetStory = "";
+            }
+            if (sheetStory) return true;
+            return findMatchingStories(data.name).length > 0;
+        }
+
         function renderGraveStorySection(graveObj) {
             if (!graveObj) return;
             const d = graveObj.data;
@@ -839,6 +922,9 @@
             }
 
             const matchedStories = findMatchingStories(d.name);
+            const hasAny = Boolean(sheetStory || matchedStories.length > 0);
+            document.getElementById('shStoryChip').style.display = hasAny ? 'inline-block' : 'none';
+
             let html = "";
 
             if (sheetStory) {
@@ -867,7 +953,7 @@
         }
 
         // ============================================================
-        // KHÔNG GIAN 3D THREE.JS (MỘ GRANITE + KHUÔN VIÊN & HÀNG RÀO ĐỒNG BỘ)
+        // KHÔNG GIAN 3D THREE.JS (ĐÁNH DẤU & LÀM SÁNG MỘ CÓ CÂU CHUYỆN)
         // ============================================================
         let scene, camera, renderer, controls;
         let worldGroup = new THREE.Group();
@@ -878,7 +964,75 @@
         let camAnim = null;
 
         let unknownSteleTexture = null;
+        let storyBadgeTexture = null;
         const steleTextureCache = new Map();
+
+        // Vẽ huy hiệu tròn vàng – đỏ biểu tượng quyển sách mở bằng Canvas (không phụ thuộc emoji máy)
+        function getStoryBadgeTexture() {
+            if (storyBadgeTexture) return storyBadgeTexture;
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            // Hào quang vàng tỏa mềm bên ngoài
+            const glow = ctx.createRadialGradient(64, 64, 30, 64, 64, 62);
+            glow.addColorStop(0, 'rgba(250, 204, 21, 0.95)');
+            glow.addColorStop(0.55, 'rgba(250, 204, 21, 0.45)');
+            glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(64, 64, 62, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Vòng tròn đỏ thẫm viền vàng
+            ctx.beginPath();
+            ctx.arc(64, 64, 38, 0, Math.PI * 2);
+            ctx.fillStyle = '#B91C1C';
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#FACC15';
+            ctx.stroke();
+
+            // Biểu tượng quyển sách mở màu trắng – kem
+            ctx.fillStyle = '#FFFBEB';
+            ctx.strokeStyle = '#92400E';
+            ctx.lineWidth = 2;
+
+            // Trang trái
+            ctx.beginPath();
+            ctx.moveTo(64, 52);
+            ctx.quadraticCurveTo(51, 44, 38, 49);
+            ctx.lineTo(38, 76);
+            ctx.quadraticCurveTo(51, 71, 64, 79);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Trang phải
+            ctx.beginPath();
+            ctx.moveTo(64, 52);
+            ctx.quadraticCurveTo(77, 44, 90, 49);
+            ctx.lineTo(90, 76);
+            ctx.quadraticCurveTo(77, 71, 64, 79);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Các dòng chữ tượng trưng trên trang
+            ctx.strokeStyle = '#B45309';
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = 'round';
+            [[44, 56, 57, 56], [44, 63, 57, 63], [71, 56, 84, 56], [71, 63, 84, 63]].forEach(([x1, y1, x2, y2]) => {
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            });
+
+            storyBadgeTexture = new THREE.CanvasTexture(canvas);
+            return storyBadgeTexture;
+        }
 
         function fitTextLines(ctx, text, maxWidth, baseFontSize, minFontSize) {
             const segments = text.split('\n').map(s => s.trim()).filter(Boolean);
@@ -969,7 +1123,6 @@
                     ctx.fillText(hsText, 128, 308);
                 }
             } else {
-                // Dòng chữ tri ân trang trọng cho liệt sĩ chưa biết tên (tự co chữ vừa khít khung bia)
                 const tributeLines = [
                     'CHƯA BIẾT TÊN ANH',
                     'NHƯNG CHIẾN CÔNG',
@@ -1067,9 +1220,11 @@
                 pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
                 pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
                 raycaster.setFromCamera(pointer, camera);
-                const hits = raycaster.intersectObjects(graveMeshes, false);
-                if (hits.length > 0) {
-                    focusGrave(hits[0].object.userData.graveObj);
+                const visibleSprites = storySprites.filter(s => s.visible);
+                const hits = raycaster.intersectObjects([...graveMeshes, ...visibleSprites], false);
+                const hit = hits.find(h => h.object.visible);
+                if (hit) {
+                    focusGrave(hit.object.userData.graveObj);
                 }
             });
 
@@ -1101,12 +1256,16 @@
             goldTrim: new THREE.MeshLambertMaterial({ color: 0xD97706 }),
             woodPillar: new THREE.MeshLambertMaterial({ color: 0x78350F }),
             stoneWhite: new THREE.MeshLambertMaterial({ color: 0xF8FAFC }),
-            // Đá granite sẫm bóng & chi tiết thờ cúng tinh xảo
             graniteStepDark: new THREE.MeshLambertMaterial({ color: 0x181F2A }),
+            mutedPlinth: new THREE.MeshLambertMaterial({ color: 0x334155 }),
             graniteBodyKnown: new THREE.MeshLambertMaterial({ color: 0x262F3D }),
             graniteBodyUnknown: new THREE.MeshLambertMaterial({ color: 0x3A4556 }),
             graniteTrimLight: new THREE.MeshLambertMaterial({ color: 0x64748B }),
             steleFrame: new THREE.MeshLambertMaterial({ color: 0xCBD5E1 }),
+            steleFrameMuted: new THREE.MeshLambertMaterial({ color: 0x64748B }),
+            steleFrameStory: new THREE.MeshLambertMaterial({ color: 0xEAB308, emissive: 0x78350F, emissiveIntensity: 0.45 }),
+            storyHaloInner: new THREE.MeshBasicMaterial({ color: 0xFACC15, transparent: true, opacity: 0.85 }),
+            storyHaloOuter: new THREE.MeshBasicMaterial({ color: 0xFDE047, transparent: true, opacity: 0.38 }),
             porcelainWhite: new THREE.MeshLambertMaterial({ color: 0xFFFFFF }),
             porcelainBlue: new THREE.MeshLambertMaterial({ color: 0x1D4ED8 }),
             ashGrey: new THREE.MeshLambertMaterial({ color: 0x94A3B8 }),
@@ -1149,6 +1308,8 @@
 
         const graveGeos = {
             plinth: new THREE.BoxGeometry(1.18, 0.15, 1.68),
+            storyHaloInner: new THREE.BoxGeometry(1.36, 0.045, 1.88),
+            storyHaloOuter: new THREE.BoxGeometry(1.54, 0.02, 2.08),
             body: new THREE.BoxGeometry(1.04, 0.28, 1.50),
             trim: new THREE.BoxGeometry(1.10, 0.055, 1.56),
             steleFrame: new THREE.BoxGeometry(0.84, 1.14, 0.13),
@@ -1161,6 +1322,113 @@
             petalCone: new THREE.ConeGeometry(0.032, 0.095, 6),
             budCore: new THREE.SphereGeometry(0.024, 8, 8)
         };
+
+        // Áp dụng màu sắc, khung viền bia và hào quang vàng theo trạng thái từng mộ
+        function applyGraveAppearance(graveObj) {
+            const isSelected = (selectedGraveObj === graveObj);
+            const dimmed = storyFocusMode && !graveObj.hasStory && !isSelected;
+
+            if (isSelected) {
+                graveObj.bodyMesh.material.color.setHex(0xB45309);
+            } else if (dimmed) {
+                graveObj.bodyMesh.material.color.setHex(0x5B6675);
+            } else {
+                graveObj.bodyMesh.material.color.setHex(graveObj.isKnown ? 0x262F3D : 0x3A4556);
+            }
+
+            graveObj.plinthMesh.material = dimmed ? archMats.mutedPlinth : archMats.graniteStepDark;
+
+            const frameMat = graveObj.hasStory
+                ? archMats.steleFrameStory
+                : (dimmed ? archMats.steleFrameMuted : archMats.steleFrame);
+            graveObj.steleBackMesh.material = frameMat;
+            const steleMats = graveObj.steleMesh.material;
+            steleMats[0] = frameMat;
+            steleMats[1] = frameMat;
+            steleMats[2] = frameMat;
+            steleMats[3] = frameMat;
+            steleMats[5] = frameMat;
+            steleMats[4].color.setHex(dimmed ? 0x7A8798 : 0xFFFFFF);
+
+            if (graveObj.storySprite) {
+                graveObj.storySprite.visible = graveObj.hasStory;
+                const sSize = storyFocusMode ? 1.38 : 1.02;
+                graveObj.storySprite.scale.set(sSize, sSize, 1);
+            }
+        }
+
+        // Cập nhật toàn bộ dấu hiệu phát sáng cho mộ có câu chuyện (gọi sau khi tải xong 2 bảng Google Sheets)
+        function refreshStoryHighlights() {
+            storySprites = [];
+            let storyCount = 0;
+
+            allGraveObjs.forEach((graveObj, idx) => {
+                graveObj.hasStory = hasGraveStory(graveObj.data);
+
+                // Dọn dấu hiệu cũ nếu hàm được gọi lại
+                if (graveObj.storyHaloInner) {
+                    graveObj.group.remove(graveObj.storyHaloInner);
+                    graveObj.storyHaloInner = null;
+                }
+                if (graveObj.storyHaloOuter) {
+                    graveObj.group.remove(graveObj.storyHaloOuter);
+                    graveObj.storyHaloOuter = null;
+                }
+                if (graveObj.storySprite) {
+                    graveObj.group.remove(graveObj.storySprite);
+                    graveObj.storySprite = null;
+                }
+
+                if (graveObj.hasStory) {
+                    storyCount++;
+
+                    const haloInner = new THREE.Mesh(graveGeos.storyHaloInner, archMats.storyHaloInner);
+                    haloInner.position.y = 0.025;
+                    graveObj.group.add(haloInner);
+                    graveObj.storyHaloInner = haloInner;
+
+                    const haloOuter = new THREE.Mesh(graveGeos.storyHaloOuter, archMats.storyHaloOuter);
+                    haloOuter.position.y = 0.012;
+                    graveObj.group.add(haloOuter);
+                    graveObj.storyHaloOuter = haloOuter;
+
+                    const spriteMat = new THREE.SpriteMaterial({
+                        map: getStoryBadgeTexture(),
+                        transparent: true,
+                        depthWrite: false
+                    });
+                    const sprite = new THREE.Sprite(spriteMat);
+                    sprite.position.set(0, 2.08, 0.34);
+                    sprite.userData = {
+                        graveObj,
+                        phase: idx * 0.45
+                    };
+                    graveObj.group.add(sprite);
+                    graveObj.storySprite = sprite;
+                    storySprites.push(sprite);
+                }
+
+                applyGraveAppearance(graveObj);
+            });
+
+            // Cập nhật nút chú thích & lọc nổi bật
+            const btn = document.getElementById('btnStoryFocus');
+            const lbl = document.getElementById('storyFocusLabel');
+            btn.classList.toggle('active', storyFocusMode);
+            lbl.textContent = storyFocusMode
+                ? `Đang làm sáng (${storyCount}) · Hiện tất cả`
+                : `Mộ có câu chuyện (${storyCount})`;
+        }
+
+        function toggleStoryFocus() {
+            storyFocusMode = !storyFocusMode;
+            refreshStoryHighlights();
+            if (isListMode) {
+                renderListView();
+            } else if (storyFocusMode) {
+                resetOverview();
+            }
+        }
 
         function addTree(x, y, z, scale = 1) {
             const tree = new THREE.Group();
@@ -1337,7 +1605,6 @@
             worldGroup.add(tower);
         }
 
-        // Hàng rào trụ cột đồng bộ cho NTLS Hòa Phú
         function buildHoaPhuPerimeterWall() {
             const minX = -25.5, maxX = 25.5, minZ = -26.5, maxZ = 29.5;
             const postSpacing = 6.5;
@@ -1478,6 +1745,8 @@
             while (worldGroup.children.length) worldGroup.remove(worldGroup.children[0]);
             clearRoute();
             graveMeshes = [];
+            allGraveObjs = [];
+            storySprites = [];
             smokeParticles = [];
             selectedGraveObj = null;
             closeSheet();
@@ -1550,12 +1819,19 @@
                 const graveObj = {
                     data: data || { name: UNKNOWN_TRIBUTE_TEXT, grave_number: '?', row: rowLabel, zone: zoneLabel },
                     isKnown,
+                    hasStory: false,
                     pos: new THREE.Vector3(x, y, z),
                     rowLabel,
                     zoneLabel,
                     metaInfo,
                     group: gGroup,
+                    plinthMesh: plinth,
                     bodyMesh: body,
+                    steleBackMesh: steleBack,
+                    steleMesh: stele,
+                    storyHaloInner: null,
+                    storyHaloOuter: null,
+                    storySprite: null,
                     lit: false
                 };
 
@@ -1563,13 +1839,11 @@
                 plinth.userData.graveObj = graveObj;
                 stele.userData.graveObj = graveObj;
                 graveMeshes.push(body, plinth, stele);
+                allGraveObjs.push(graveObj);
                 worldGroup.add(gGroup);
             }
 
             if (activeNT === 'nt_hoa_phu') {
-                // ============================================================
-                // KHUÔN VIÊN XANH + HÀNG RÀO TRỤ CỘT + CỔNG TAM QUAN HÒA PHÚ
-                // ============================================================
                 const outerGround = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshLambertMaterial({ color: 0x2F6B38 }));
                 outerGround.rotation.x = -Math.PI / 2;
                 worldGroup.add(outerGround);
@@ -1825,16 +2099,16 @@
             qrMarker.position.copy(startPoint3D);
             worldGroup.add(qrMarker);
 
+            refreshStoryHighlights();
             resetOverview();
         }
 
         function focusGrave(graveObj) {
             if (!graveObj) return;
-            if (selectedGraveObj && selectedGraveObj !== graveObj) {
-                selectedGraveObj.bodyMesh.material.color.setHex(selectedGraveObj.isKnown ? 0x262F3D : 0x3A4556);
-            }
+            const prevGrave = selectedGraveObj;
             selectedGraveObj = graveObj;
-            graveObj.bodyMesh.material.color.setHex(0xB45309);
+            if (prevGrave && prevGrave !== graveObj) applyGraveAppearance(prevGrave);
+            applyGraveAppearance(graveObj);
 
             const targetPos = new THREE.Vector3(graveObj.pos.x, graveObj.pos.y + 1.85, graveObj.pos.z + 2.8);
             const targetLook = new THREE.Vector3(graveObj.pos.x, graveObj.pos.y + 0.95, graveObj.pos.z + 0.25);
@@ -2012,15 +2286,16 @@
             grid.innerHTML = '';
             const items = allMartyrs.filter(m =>
                 m.cemetery_id === activeNT &&
+                (!storyFocusMode || hasGraveStory(m)) &&
                 (!kw || m.name.toLowerCase().includes(kw) || m.hometown.toLowerCase().includes(kw) || m.grave_number === kw)
             );
             items.slice(0, 150).forEach(m => {
                 const known = isKnownMartyrName(m.name);
                 const displayName = known ? m.name : UNKNOWN_TRIBUTE_TEXT;
-                const hasLinkedStory = findMatchingStories(m.name).length > 0;
-                const badge = hasLinkedStory ? `<span class="story-mini-badge">📖 Có tư liệu</span>` : "";
+                const hasStory = hasGraveStory(m);
+                const badge = hasStory ? `<span class="story-mini-badge">📖 Có câu chuyện</span>` : "";
                 const card = document.createElement('div');
-                card.className = 'list-card';
+                card.className = 'list-card' + (hasStory ? ' has-story' : '');
                 card.innerHTML = `
                     <h4><span>${displayName}</span>${badge}</h4>
                     <p><strong>Mộ ${m.grave_number || '?'}</strong> · Hàng ${m.row || '?'} ${m.zone ? '· ' + m.zone : ''}</p>
@@ -2053,8 +2328,7 @@
             if (!matches.length) { dd.style.display = 'none'; return; }
             dd.innerHTML = matches.map(m => {
                 const displayName = isKnownMartyrName(m.name) ? m.name : UNKNOWN_TRIBUTE_TEXT;
-                const hasLinkedStory = findMatchingStories(m.name).length > 0;
-                const badge = hasLinkedStory ? `<span class="story-mini-badge">📖 Có tư liệu</span>` : "";
+                const badge = hasGraveStory(m) ? `<span class="story-mini-badge">📖 Có câu chuyện</span>` : "";
                 return `
                     <div class="search-item" onclick="selectSearchResult('${m.grave_number}', '${m.name.replace(/'/g, "\\'")}', '${(m.zone || '').replace(/'/g, "\\'")}')">
                         <strong><span>${displayName}</span>${badge}</strong>
@@ -2082,6 +2356,8 @@
 
         function animate() {
             requestAnimationFrame(animate);
+            const now = performance.now() * 0.001;
+
             if (camAnim) {
                 camAnim.t += 0.045;
                 const k = Math.min(camAnim.t, 1);
@@ -2090,6 +2366,24 @@
                 controls.target.lerpVectors(camAnim.fromLook, camAnim.toLook, ease);
                 if (k >= 1) camAnim = null;
             }
+
+            // Nhịp sáng dịu cho vòng hào quang vàng dưới chân mộ có câu chuyện
+            const pulse = 0.5 + 0.5 * Math.sin(now * 2.6);
+            if (storyFocusMode) {
+                archMats.storyHaloInner.opacity = 0.80 + 0.20 * pulse;
+                archMats.storyHaloOuter.opacity = 0.36 + 0.34 * pulse;
+            } else {
+                archMats.storyHaloInner.opacity = 0.58 + 0.32 * pulse;
+                archMats.storyHaloOuter.opacity = 0.16 + 0.28 * pulse;
+            }
+
+            // Huy hiệu quyển sử nhấp nhô nhẹ phía trên bia
+            storySprites.forEach(sp => {
+                if (sp.visible) {
+                    sp.position.y = 2.08 + Math.sin(now * 2.2 + sp.userData.phase) * 0.08;
+                }
+            });
+
             smokeParticles.forEach(p => {
                 p.position.y += 0.009;
                 p.material.opacity -= 0.004;
@@ -2098,6 +2392,7 @@
                     p.material.opacity = 0.55;
                 }
             });
+
             controls.update();
             renderer.render(scene, camera);
         }
@@ -2142,6 +2437,8 @@
                     })
                     .filter(item => item.title !== "");
 
+                // Kho câu chuyện tải xong là tự bật hào quang vàng cho các mộ khớp tên ngay
+                if (allGraveObjs.length > 0) refreshStoryHighlights();
                 if (selectedGraveObj) renderGraveStorySection(selectedGraveObj);
                 if (isListMode) renderListView();
             }
