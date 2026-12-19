@@ -16,7 +16,7 @@
 
     <!-- Open Graph mặc định cho chia sẻ Facebook / Zalo -->
     <meta property="og:title" content="Di tích Lịch sử – Văn hóa xã Hòa Vang" />
-    <meta property="og:description" content="Khám phá chi tiết lịch sử, kiến trúc, vị trí bản đồ và video giới thiệu các di tích trên địa bàn xã Hòa Vang. Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
+    <meta property="og:description" content="Khám phá chi tiết lịch sử, kiến trúc, vị trí bản đồ, VRTour 360° và video giới thiệu các di tích trên địa bàn xã Hòa Vang. Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
     <meta property="og:image" content="https://tuoitresohoavang.com/images/bia-di-tich.jpg" />
     <meta property="og:url" content="https://tuoitresohoavang.com/di-tich.html" />
     <meta property="og:type" content="article" />
@@ -32,6 +32,8 @@
             --primary-dark: #004C99;
             --primary-light: #EBF5FF;
             --primary-border: #BFDBFE;
+            --vr-a: #0284C7;
+            --vr-b: #0F766E;
             --amber-bg: #FEF3C7;
             --amber-text: #92400E;
             --amber-border: #FCD34D;
@@ -218,7 +220,14 @@
             padding: 22px 20px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px);
         }
 
-        /* NHÃN XẾP HẠNG */
+        /* NHÃN XẾP HẠNG & HUY HIỆU 360° */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
         .rank-pill {
             display: inline-flex;
             align-items: center;
@@ -228,7 +237,6 @@
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.15px;
-            margin-bottom: 12px;
             line-height: 1.3;
         }
         .rank-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
@@ -247,6 +255,21 @@
             color: var(--red-text);
             border: 1px solid var(--red-border);
         }
+        .vr-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            background: #ECFEFF;
+            color: #0E7490;
+            border: 1px solid #A5F3FC;
+            text-decoration: none;
+            line-height: 1.3;
+        }
+        .vr-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
 
         /* TIÊU ĐỀ & ĐỊA CHỈ */
         .site-title {
@@ -324,6 +347,31 @@
             background: #DCEEFF;
             border-color: #93C5FD;
         }
+
+        /* NÚT NỔI BẬT VRTOUR 360° ĐẦU TRANG */
+        .vr-top-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--vr-a) 0%, var(--vr-b) 100%);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.26);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .vr-top-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(15, 118, 110, 0.3);
+        }
+        .vr-top-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .vr-top-arrow { font-size: 0.95rem; opacity: 0.95; }
 
         .action-sub-row {
             display: flex;
@@ -406,6 +454,170 @@
             text-align: left;
         }
         .article-body p:last-child { margin-bottom: 0; }
+
+        /* KHUNG THỰC TẾ ẢO VRTOUR 360° */
+        .vr-stage {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #BAE6FD;
+            background: #0C1E35;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.14);
+        }
+        .vr-preview {
+            position: relative;
+            min-height: 220px;
+            padding: 26px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #073B63 0%, #0D5954 100%);
+        }
+        .vr-preview-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.34;
+            filter: blur(1.5px);
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+        .vr-preview-scrim {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(7, 37, 64, 0.56) 0%, rgba(7, 25, 45, 0.85) 100%);
+            pointer-events: none;
+        }
+        .vr-preview-content {
+            position: relative;
+            z-index: 2;
+            max-width: 440px;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+        }
+        .vr-icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+        }
+        .vr-icon-circle svg { width: 28px; height: 28px; }
+        .vr-preview-content h3 {
+            font-size: 1.04rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        .vr-preview-content p {
+            font-size: 0.82rem;
+            color: rgba(241, 245, 249, 0.92);
+            line-height: 1.48;
+        }
+        .vr-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 6px;
+        }
+        .vr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.15s, background 0.18s;
+            white-space: nowrap;
+        }
+        .vr-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .vr-btn:active { transform: scale(0.97); }
+        .vr-btn.inline-open {
+            background: #FFFFFF;
+            color: #0C4A6E;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+        .vr-btn.inline-open:hover { background: #E0F2FE; }
+        .vr-btn.full-open {
+            background: rgba(14, 165, 233, 0.28);
+            border-color: rgba(255, 255, 255, 0.52);
+            color: #FFFFFF;
+        }
+        .vr-btn.full-open:hover { background: rgba(14, 165, 233, 0.45); }
+
+        .vr-embed-area[hidden] { display: none; }
+        .vr-embed-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            background: #0F2942;
+            color: #FFFFFF;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .vr-embed-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+        .vr-mini-btn {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .vr-mini-btn:hover { background: rgba(255, 255, 255, 0.22); }
+        .vr-iframe-slot {
+            width: 100%;
+            height: clamp(320px, 58vh, 470px);
+            background: #0B192C;
+        }
+        .vr-iframe-slot iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        .vr-note {
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+        .vr-note a {
+            color: var(--vr-a);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .vr-note a:hover { text-decoration: underline; }
 
         /* KHUNG VIDEO 16:9 */
         .video-wrap {
@@ -505,6 +717,7 @@
             transform: translateX(2px);
         }
         .related-thumb {
+            position: relative;
             width: 78px;
             height: 56px;
             border-radius: 10px;
@@ -523,6 +736,19 @@
             display: block;
         }
         .related-thumb svg { width: 24px; height: 24px; }
+        .rel-vr-tag {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            font-style: normal;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.92);
+            color: #FFFFFF;
+            letter-spacing: 0.2px;
+        }
         .related-info { flex: 1; min-width: 0; }
         .related-info h4 {
             font-size: 0.89rem;
@@ -743,6 +969,7 @@
             .action-btn { font-size: 0.82rem; padding: 11px 8px; gap: 5px; }
             .meta-box { padding: 10px 6px; }
             .meta-value { font-size: 0.8rem; }
+            .vr-btn { width: 100%; }
         }
     </style>
 </head>
@@ -808,6 +1035,16 @@
             const FB_URL = 'https://www.facebook.com/profile.php?id=61577893046437';
             const ZALO_URL = 'https://zalo.me/927602871303709237';
 
+            // Dự phòng link VRTour 360° (ưu tiên item.vrTour trong data.js trước)
+            const VR_TOUR_LINKS = {
+                '2': 'https://vrtourhoavang.danang.gov.vn/vrtours/8/index.htm',   // Đình làng Bồ Bản
+                '3': 'https://vrtourhoavang.danang.gov.vn/vrtours/14/index.htm',  // Miếu Ông Ích Đường
+                '5': 'https://vrtourhoavang.danang.gov.vn/vrtours/11/index.htm',  // Đình Dương Lâm
+                '6': 'https://vrtourhoavang.danang.gov.vn/vrtours/9/index.htm',   // Đình Cẩm Toại
+                '7': 'https://vrtourhoavang.danang.gov.vn/vrtours/13/index.htm',  // Mộ Thống chế Lê Văn Hoan
+                '9': 'https://vrtourhoavang.danang.gov.vn/vrtours/10/index.htm'   // Trường Tiểu học An Phước
+            };
+
             const ICON = {
                 back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
                 share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
@@ -840,6 +1077,17 @@
                 return '';
             }
 
+            function getVrUrl(item) {
+                return safeUrl(
+                    item.vrTour ||
+                    item.vrtour ||
+                    item.vr360 ||
+                    item.vr ||
+                    VR_TOUR_LINKS[String(item.id)] ||
+                    ''
+                );
+            }
+
             function normalizeVi(str) {
                 return String(str || '')
                     .normalize('NFD')
@@ -866,12 +1114,10 @@
                 const raw = String(text || '').trim();
                 if (!raw) return '<p>Đang cập nhật nội dung giới thiệu.</p>';
 
-                // Hỗ trợ ngắt đoạn sẵn nếu có ký tự xuống dòng
                 const blocks = raw.split(/\n+/).map(b => b.trim()).filter(Boolean);
                 const paras = [];
 
                 blocks.forEach(block => {
-                    // Tránh cắt nhầm sau "TP.", "P.", "Q.", "H.", "X." và không dùng lookbehind
                     const protectedText = block.replace(/\b(TP|P|Q|H|X)\.\s+/g, '$1__DOT__ ');
                     const parts = protectedText.split(/\.\s+(?=[A-ZĐÁÀẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬÉÈẺẼẸÊẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÚÙỦŨỤƯỨỪỬỮỰÝỲỶỸỴ])/);
                     const sentences = parts
@@ -990,6 +1236,16 @@
                 if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
             });
 
+            function trackVrClick(item, source) {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'click_vrtour', {
+                        di_tich_id: String(item.id),
+                        di_tich_name: item.ten,
+                        source: source
+                    });
+                }
+            }
+
             function renderError(title, desc) {
                 stickyBar.hidden = true;
                 container.innerHTML = `
@@ -1009,7 +1265,7 @@
                 const directionsUrl = getDirectionsUrl(item);
                 const mapBackUrl = `di-tich.html?view=map&id=${encodeURIComponent(item.id)}`;
                 const videoId = extractYoutubeId(item.video);
-                const vrUrl = safeUrl(item.vrTour || item.vrtour || item.vr360 || item.vr || '');
+                const vrUrl = getVrUrl(item);
                 const docUrl = safeUrl(item.taiLieu);
                 const yearMatch = String(item.xepHang || '').match(/\b(19|20)\d{2}\b/);
 
@@ -1017,24 +1273,22 @@
                 const meta2Value = yearMatch ? `Năm ${yearMatch[0]}` : extractVillage(item.diaChi);
                 const meta3Value = getShortCategory(item);
 
-                // Cập nhật tiêu đề tab & meta
                 document.title = `${item.ten} – Không gian Tuổi trẻ số Hòa Vang`;
                 const ogTitle = document.querySelector('meta[property="og:title"]');
                 const ogDesc = document.querySelector('meta[property="og:description"]');
                 if (ogTitle) ogTitle.setAttribute('content', item.ten);
                 if (ogDesc && item.moTa) ogDesc.setAttribute('content', String(item.moTa).slice(0, 160));
 
-                // Gợi ý 3 di tích khác
                 const sameGroup = diTich.filter(x => String(x.id) !== String(item.id) && getRankMeta(x).cls === rank.cls);
                 const others = diTich.filter(x => String(x.id) !== String(item.id) && getRankMeta(x).cls !== rank.cls);
                 const relatedItems = sameGroup.concat(others).slice(0, 3);
 
                 const subButtons = [];
+                if (vrUrl) {
+                    subButtons.push(`<a href="#vrSection" class="chip-action">${ICON.vr}<span>Xem khung 360°</span></a>`);
+                }
                 if (videoId) {
                     subButtons.push(`<a href="#videoSection" class="chip-action">${ICON.play}<span>Xem video</span></a>`);
-                }
-                if (vrUrl) {
-                    subButtons.push(`<a href="${escapeHtml(vrUrl)}" target="_blank" rel="noopener noreferrer" class="chip-action">${ICON.vr}<span>VRTour 360°</span></a>`);
                 }
                 if (docUrl) {
                     subButtons.push(`<a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="chip-action">${ICON.doc}<span>Tài liệu</span></a>`);
@@ -1045,6 +1299,51 @@
                     ? `<img id="heroImg" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.ten)}">
                        <span class="zoom-hint" id="zoomHint">${ICON.zoom}<span>Phóng to</span></span>`
                     : `<div class="hero-fallback">${ICON.landmark}<span>Đang cập nhật hình ảnh</span></div>`;
+
+                const vrTopBtnHtml = vrUrl ? `
+                    <a href="${escapeHtml(vrUrl)}" target="_blank" rel="noopener noreferrer" class="vr-top-btn" data-vr-source="detail_top">
+                        ${ICON.vr}<span>Tham quan VRTour 360°</span><span class="vr-top-arrow">↗</span>
+                    </a>
+                ` : '';
+
+                const vrSectionHtml = vrUrl ? `
+                    <section class="content-section" id="vrSection">
+                        <h2 class="section-heading">Không gian thực tế ảo VRTour 360°</h2>
+                        <div class="vr-stage">
+                            <div class="vr-preview" id="vrPreview">
+                                ${imgUrl ? `<img class="vr-preview-bg" src="${escapeHtml(imgUrl)}" alt="" aria-hidden="true" onerror="this.style.display='none'">` : ''}
+                                <div class="vr-preview-scrim" aria-hidden="true"></div>
+                                <div class="vr-preview-content">
+                                    <span class="vr-icon-circle" aria-hidden="true">${ICON.vr}</span>
+                                    <h3>Tham quan 360° ${escapeHtml(item.ten)}</h3>
+                                    <p>Xoay góc nhìn toàn cảnh không gian di tích và nghe thuyết minh trực quan ngay trên điện thoại hoặc máy tính.</p>
+                                    <div class="vr-btn-group">
+                                        <button type="button" class="vr-btn inline-open" id="btnLoadVrInline">
+                                            ${ICON.vr}<span>Xem trực tiếp tại đây</span>
+                                        </button>
+                                        <a href="${escapeHtml(vrUrl)}" target="_blank" rel="noopener noreferrer" class="vr-btn full-open" data-vr-source="detail_card_full">
+                                            <span>Mở toàn màn hình ↗</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vr-embed-area" id="vrEmbedArea" hidden>
+                                <div class="vr-embed-toolbar">
+                                    <span>Đang xem VRTour 360°</span>
+                                    <div class="vr-embed-actions">
+                                        <a href="${escapeHtml(vrUrl)}" target="_blank" rel="noopener noreferrer" class="vr-mini-btn" data-vr-source="detail_toolbar_full">Toàn màn hình ↗</a>
+                                        <button type="button" class="vr-mini-btn" id="btnCloseVrInline">Thu gọn</button>
+                                    </div>
+                                </div>
+                                <div class="vr-iframe-slot" id="vrIframeSlot"></div>
+                            </div>
+                        </div>
+                        <p class="vr-note">
+                            Nếu khung 360° không hiển thị trên trình duyệt của bạn, hãy bấm
+                            <a href="${escapeHtml(vrUrl)}" target="_blank" rel="noopener noreferrer" data-vr-source="detail_note_full">Mở VRTour toàn màn hình ↗</a>.
+                        </p>
+                    </section>
+                ` : '';
 
                 const videoHtml = videoId ? `
                     <section class="content-section" id="videoSection">
@@ -1078,12 +1377,16 @@
                         <div class="related-list">
                             ${relatedItems.map(rel => {
                                 const relImg = safeUrl(rel.hinhAnh);
+                                const relVr = getVrUrl(rel);
                                 const relThumb = relImg
                                     ? `<img src="${escapeHtml(relImg)}" alt="${escapeHtml(rel.ten)}" loading="lazy" data-rel-fallback="1">`
                                     : ICON.landmark;
                                 return `
                                     <a href="${escapeHtml(currentFile)}?id=${encodeURIComponent(rel.id)}" class="related-card">
-                                        <div class="related-thumb">${relThumb}</div>
+                                        <div class="related-thumb">
+                                            ${relThumb}
+                                            ${relVr ? `<em class="rel-vr-tag">360°</em>` : ''}
+                                        </div>
                                         <div class="related-info">
                                             <h4>${escapeHtml(rel.ten)}</h4>
                                             <span>${escapeHtml(extractVillage(rel.diaChi))}</span>
@@ -1107,7 +1410,11 @@
                     </div>
 
                     <article class="content-sheet">
-                        <span class="rank-pill ${rank.cls}">${rank.icon}<span>${escapeHtml(rank.badge)}</span></span>
+                        <div class="badge-row">
+                            <span class="rank-pill ${rank.cls}">${rank.icon}<span>${escapeHtml(rank.badge)}</span></span>
+                            ${vrUrl ? `<a href="#vrSection" class="vr-pill">${ICON.vr}<span>Có VRTour 360°</span></a>` : ''}
+                        </div>
+
                         <h1 class="site-title">${escapeHtml(item.ten)}</h1>
                         ${item.xepHang ? `<p class="site-rank-full">${escapeHtml(item.xepHang)}</p>` : ''}
                         <a href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer" class="site-address-link">
@@ -1122,6 +1429,8 @@
                                 ${ICON.map}<span>Xem bản đồ</span>
                             </a>
                         </div>
+
+                        ${vrTopBtnHtml}
 
                         <div class="action-sub-row">
                             ${subButtons.join('')}
@@ -1154,6 +1463,7 @@
                         </section>
                         ` : ''}
 
+                        ${vrSectionHtml}
                         ${videoHtml}
                         ${docHtml}
                         ${relatedHtml}
@@ -1169,7 +1479,7 @@
                     </article>
                 `;
 
-                // Xử lý lỗi ảnh hero và bấm phóng to
+                // Ảnh hero & Lightbox
                 const heroMedia = document.getElementById('heroMedia');
                 const heroImg = document.getElementById('heroImg');
                 const zoomHint = document.getElementById('zoomHint');
@@ -1189,20 +1499,51 @@
                     });
                 }
 
-                // Ảnh fallback cho 3 thẻ di tích liên quan
+                // Ảnh fallback cho di tích liên quan
                 container.querySelectorAll('img[data-rel-fallback]').forEach(img => {
                     img.addEventListener('error', () => {
                         img.outerHTML = ICON.landmark;
                     }, { once: true });
                 });
 
-                // Nút chia sẻ
+                // Điều khiển nhúng VRTour 360° trực tiếp ngay trong trang
+                const btnLoadVr = document.getElementById('btnLoadVrInline');
+                const btnCloseVr = document.getElementById('btnCloseVrInline');
+                const vrPreview = document.getElementById('vrPreview');
+                const vrEmbedArea = document.getElementById('vrEmbedArea');
+                const vrIframeSlot = document.getElementById('vrIframeSlot');
+
+                if (btnLoadVr && vrUrl && vrPreview && vrEmbedArea && vrIframeSlot) {
+                    btnLoadVr.addEventListener('click', () => {
+                        vrIframeSlot.innerHTML = `<iframe src="${escapeHtml(vrUrl)}" title="VRTour 360° ${escapeHtml(item.ten)}" allow="fullscreen; gyroscope; accelerometer; vr; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>`;
+                        vrPreview.style.display = 'none';
+                        vrEmbedArea.hidden = false;
+                        trackVrClick(item, 'detail_inline');
+                    });
+                }
+
+                if (btnCloseVr && vrPreview && vrEmbedArea && vrIframeSlot) {
+                    btnCloseVr.addEventListener('click', () => {
+                        vrIframeSlot.innerHTML = '';
+                        vrEmbedArea.hidden = true;
+                        vrPreview.style.display = 'flex';
+                    });
+                }
+
+                // Thống kê lượt bấm VRTour
+                container.querySelectorAll('[data-vr-source]').forEach(link => {
+                    link.addEventListener('click', () => {
+                        trackVrClick(item, link.dataset.vrSource);
+                    });
+                });
+
+                // Chia sẻ
                 const heroShareBtn = document.getElementById('heroShareBtn');
                 const inlineShareBtn = document.getElementById('inlineShareBtn');
                 if (heroShareBtn) heroShareBtn.addEventListener('click', () => shareCurrentPage(item));
                 if (inlineShareBtn) inlineShareBtn.addEventListener('click', () => shareCurrentPage(item));
 
-                // Thanh thao tác dính đáy trên điện thoại
+                // Thanh dính đáy trên điện thoại
                 stickyBackBtn.href = mapBackUrl;
                 stickyDirectionsBtn.href = directionsUrl;
                 stickyShareBtn.onclick = () => shareCurrentPage(item);
