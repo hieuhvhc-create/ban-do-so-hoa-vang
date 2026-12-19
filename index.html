@@ -17,8 +17,8 @@
     <!-- Open Graph cho chia sẻ Facebook / Zalo -->
     <meta property="og:title" content="Không gian Tuổi trẻ số Hòa Vang" />
     <meta property="og:description" content="Lịch sử · Văn hóa · Du lịch · Tri ân — Khám phá di tích, văn hóa Phú Túc, Nghĩa trang liệt sĩ 3D và ký ức thời hoa lửa. Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
-    <meta property="og:image" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/images/bia-di-tich.jpg" />
-    <meta property="og:url" content="https://hieuhvhc-create.github.io/ban-do-so-hoa-vang/" />
+    <meta property="og:image" content="https://tuoitresohoavang.com/images/bia-di-tich.jpg" />
+    <meta property="og:url" content="https://tuoitresohoavang.com/" />
     <meta property="og:type" content="website" />
 
     <style>
@@ -305,9 +305,7 @@
             color: #FFFFFF;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         }
-        .module-icon-badge.gold {
-            color: #FDE047;
-        }
+        .module-icon-badge.gold { color: #FDE047; }
         .module-icon-badge svg {
             width: 18px;
             height: 18px;
@@ -349,7 +347,7 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
         .gallery-item {
             position: relative;
@@ -384,6 +382,116 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        /* KẾT NỐI VỚI ĐOÀN XÃ HÒA VANG (FACEBOOK & ZALO OA) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 14px rgba(0, 60, 130, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            min-width: 0;
+        }
+        .contact-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0, 60, 130, 0.12);
+        }
+        .contact-card.fb:hover { border-color: #1877F2; }
+        .contact-card.zalo:hover { border-color: #0068FF; }
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 60, 140, 0.18);
+        }
+        .contact-icon.fb { background: #1877F2; }
+        .contact-icon.zalo { background: #0068FF; }
+        .contact-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .contact-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .contact-info h3 {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+        .contact-info p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        .contact-action {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .contact-card.fb .contact-action {
+            background: #EFF6FF;
+            color: #1877F2;
+            border: 1px solid #BFDBFE;
+        }
+        .contact-card.zalo .contact-action {
+            background: #EFF6FF;
+            color: #0068FF;
+            border: 1px solid #BFDBFE;
+        }
+        .contact-card.pending .contact-action {
+            background: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #CBD5E1;
+        }
+
+        /* THÔNG BÁO DỰ PHÒNG NẾU CHƯA GẮN LINK ZALO OA */
+        .contact-toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 12px);
+            transform: translate(-50%, 16px);
+            max-width: min(92vw, 440px);
+            background: rgba(15, 23, 42, 0.94);
+            color: #FFFFFF;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 70;
+        }
+        .contact-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
         }
 
         /* CHÂN TRANG GỌN */
@@ -471,9 +579,7 @@
                 border-radius: 16px;
                 margin-bottom: 22px;
             }
-            .slide-overlay {
-                padding: 14px 14px 18px;
-            }
+            .slide-overlay { padding: 14px 14px 18px; }
             .slide-desc {
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
@@ -482,21 +588,12 @@
                 padding-right: 48px;
             }
             .carousel-btn { display: none; }
-            .carousel-dots {
-                right: 12px;
-                bottom: 12px;
-            }
-            .section-title {
-                font-size: 1.05rem;
-                margin-bottom: 12px;
-            }
-            .modules-grid { gap: 10px; }
+            .carousel-dots { right: 12px; bottom: 12px; }
+            .section-title { font-size: 1.05rem; margin-bottom: 12px; }
+            .modules-grid { gap: 10px; margin-bottom: 24px; }
             .module-body { padding: 10px 11px 12px; }
             .module-body h3 { font-size: 0.92rem; }
-            .module-body p {
-                font-size: 0.78rem;
-                margin-bottom: 8px;
-            }
+            .module-body p { font-size: 0.78rem; margin-bottom: 8px; }
             .module-cta { font-size: 0.74rem; }
             .module-icon-badge {
                 width: 28px;
@@ -505,11 +602,21 @@
                 top: 7px;
                 left: 7px;
             }
-            .module-icon-badge svg {
-                width: 15px;
-                height: 15px;
-            }
+            .module-icon-badge svg { width: 15px; height: 15px; }
+            .gallery-grid { margin-bottom: 24px; }
             .gallery-caption { font-size: 0.74rem; }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 22px;
+            }
+            .contact-card { padding: 12px 13px; gap: 12px; }
+            .contact-icon { width: 44px; height: 44px; border-radius: 12px; }
+            .contact-info h3 { font-size: 0.92rem; }
+            .contact-info p { font-size: 0.76rem; }
+            .contact-action { font-size: 0.73rem; padding: 5px 10px; }
+
             .bottom-nav-item { font-size: 0.68rem; }
         }
     </style>
@@ -659,11 +766,46 @@
             </a>
         </section>
 
+        <!-- LIÊN HỆ FACEBOOK & ZALO OA ĐOÀN XÃ HÒA VANG -->
+        <h2 class="section-title">Kết nối với Đoàn xã Hòa Vang</h2>
+        <section class="contact-grid" aria-label="Kênh liên hệ chính thức của Đoàn xã Hòa Vang">
+            <a id="fbContactLink" href="https://www.facebook.com/profile.php?id=61577893046437" target="_blank" rel="noopener noreferrer" class="contact-card fb">
+                <span class="contact-icon fb" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <path fill="#FFFFFF" d="M26.8 41V25.6h5.1l.8-6h-5.9v-3.8c0-1.7.5-2.9 3-2.9H33V7.5c-.6-.1-2.5-.2-4.7-.2-4.6 0-7.8 2.8-7.8 8v4.3h-5.2v6h5.2V41h6.3z"/>
+                    </svg>
+                </span>
+                <div class="contact-info">
+                    <h3>Facebook Đoàn xã Hòa Vang</h3>
+                    <p>Cập nhật tin tức, hoạt động và phong trào thanh niên.</p>
+                </div>
+                <span class="contact-action">Theo dõi →</span>
+            </a>
+
+            <a id="zaloContactLink" href="https://zalo.me/927602871303709237" target="_blank" rel="noopener noreferrer" class="contact-card zalo">
+                <span class="contact-icon zalo" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <rect x="6" y="10" width="36" height="24" rx="11" fill="#FFFFFF"/>
+                        <path d="M16 32 L13 39 L22 33 Z" fill="#FFFFFF"/>
+                        <text x="24" y="26.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11.5" fill="#0068FF">Zalo</text>
+                    </svg>
+                </span>
+                <div class="contact-info">
+                    <h3>Zalo OA Tuổi trẻ Hòa Vang</h3>
+                    <p>Nhắn tin hỗ trợ, lịch hoạt động và tiện ích số.</p>
+                </div>
+                <span class="contact-action" id="zaloActionBadge">Quan tâm →</span>
+            </a>
+        </section>
+
         <footer class="site-footer">
             <p><strong>Không gian Tuổi trẻ số Hòa Vang</strong></p>
             <p>Lịch sử · Văn hóa · Du lịch · Tri ân — Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang</p>
         </footer>
     </main>
+
+    <!-- THÔNG BÁO DỰ PHÒNG NẾU CHƯA GẮN LINK ZALO OA -->
+    <div class="contact-toast" id="contactToast" role="status" aria-live="polite"></div>
 
     <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG (ICON SVG ĐỒNG BỘ MỌI THIẾT BỊ) -->
     <nav class="bottom-nav" aria-label="Điều hướng chính">
@@ -700,6 +842,58 @@
     </nav>
 
     <script>
+        // ============================================================
+        // CẤU HÌNH ĐƯỜNG LINK LIÊN HỆ ĐOÀN XÃ HÒA VANG
+        // ============================================================
+        const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61577893046437";
+        const ZALO_OA_URL  = "https://zalo.me/927602871303709237";
+
+        (function setupContactLinks() {
+            const fbLink = document.getElementById('fbContactLink');
+            const zaloLink = document.getElementById('zaloContactLink');
+            const zaloBadge = document.getElementById('zaloActionBadge');
+            const toast = document.getElementById('contactToast');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+            }
+
+            if (fbLink && FACEBOOK_URL) {
+                fbLink.href = FACEBOOK_URL;
+                fbLink.addEventListener('click', () => {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'click_contact', { channel: 'facebook_doan_xa' });
+                    }
+                });
+            }
+
+            if (zaloLink) {
+                const validZalo = ZALO_OA_URL.trim();
+                if (validZalo && /^https?:\/\//i.test(validZalo)) {
+                    zaloLink.href = validZalo;
+                    zaloLink.target = '_blank';
+                    zaloLink.rel = 'noopener noreferrer';
+                    zaloLink.classList.remove('pending');
+                    if (zaloBadge) zaloBadge.textContent = 'Quan tâm →';
+                    zaloLink.addEventListener('click', () => {
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'click_contact', { channel: 'zalo_oa_doan_xa' });
+                        }
+                    });
+                } else {
+                    zaloLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        showToast('Link Zalo OA đang được cập nhật. Bạn vui lòng liên hệ qua Facebook Đoàn xã Hòa Vang nhé!');
+                    });
+                }
+            }
+        })();
+
         (function () {
             const carousel = document.getElementById('heroCarousel');
             const track = document.getElementById('slidesTrack');
