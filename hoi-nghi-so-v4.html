@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VZHXVRX7XZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VZHXVRX7XZ');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hội nghị số – Không gian Tuổi trẻ số Hòa Vang</title>
+
+    <!-- PWA & Biểu tượng ứng dụng -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0057B8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="images/icon-512.png">
+    <meta name="apple-mobile-web-app-title" content="Tuổi trẻ HV">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
+
+    <!-- Open Graph (Zalo / Facebook) -->
+    <meta property="og:title" content="Hội nghị số – Cổng tài liệu xã Hòa Vang" />
+    <meta property="og:description" content="Tra cứu, xem trực tiếp, tải văn kiện và quét mã QR tài liệu hội nghị qua Google Drive. Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang." />
+    <meta property="og:image" content="https://tuoitresohoavang.com/images/bia-di-tich.jpg" />
+    <meta property="og:url" content="https://tuoitresohoavang.com/hoi-nghi-so.html" />
+    <meta property="og:type" content="website" />
+
+    <!-- Font tiếng Việt hiện đại -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #0057B8;
+            --brand-dark: #003D82;
+            --brand-soft: #EEF5FC;
+            --brand-line: #CFE0F5;
+            --surface: #FFFFFF;
+            --canvas: #F3F6FA;
+            --ink: #0F172A;
+            --ink-2: #334155;
+            --muted: #64748B;
+            --line: #E2E8F0;
+            --line-strong: #CBD5E1;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 9px;
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+            --bottom-nav-h: 64px;
+            --unit-accent: #0057B8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--canvas);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 26px);
+        }
+
+        /* ================= THANH ĐIỀU HƯỚNG TRÊN ================= */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .topbar-accent {
+            height: 3px;
+            background: var(--unit-accent);
+            transition: background 0.25s ease;
+        }
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 36px;
+            padding: 0 12px 0 9px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #F8FAFC;
+            color: var(--ink-2);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .back-btn:hover {
+            background: var(--brand-soft);
+            border-color: var(--brand-line);
+            color: var(--brand-dark);
+        }
+        .back-btn svg { width: 16px; height: 16px; }
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        .topbar-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .topbar-text { min-width: 0; line-height: 1.25; }
+        .topbar-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: -0.01em;
+        }
+        .topbar-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .top-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink-2);
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .top-pill:hover {
+            border-color: var(--brand-line);
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+        }
+        .top-pill.primary {
+            background: var(--unit-accent);
+            border-color: var(--unit-accent);
+            color: #FFFFFF;
+        }
+        .top-pill.primary:hover { filter: brightness(0.92); color: #FFFFFF; }
+        .top-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .top-pill[hidden] { display: none !important; }
+
+        /* ================= KHUNG NỘI DUNG ================= */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 20px 16px 8px;
+        }
+
+        /* ================= HERO PHẲNG SẠCH ================= */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #092F5C 0%, #004E9F 62%, #0066CC 100%);
+            color: #FFFFFF;
+            border-radius: 20px;
+            padding: 26px 28px 24px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -80px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: -20px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            pointer-events: none;
+        }
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 24px;
+            align-items: center;
+        }
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 11px;
+        }
+        .hero-kicker-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #7DD3FC;
+        }
+        .hero h1 {
+            font-size: clamp(1.42rem, 3.2vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.22;
+            margin-bottom: 8px;
+        }
+        .hero p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.55;
+            max-width: 540px;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .kpi-tile {
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 13px 14px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .kpi-num {
+            font-size: 1.48rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .kpi-lbl {
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.82);
+            margin-top: 4px;
+        }
+
+        /* ================= THÔNG BÁO CHẾ ĐỘ MẪU ================= */
+        .notice-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+        .notice-bar[hidden] { display: none; }
+        .notice-bar code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.76rem;
+            background: rgba(146, 64, 14, 0.08);
+            padding: 1px 5px;
+            border-radius: 5px;
+        }
+        .notice-bar-btn {
+            flex-shrink: 0;
+            border: 1px solid #FCD34D;
+            background: #FFFFFF;
+            color: #92400E;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .notice-bar-btn:hover { background: #FEF3C7; }
+
+        /* ================= THANH CHUYỂN TAB ================= */
+        .mode-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .segmented {
+            display: inline-flex;
+            padding: 4px;
+            background: #E7EDF6;
+            border-radius: 12px;
+            gap: 4px;
+        }
+        .seg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 36px;
+            padding: 0 15px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--ink-2);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+        .seg-btn svg { width: 15px; height: 15px; }
+        .seg-btn.active {
+            background: #FFFFFF;
+            color: var(--brand-dark);
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+        }
+        .last-sync {
+            font-size: 0.76rem;
+            color: var(--muted);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22C55E;
+        }
+        .sync-dot.sample { background: #F59E0B; }
+
+        /* ================= BỘ LỌC TÌM KIẾM ================= */
+        .filter-panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-xs);
+        }
+        .filter-top {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 230px auto;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .search-wrap {
+            position: relative;
+        }
+        .search-wrap svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: #94A3B8;
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px 0 40px;
+            border-radius: 11px;
+            border: 1px solid var(--line-strong);
+            background: #F8FAFC;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .search-input:focus {
+            border-color: var(--unit-accent);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.1);
+        }
+        .unit-select {
+            height: 42px;
+            padding: 0 12px;
+            border-radius: 11px;
+            border: 1px solid var(--line-strong);
+            background: #F8FAFC;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+        .unit-select:focus { border-color: var(--unit-accent); background: #FFFFFF; }
+        .btn-reset {
+            height: 42px;
+            padding: 0 14px;
+            border-radius: 11px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--ink-2);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn-reset:hover { background: #F1F5F9; border-color: var(--line-strong); }
+
+        .status-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .status-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 33px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #F8FAFC;
+            color: var(--ink-2);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .status-tab:hover { border-color: var(--line-strong); background: #FFFFFF; }
+        .status-tab.active {
+            background: var(--unit-accent);
+            border-color: var(--unit-accent);
+            color: #FFFFFF;
+        }
+        .tab-count {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.08);
+            color: inherit;
+        }
+        .status-tab.active .tab-count {
+            background: rgba(255, 255, 255, 0.24);
+            color: #FFFFFF;
+        }
+
+        /* ================= DANH SÁCH HỘI NGHỊ ================= */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 22px 0 11px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+        }
+        .section-heading:first-child { margin-top: 2px; }
+        .meeting-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .m-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--card-accent, var(--brand));
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-xs);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .m-card:hover { box-shadow: var(--shadow-sm); }
+        .m-card.is-spotlight {
+            border-color: var(--brand-line);
+            border-left-width: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+        .m-card.is-focus {
+            box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.18), var(--shadow-sm);
+        }
+
+        .m-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .m-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .badge-status.live { background: #FEE2E2; color: #991B1B; }
+        .badge-status.live::before { animation: pulseLive 1.5s infinite; }
+        .badge-status.upcoming { background: #E0F2FE; color: #075985; }
+        .badge-status.done { background: #DCFCE7; color: #166534; }
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .badge-unit {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--unit-bg, #EEF5FC);
+            color: var(--card-accent, var(--brand-dark));
+        }
+        .badge-featured {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        .m-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+        .m-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            font-size: 0.81rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+        .m-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .m-meta svg {
+            width: 14px;
+            height: 14px;
+            color: var(--card-accent, var(--brand));
+            flex-shrink: 0;
+        }
+        .m-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 34px;
+            padding: 0 11px;
+            border-radius: 9px;
+            border: 1px solid var(--line);
+            background: #F8FAFC;
+            color: var(--ink-2);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.14s;
+        }
+        .tool-btn:hover {
+            background: var(--brand-soft);
+            border-color: var(--brand-line);
+            color: var(--brand-dark);
+        }
+        .tool-btn svg { width: 14px; height: 14px; }
+        .m-desc {
+            font-size: 0.86rem;
+            color: var(--ink-2);
+            line-height: 1.56;
+            margin-top: 10px;
+        }
+
+        /* BẢNG TÀI LIỆU */
+        .docs-box {
+            margin-top: 14px;
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+        }
+        .docs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .docs-bar-title {
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .docs-toggle {
+            border: none;
+            background: none;
+            color: var(--card-accent, var(--brand));
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .docs-toggle:hover { text-decoration: underline; }
+        .docs-list {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #FAFCFF;
+        }
+        .doc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 13px;
+            border-bottom: 1px solid var(--line);
+            transition: background 0.14s;
+        }
+        .doc-item:last-child { border-bottom: none; }
+        .doc-item:hover { background: #F1F6FC; }
+        .doc-item.is-hidden-row { display: none; }
+        .doc-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .doc-num {
+            width: 24px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #94A3B8;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .type-chip {
+            min-width: 52px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 7px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .type-chip.pdf { background: #FEE2E2; color: #B91C1C; }
+        .type-chip.word { background: #DBEAFE; color: #1D4ED8; }
+        .type-chip.excel { background: #DCFCE7; color: #15803D; }
+        .type-chip.slide { background: #FEF3C7; color: #B45309; }
+        .type-chip.folder { background: #E0F2FE; color: #0369A1; }
+        .type-chip.image { background: #F3E8FF; color: #7E22CE; }
+        .type-chip.video { background: #FFE4E6; color: #BE123C; }
+        .type-chip.audio { background: #ECFDF5; color: #047857; }
+        .type-chip.zip { background: #F1F5F9; color: #475569; }
+        .type-chip.other { background: #E2E8F0; color: #334155; }
+        .doc-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .doc-name {
+            font-size: 0.87rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.35;
+            word-break: break-word;
+        }
+        .doc-submeta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .doc-subtag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 1px 6px;
+            border-radius: 5px;
+            background: #EFF6FF;
+            color: #1E40AF;
+            font-weight: 600;
+        }
+        .sync-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .refresh-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 28px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: #FFFFFF;
+            color: var(--ink-2);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .refresh-btn:hover { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-dark); }
+        .refresh-btn[hidden] { display: none !important; }
+        .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+        .refresh-btn svg { width: 13px; height: 13px; }
+        .doc-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .d-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            transition: all 0.14s;
+        }
+        .d-btn.view {
+            background: var(--card-accent, var(--brand));
+            color: #FFFFFF;
+        }
+        .d-btn.view:hover { filter: brightness(0.92); }
+        .d-btn.ghost {
+            background: #FFFFFF;
+            border-color: var(--line-strong);
+            color: var(--ink-2);
+        }
+        .d-btn.ghost:hover {
+            border-color: var(--brand-line);
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+        }
+        .doc-placeholder {
+            font-size: 0.75rem;
+            color: #94A3B8;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        /* ================= TAB KHO DRIVE TỔNG ================= */
+        .drive-shell {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-xs);
+        }
+        .drive-shell[hidden] { display: none; }
+        .drive-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 18px;
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--line);
+        }
+        .drive-head-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .drive-frame {
+            width: 100%;
+            height: min(68vh, 560px);
+            border: 0;
+            display: block;
+            background: #FFFFFF;
+        }
+        .drive-empty {
+            padding: 46px 24px;
+            text-align: center;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .drive-empty-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--brand-soft);
+            color: var(--brand);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .drive-empty h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; }
+        .drive-empty p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+        .drive-empty code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem;
+            background: #EEF2F7;
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: var(--brand-dark);
+        }
+        .drive-foot {
+            padding: 10px 18px;
+            font-size: 0.77rem;
+            color: var(--muted);
+            background: #F8FAFC;
+            border-top: 1px solid var(--line);
+        }
+
+        /* ================= TRẠNG THÁI TRỐNG ================= */
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--line-strong);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 24px;
+        }
+
+        /* ================= MODAL XEM TÀI LIỆU ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(15, 23, 42, 0.74);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-backdrop[hidden] { display: none !important; }
+        .preview-shell {
+            width: min(1080px, 100%);
+            height: min(92vh, 840px);
+            height: min(92dvh, 840px);
+            background: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+        }
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 16px;
+            background: #0F172A;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .preview-title {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.88rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .preview-btns {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+        .m-btn {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .m-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .m-btn.close { background: #DC2626; border-color: #DC2626; }
+        .m-btn[hidden] { display: none; }
+        .preview-frame {
+            flex: 1;
+            width: 100%;
+            border: 0;
+            background: #F1F5F9;
+        }
+        .preview-note {
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            background: #F8FAFC;
+            border-top: 1px solid var(--line);
+            flex-shrink: 0;
+        }
+
+        /* ================= MODAL MÃ QR & CHIẾU LED ================= */
+        .qr-shell {
+            width: min(440px, 100%);
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 22px 22px 18px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .qr-shell.is-led {
+            width: 100vw;
+            height: 100dvh;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+        }
+        .qr-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #F8FAFC;
+            color: var(--ink-2);
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qr-kicker {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 6px;
+        }
+        .qr-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.35;
+            padding: 0 26px;
+            margin-bottom: 4px;
+        }
+        .qr-shell.is-led .qr-title { font-size: clamp(1.35rem, 3vw, 2.2rem); max-width: 820px; margin-bottom: 10px; }
+        .qr-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+        .qr-shell.is-led .qr-sub { font-size: 1rem; margin-bottom: 24px; }
+        .qr-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            margin-bottom: 14px;
+        }
+        .qr-box img {
+            width: 220px;
+            height: 220px;
+            display: block;
+            image-rendering: pixelated;
+        }
+        .qr-shell.is-led .qr-box img {
+            width: min(56vh, 380px);
+            height: min(56vh, 380px);
+        }
+        .qr-url {
+            font-size: 0.72rem;
+            color: var(--muted);
+            background: #F8FAFC;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 7px 10px;
+            word-break: break-all;
+            margin-bottom: 14px;
+        }
+        .qr-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .qr-shell.is-led .qr-actions {
+            width: min(440px, 100%);
+        }
+        .qr-act-btn {
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: #FFFFFF;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .qr-act-btn.primary {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #FFFFFF;
+            grid-column: 1 / -1;
+        }
+        .qr-act-btn:hover { background: var(--brand-soft); }
+        .qr-act-btn.primary:hover { background: var(--brand-dark); }
+
+        /* ================= CHÂN TRANG & THANH ĐÁY ================= */
+        .site-footer {
+            text-align: center;
+            padding: 18px 2px 10px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.55;
+        }
+        .site-footer strong { color: var(--brand-dark); }
+        .site-footer .footer-credit {
+            margin-top: 2px;
+            font-size: clamp(0.62rem, 3.05vw, 0.8rem);
+            white-space: nowrap;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+            padding-bottom: env(safe-area-inset-bottom);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid #DBEAFE;
+            box-shadow: 0 -4px 18px rgba(0, 50, 110, 0.08);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            z-index: 60;
+        }
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-decoration: none;
+            color: #64748B;
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+        .bottom-nav-item .nav-icon svg { width: 21px; height: 21px; display: block; }
+        .bottom-nav-item:hover { color: var(--brand-dark); }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px);
+            transform: translate(-50%, 14px);
+            max-width: min(92vw, 420px);
+            background: rgba(15, 23, 42, 0.94);
+            color: #FFFFFF;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 150;
+            text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 860px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+            .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .filter-top { grid-template-columns: 1fr 1fr; }
+            .search-wrap { grid-column: 1 / -1; }
+        }
+        @media (max-width: 640px) {
+            .topbar-inner { padding: 9px 12px; gap: 8px; }
+            .topbar-logo { display: none; }
+            .back-btn span { display: none; }
+            .back-btn { padding: 0 9px; }
+            .top-pill.hide-mobile { display: none; }
+            .top-pill span { display: none; }
+            .top-pill { padding: 0 10px; }
+
+            .container { padding: 14px 12px 6px; }
+            .hero { padding: 20px 18px 18px; border-radius: 16px; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .kpi-tile { padding: 10px 12px; border-radius: 12px; }
+            .kpi-num { font-size: 1.26rem; }
+
+            .notice-bar { flex-direction: column; align-items: flex-start; }
+            .mode-bar { align-items: stretch; }
+            .segmented { width: 100%; }
+            .seg-btn { flex: 1; justify-content: center; padding: 0 10px; font-size: 0.78rem; }
+            .filter-panel { padding: 12px; }
+            .filter-top { grid-template-columns: 1fr; }
+
+            .m-card { padding: 14px; }
+            .m-head { flex-direction: column; gap: 10px; }
+            .m-actions { width: 100%; }
+            .tool-btn { flex: 1; justify-content: center; }
+
+            .doc-item { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 11px; }
+            .doc-num { display: none; }
+            .doc-btns { justify-content: flex-end; flex-wrap: wrap; }
+
+            .bottom-nav-item { font-size: 0.68rem; }
+            .modal-backdrop { padding: 6px; }
+            .preview-shell { height: 93dvh; border-radius: 12px; }
+            .preview-bar { flex-wrap: wrap; }
+            .preview-title { flex-basis: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-accent" id="topbarAccent"></div>
+        <div class="topbar-inner">
+            <a href="index.html" class="back-btn" aria-label="Về trang chủ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                <span>Trang chủ</span>
+            </a>
+            <div class="topbar-brand">
+                <img src="images/logo-doan.png" alt="Logo Đoàn TNCS Hồ Chí Minh" class="topbar-logo" onerror="this.style.display='none'">
+                <div class="topbar-text">
+                    <div class="topbar-title">Hội nghị số Hòa Vang</div>
+                    <div class="topbar-sub">Cổng tài liệu không giấy · Google Drive</div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="top-pill" id="pageQrBtn" aria-label="Mã QR cổng Hội nghị số">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h7"/></svg>
+                    <span>QR trang</span>
+                </button>
+                <a href="#" id="driveRootTopBtn" target="_blank" rel="noopener noreferrer" class="top-pill primary hide-mobile" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Kho Drive ↗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO GỌN, PHẲNG, CÓ THỐNG KÊ -->
+        <section class="hero" id="heroCard">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>Chuyển đổi số · Hội nghị không giấy</span></div>
+                    <h1>Cổng tài liệu Hội nghị số</h1>
+                    <p>Lưu trữ, tra cứu và xem trực tiếp văn kiện, báo cáo, slide trình chiếu qua Google Drive — thuận tiện quét mã QR trên điện thoại hoặc chiếu tại hội trường.</p>
+                </div>
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-tile"><div class="kpi-num" id="kpiMeetings">–</div><div class="kpi-lbl">Hội nghị</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="kpiDocs">–</div><div class="kpi-lbl">Tài liệu / thư mục</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="kpiActive">–</div><div class="kpi-lbl">Đang / sắp diễn ra</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="kpiUnits">–</div><div class="kpi-lbl">Đơn vị</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THÔNG BÁO CHẾ ĐỘ DỮ LIỆU MẪU -->
+        <div class="notice-bar" id="setupNotice" hidden>
+            <span id="setupNoticeText"><strong>Dữ liệu mẫu minh họa:</strong> Chưa gắn đường dẫn thật. Dán link Web App vào <code>APPS_SCRIPT_URL</code> (tự liệt kê toàn bộ file trong từng thư mục Drive), hoặc dùng <code>SHEET_CSV_URL</code> ở đầu đoạn <code>&lt;script&gt;</code>.</span>
+            <button type="button" class="notice-bar-btn" id="guideToggleBtn">Xem cấu trúc 11 cột</button>
+        </div>
+
+        <div class="drive-shell" id="schemaBox" hidden style="margin-bottom:16px; padding:14px 16px;">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--brand-dark); margin-bottom:6px;">Dòng 1 trên Google Sheets (xuất bản dạng .csv):</div>
+            <div style="font-size:0.75rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#F8FAFC; border:1px solid var(--line); border-radius:9px; padding:9px 11px; overflow-x:auto; white-space:nowrap; color:var(--ink);">
+                id | tenHoiNghi | ngayToChuc | donVi | diaDiem | trangThai | moTa | tenTaiLieu | loaiFile | linkDrive | hienThi
+            </div>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:7px;">Mẹo: nhiều tài liệu chung 1 hội nghị chỉ cần ghi cùng mã <strong>id</strong> (dòng sau để trống các cột đầu). Chỉ bật chia sẻ công khai đối với văn bản không mật.</div>
+        </div>
+
+        <!-- THANH CHUYỂN CHẾ ĐỘ -->
+        <div class="mode-bar">
+            <div class="segmented" role="tablist" aria-label="Chế độ xem">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tab="list">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    <span>Danh sách hội nghị</span>
+                </button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="drive">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Kho thư mục Drive</span>
+                </button>
+            </div>
+            <div class="sync-wrap">
+                <div class="last-sync" id="syncBadge"><span class="sync-dot sample"></span><span>Đang nạp dữ liệu…</span></div>
+                <button type="button" class="refresh-btn" id="refreshBtn" hidden title="Quét lại file mới trong các thư mục Drive">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Quét lại</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: DANH SÁCH HỘI NGHỊ -->
+        <section id="listPanel">
+            <div class="filter-panel">
+                <div class="filter-top">
+                    <div class="search-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên hội nghị, đơn vị, địa điểm, tên văn kiện…">
+                    </div>
+                    <select id="unitSelect" class="unit-select" aria-label="Lọc theo đơn vị">
+                        <option value="all">Tất cả đơn vị</option>
+                    </select>
+                    <button type="button" id="resetBtn" class="btn-reset">Đặt lại</button>
+                </div>
+                <div class="status-pills" id="statusPills">
+                    <button type="button" class="status-tab active" data-status="all">Tất cả <span class="tab-count" id="cntAll">0</span></button>
+                    <button type="button" class="status-tab" data-status="live">Đang diễn ra <span class="tab-count" id="cntLive">0</span></button>
+                    <button type="button" class="status-tab" data-status="upcoming">Sắp diễn ra <span class="tab-count" id="cntUpcoming">0</span></button>
+                    <button type="button" class="status-tab" data-status="done">Đã hoàn thành <span class="tab-count" id="cntDone">0</span></button>
+                </div>
+            </div>
+
+            <div id="meetingContainer">
+                <div class="empty-state">Đang tải danh mục hội nghị…</div>
+            </div>
+        </section>
+
+        <!-- TAB 2: KHO THƯ MỤC GOOGLE DRIVE TỔNG -->
+        <section id="drivePanel" class="drive-shell" hidden>
+            <div id="driveConfigured" hidden>
+                <div class="drive-head">
+                    <span class="drive-head-title">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Duyệt trực tiếp cây thư mục Google Drive</span>
+                    </span>
+                    <a href="#" id="drivePanelOpenBtn" target="_blank" rel="noopener noreferrer" class="d-btn view">Mở Drive ↗</a>
+                </div>
+                <iframe id="driveRootFrame" class="drive-frame" title="Kho tài liệu Google Drive" loading="lazy"></iframe>
+                <div class="drive-foot">Thư mục cần bật chia sẻ “Bất kỳ ai có đường liên kết – Người xem”. Nếu mở trong Zalo/Facebook bị chặn khung xem, hãy bấm <strong>Mở Drive ↗</strong>.</div>
+            </div>
+            <div id="driveEmpty" class="drive-empty">
+                <div class="drive-empty-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h3>Chưa gắn thư mục Google Drive tổng</h3>
+                <p>Tạo 1 thư mục gốc trên Google Drive (chia sẻ quyền <strong>Bất kỳ ai có đường liên kết – Người xem</strong> cho tài liệu công khai), sau đó dán đường dẫn thư mục vào biến <code>DRIVE_ROOT_FOLDER_URL</code> ở đầu đoạn mã <code>hoi-nghi-so.html</code> để duyệt trực tiếp toàn bộ thư mục con tại đây.</p>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p><strong>Không gian Tuổi trẻ số Hòa Vang</strong></p>
+            <p>Lịch sử · Văn hóa · Du lịch · Tri ân · Hội nghị số</p>
+            <p class="footer-credit">Công trình của Đoàn TNCS Hồ Chí Minh xã Hòa Vang</p>
+        </footer>
+    </main>
+
+    <!-- MODAL XEM TRỰC TIẾP TÀI LIỆU / THƯ MỤC -->
+    <div class="modal-backdrop" id="previewModal" hidden role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <div class="preview-shell">
+            <div class="preview-bar">
+                <div class="preview-title" id="previewTitle">Xem tài liệu</div>
+                <div class="preview-btns">
+                    <a href="#" id="previewDlBtn" target="_blank" rel="noopener noreferrer" class="m-btn" hidden>Tải về</a>
+                    <a href="#" id="previewOpenBtn" target="_blank" rel="noopener noreferrer" class="m-btn">Mở Drive ↗</a>
+                    <button type="button" id="previewCloseBtn" class="m-btn close">Đóng</button>
+                </div>
+            </div>
+            <iframe id="previewFrame" class="preview-frame" title="Xem trước tài liệu"></iframe>
+            <div class="preview-note">Nếu tài liệu không hiển thị trong trình duyệt tích hợp Zalo/Facebook, bạn bấm <strong>Mở Drive ↗</strong> để xem bằng app Google Drive hoặc trình duyệt.</div>
+        </div>
+    </div>
+
+    <!-- MODAL MÃ QR & CHẾ ĐỘ CHIẾU LED -->
+    <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <div class="qr-shell" id="qrShell">
+            <button type="button" class="qr-close" id="qrCloseBtn" aria-label="Đóng">&times;</button>
+            <div class="qr-kicker">Quét mã xem tài liệu hội nghị</div>
+            <h3 class="qr-title" id="qrTitle">Hội nghị số Hòa Vang</h3>
+            <p class="qr-sub" id="qrSub">Mở nhanh trên điện thoại bằng camera hoặc Zalo</p>
+            <div class="qr-box">
+                <img id="qrImage" src="" alt="Mã QR tài liệu hội nghị">
+            </div>
+            <div class="qr-url" id="qrUrlText"></div>
+            <div class="qr-actions">
+                <button type="button" class="qr-act-btn primary" id="qrLedBtn">Phóng to chiếu màn hình LED</button>
+                <button type="button" class="qr-act-btn" id="qrCopyBtn">Sao chép link</button>
+                <a href="#" id="qrDownloadBtn" download="qr-hoi-nghi-so.png" target="_blank" rel="noopener noreferrer" class="qr-act-btn">Mở ảnh QR ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI ĐÁY ĐỒNG BỘ TOÀN WEB -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+            </span>
+            <span>Trang chủ</span>
+        </a>
+        <a href="di-tich.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 3 8 12 3"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="10" y1="10" x2="10" y2="18"/><line x1="14" y1="10" x2="14" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="4" y1="18" x2="20" y2="18"/><line x1="3" y1="21" x2="21" y2="21"/></svg>
+            </span>
+            <span>Di tích</span>
+        </a>
+        <a href="du-lich-phu-tuc.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <span>Phú Túc</span>
+        </a>
+        <a href="so-hoa-liet-si.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.8 14.9 8.6 21.3 9.5 16.6 14 17.7 20.4 12 17.4 6.3 20.4 7.4 14 2.7 9.5 9.1 8.6 12 2.8"/></svg>
+            </span>
+            <span>NTLS</span>
+        </a>
+        <a href="cau-chuyen-lich-su.html" class="bottom-nav-item">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span>Lịch sử</span>
+        </a>
+    </nav>
+
+    <script>
+        // =================================================================
+        // CẤU HÌNH NGUỒN DỮ LIỆU THẬT
+        // 1. APPS_SCRIPT_URL: Đã gắn sẵn link Web App /exec tự động quét thư mục Google Drive
+        //    -> web tự động liệt kê TẤT CẢ file bên trong & xem trực tiếp từng file ngay trên web.
+        // 2. SHEET_CSV_URL: Nguồn dự phòng sẵn có nếu chưa bật Apps Script.
+        // 3. DRIVE_ROOT_FOLDER_URL: (Tùy chọn) Dán link thư mục gốc Drive cho tab “Kho thư mục Drive”.
+        // (Chỉ bật chia sẻ công khai đối với tài liệu không mật)
+        // =================================================================
+        const CONFIG = {
+            APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyzwAcfXcJu5j8uTQAN_O8Ml2jdbys1kZukjhnyhFn8ZyWMP9O9VcNbjKdLOyLoWngVzQ/exec',
+            SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTER9Y8m2imvc44sE1DUO66jU59bbWIEkNciQo7ZxQBThoWcE86fOTQOdLA6GQswt2xgB80mGqk5T5k/pub?gid=818750633&single=true&output=csv',
+            DRIVE_ROOT_FOLDER_URL: '',
+            SAMPLE_DATA: [
+                {
+                    id: 'mau-01',
+                    tenHoiNghi: '[Mẫu] Hội nghị tổng kết công tác Đoàn và phong trào thanh niên năm 2026',
+                    ngayToChuc: '29/12/2026',
+                    donVi: 'Đoàn xã Hòa Vang',
+                    diaDiem: 'Hội trường xã Hòa Vang',
+                    trangThai: 'Đang diễn ra',
+                    moTa: 'Dòng mẫu minh họa giao diện thẻ hội nghị nổi bật. Đại biểu bấm “Xem trực tiếp” để đọc từng văn kiện hoặc bấm “Mã QR” phóng to chiếu màn hình LED tại hội trường.',
+                    docs: [
+                        { tenTaiLieu: '01. Chương trình hội nghị (PDF)', loaiFile: 'PDF', linkDrive: '' },
+                        { tenTaiLieu: '02. Báo cáo tổng kết năm 2026 & phương hướng 2027 (Word)', loaiFile: 'Word', linkDrive: '' },
+                        { tenTaiLieu: '03. Slide trình chiếu minh họa số liệu (PowerPoint)', loaiFile: 'Slide', linkDrive: '' },
+                        { tenTaiLieu: '04. Bảng chỉ tiêu công trình thanh niên (Excel)', loaiFile: 'Excel', linkDrive: '' }
+                    ]
+                },
+                {
+                    id: 'mau-02',
+                    tenHoiNghi: '[Mẫu] Hội nghị tập huấn nghiệp vụ và chuyển đổi số đầu năm 2027',
+                    ngayToChuc: '15/01/2027',
+                    donVi: 'Hội LHTN Việt Nam xã',
+                    diaDiem: 'Phòng họp trực tuyến xã',
+                    trangThai: 'Sắp diễn ra',
+                    moTa: 'Có thể gắn 1 đường dẫn thư mục Google Drive chung thay cho từng file lẻ để đại biểu duyệt toàn bộ tài liệu trong cùng một hộp xem.',
+                    docs: [
+                        { tenTaiLieu: 'Thư mục tài liệu tập huấn (Google Drive)', loaiFile: 'Thư mục', linkDrive: '' },
+                        { tenTaiLieu: 'Giấy mời & hướng dẫn quét QR tài liệu', loaiFile: 'PDF', linkDrive: '' }
+                    ]
+                },
+                {
+                    id: 'mau-03',
+                    tenHoiNghi: '[Mẫu] Hội nghị triển khai hoạt động giám sát năm 2026',
+                    ngayToChuc: '18/12/2026',
+                    donVi: 'Ủy ban MTTQ Việt Nam xã',
+                    diaDiem: 'Hội trường Ủy ban MTTQ Việt Nam xã',
+                    trangThai: 'Đã hoàn thành',
+                    moTa: 'Tài liệu công khai sau hội nghị được lưu trữ tập trung để các đơn vị tra cứu lại khi cần.',
+                    docs: [
+                        { tenTaiLieu: '01. Báo cáo chuyên đề Ban Thanh tra nhân dân', loaiFile: 'PDF', linkDrive: '' },
+                        { tenTaiLieu: '02. Quy chế phối hợp & mẫu biểu công khai', loaiFile: 'Word', linkDrive: '' },
+                        { tenTaiLieu: '03. Tổng hợp số liệu theo dõi (Bảng tính)', loaiFile: 'Excel', linkDrive: '' },
+                        { tenTaiLieu: '04. Slide trình bày tại hội nghị', loaiFile: 'Slide', linkDrive: '' }
+                    ]
+                }
+            ]
+        };
+
+        (function () {
+            const ICON = {
+                cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+                pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+                qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h7"/></svg>',
+                link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+                folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'
+            };
+
+            const els = {
+                topbarAccent: document.getElementById('topbarAccent'),
+                heroCard: document.getElementById('heroCard'),
+                driveRootTopBtn: document.getElementById('driveRootTopBtn'),
+                pageQrBtn: document.getElementById('pageQrBtn'),
+                kpiMeetings: document.getElementById('kpiMeetings'),
+                kpiDocs: document.getElementById('kpiDocs'),
+                kpiActive: document.getElementById('kpiActive'),
+                kpiUnits: document.getElementById('kpiUnits'),
+                setupNotice: document.getElementById('setupNotice'),
+                setupNoticeText: document.getElementById('setupNoticeText'),
+                guideToggleBtn: document.getElementById('guideToggleBtn'),
+                schemaBox: document.getElementById('schemaBox'),
+                syncBadge: document.getElementById('syncBadge'),
+                refreshBtn: document.getElementById('refreshBtn'),
+                listPanel: document.getElementById('listPanel'),
+                drivePanel: document.getElementById('drivePanel'),
+                driveConfigured: document.getElementById('driveConfigured'),
+                driveEmpty: document.getElementById('driveEmpty'),
+                drivePanelOpenBtn: document.getElementById('drivePanelOpenBtn'),
+                driveRootFrame: document.getElementById('driveRootFrame'),
+                searchInput: document.getElementById('searchInput'),
+                unitSelect: document.getElementById('unitSelect'),
+                resetBtn: document.getElementById('resetBtn'),
+                cntAll: document.getElementById('cntAll'),
+                cntLive: document.getElementById('cntLive'),
+                cntUpcoming: document.getElementById('cntUpcoming'),
+                cntDone: document.getElementById('cntDone'),
+                meetingContainer: document.getElementById('meetingContainer'),
+                previewModal: document.getElementById('previewModal'),
+                previewTitle: document.getElementById('previewTitle'),
+                previewDlBtn: document.getElementById('previewDlBtn'),
+                previewOpenBtn: document.getElementById('previewOpenBtn'),
+                previewCloseBtn: document.getElementById('previewCloseBtn'),
+                previewFrame: document.getElementById('previewFrame'),
+                qrModal: document.getElementById('qrModal'),
+                qrShell: document.getElementById('qrShell'),
+                qrTitle: document.getElementById('qrTitle'),
+                qrSub: document.getElementById('qrSub'),
+                qrImage: document.getElementById('qrImage'),
+                qrUrlText: document.getElementById('qrUrlText'),
+                qrLedBtn: document.getElementById('qrLedBtn'),
+                qrCopyBtn: document.getElementById('qrCopyBtn'),
+                qrDownloadBtn: document.getElementById('qrDownloadBtn'),
+                qrCloseBtn: document.getElementById('qrCloseBtn'),
+                toast: document.getElementById('toast')
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const focusId = (params.get('id') || '').trim();
+            const presetUnit = (params.get('unit') || '').trim();
+
+            let allMeetings = [];
+            let activeStatus = 'all';
+            let toastTimer = null;
+            let currentQrUrl = '';
+            const expandedCards = new Set();
+
+            function esc(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function safeHttpUrl(url) {
+                const s = String(url || '').trim();
+                return /^https?:\/\//i.test(s) ? s : '';
+            }
+
+            function normVi(str) {
+                return String(str || '')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/đ/g, 'd')
+                    .replace(/Đ/g, 'D')
+                    .toLowerCase()
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            function normKey(str) {
+                return normVi(str).replace(/[^a-z0-9]/g, '');
+            }
+
+            function showToast(msg) {
+                els.toast.textContent = msg;
+                els.toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+            }
+
+            function track(name, data) {
+                if (typeof gtag === 'function') {
+                    try { gtag('event', name, data || {}); } catch (e) {}
+                }
+            }
+
+            // Đổi tông màu tinh tế theo đơn vị tổ chức
+            function getUnitTheme(donVi) {
+                const s = normVi(donVi);
+                if (s.includes('lhtn') || s.includes('thanh nien viet nam')) {
+                    return { accent: '#0F766E', soft: '#E6F7F5', hero: 'linear-gradient(135deg, #0D4B47 0%, #0F766E 65%, #149A8E 100%)' };
+                }
+                if (s.includes('mttq') || s.includes('mat tran') || s.includes('thanh tra')) {
+                    return { accent: '#B91C1C', soft: '#FEF2F2', hero: 'linear-gradient(135deg, #6E1414 0%, #991B1B 62%, #B91C1C 100%)' };
+                }
+                if (s.includes('ubnd') || s.includes('hdnd') || s.includes('dang uy')) {
+                    return { accent: '#1D4ED8', soft: '#EFF6FF', hero: 'linear-gradient(135deg, #0F2557 0%, #1E3A8A 62%, #1D4ED8 100%)' };
+                }
+                if (s.includes('doan') || !s || s === 'all') {
+                    return { accent: '#0057B8', soft: '#EEF5FC', hero: 'linear-gradient(135deg, #092F5C 0%, #004E9F 62%, #0066CC 100%)' };
+                }
+                return { accent: '#334155', soft: '#F1F5F9', hero: 'linear-gradient(135deg, #0F172A 0%, #1E293B 62%, #334155 100%)' };
+            }
+
+            function applyHeaderTheme(unitVal) {
+                const theme = getUnitTheme(unitVal);
+                document.documentElement.style.setProperty('--unit-accent', theme.accent);
+                els.heroCard.style.background = theme.hero;
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) metaTheme.setAttribute('content', theme.accent);
+            }
+
+            function parseDriveLink(rawUrl) {
+                const url = safeHttpUrl(rawUrl);
+                if (!url) return null;
+                const rk = url.match(/[?&]resourcekey=([^&#]+)/i);
+                const rkParam = rk ? '&resourcekey=' + encodeURIComponent(rk[1]) : '';
+
+                const folder = url.match(/\/folders\/([A-Za-z0-9_-]{10,})/);
+                if (folder) {
+                    return { kind: 'folder', openUrl: url, previewUrl: 'https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(folder[1]) + rkParam + '#list', downloadUrl: '' };
+                }
+                const gdoc = url.match(/docs\.google\.com\/document\/d\/([A-Za-z0-9_-]{10,})/);
+                if (gdoc) {
+                    return { kind: 'word', openUrl: url, previewUrl: 'https://docs.google.com/document/d/' + encodeURIComponent(gdoc[1]) + '/preview', downloadUrl: 'https://docs.google.com/document/d/' + encodeURIComponent(gdoc[1]) + '/export?format=pdf' };
+                }
+                const gsheet = url.match(/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]{10,})/);
+                if (gsheet) {
+                    return { kind: 'excel', openUrl: url, previewUrl: 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(gsheet[1]) + '/preview', downloadUrl: 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(gsheet[1]) + '/export?format=xlsx' };
+                }
+                const gslide = url.match(/docs\.google\.com\/presentation\/d\/([A-Za-z0-9_-]{10,})/);
+                if (gslide) {
+                    return { kind: 'slide', openUrl: url, previewUrl: 'https://docs.google.com/presentation/d/' + encodeURIComponent(gslide[1]) + '/preview', downloadUrl: 'https://docs.google.com/presentation/d/' + encodeURIComponent(gslide[1]) + '/export?format=pdf' };
+                }
+                const rkQ = rk ? ('?resourcekey=' + encodeURIComponent(rk[1])) : '';
+                const file = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{10,})/);
+                if (file) {
+                    return { kind: 'file', openUrl: url, previewUrl: 'https://drive.google.com/file/d/' + encodeURIComponent(file[1]) + '/preview' + rkQ, downloadUrl: 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(file[1]) + rkParam };
+                }
+                const idParam = url.match(/drive\.google\.com\/.*[?&]id=([A-Za-z0-9_-]{10,})/);
+                if (idParam) {
+                    return { kind: 'file', openUrl: url, previewUrl: 'https://drive.google.com/file/d/' + encodeURIComponent(idParam[1]) + '/preview' + rkQ, downloadUrl: 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(idParam[1]) + rkParam };
+                }
+                return { kind: 'link', openUrl: url, previewUrl: '', downloadUrl: '' };
+            }
+
+            function getFileBadge(loaiFile, parsed) {
+                const s = normVi(loaiFile);
+                if ((parsed && parsed.kind === 'folder') || s.includes('thu muc') || s.includes('folder')) return { cls: 'folder', label: 'DRIVE' };
+                if (s.includes('pdf')) return { cls: 'pdf', label: 'PDF' };
+                if (s.includes('word') || s.includes('doc') || (parsed && parsed.kind === 'word')) return { cls: 'word', label: 'DOCX' };
+                if (s.includes('excel') || s.includes('sheet') || s.includes('bang') || (parsed && parsed.kind === 'excel')) return { cls: 'excel', label: 'XLSX' };
+                if (s.includes('slide') || s.includes('ppt') || s.includes('powerpoint') || (parsed && parsed.kind === 'slide')) return { cls: 'slide', label: 'SLIDE' };
+                if (s.includes('anh') || s.includes('image') || s.includes('hinh')) return { cls: 'image', label: 'ẢNH' };
+                if (s.includes('video') || s.includes('mp4')) return { cls: 'video', label: 'VIDEO' };
+                if (s.includes('audio') || s.includes('mp3')) return { cls: 'audio', label: 'AUDIO' };
+                if (s.includes('zip') || s.includes('rar')) return { cls: 'zip', label: 'ZIP' };
+                return { cls: 'other', label: loaiFile ? String(loaiFile).toUpperCase().slice(0, 5) : 'FILE' };
+            }
+
+            function getStatusMeta(statusStr) {
+                const s = normVi(statusStr);
+                if (s.includes('dang')) return { key: 'live', label: 'Đang diễn ra', rank: 3 };
+                if (s.includes('sap') || s.includes('du kien')) return { key: 'upcoming', label: 'Sắp diễn ra', rank: 2 };
+                return { key: 'done', label: statusStr ? String(statusStr).trim() : 'Đã hoàn thành', rank: 1 };
+            }
+
+            function parseDateScore(str) {
+                const s = String(str || '').trim();
+                const dmy = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+                if (dmy) return Number(dmy[3]) * 10000 + Number(dmy[2]) * 100 + Number(dmy[1]);
+                const ymd = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+                if (ymd) return Number(ymd[1]) * 10000 + Number(ymd[2]) * 100 + Number(ymd[3]);
+                return 0;
+            }
+
+            function parseCsv(text) {
+                const clean = String(text || '').replace(/^\uFEFF/, '');
+                const rows = [];
+                let row = [], cell = '', inQ = false;
+                for (let i = 0; i < clean.length; i++) {
+                    const ch = clean[i], nx = clean[i + 1];
+                    if (inQ) {
+                        if (ch === '"' && nx === '"') { cell += '"'; i++; }
+                        else if (ch === '"') inQ = false;
+                        else cell += ch;
+                    } else {
+                        if (ch === '"') inQ = true;
+                        else if (ch === ',') { row.push(cell); cell = ''; }
+                        else if (ch === '\r' && nx === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+                        else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+                        else cell += ch;
+                    }
+                }
+                if (cell !== '' || row.length > 0) { row.push(cell); rows.push(row); }
+                return rows.filter((r) => r.some((c) => String(c || '').trim() !== ''));
+            }
+
+            function rowsToMeetings(rows) {
+                if (rows.length < 2) return [];
+                const headers = rows[0].map(normKey);
+                const col = (...names) => {
+                    for (const n of names) {
+                        const i = headers.indexOf(normKey(n));
+                        if (i !== -1) return i;
+                    }
+                    return -1;
+                };
+                const iId = col('id', 'ma', 'mahoinghi');
+                const iTen = col('tenhoinghi', 'hoinghi', 'ten', 'tieude');
+                const iNgay = col('ngaytochuc', 'ngay', 'thoigian');
+                const iDonVi = col('donvi', 'tochuc', 'donvichutri');
+                const iDiaDiem = col('diadiem', 'noitochuc', 'phonghop');
+                const iTrangThai = col('trangthai', 'tinhtrang');
+                const iMoTa = col('mota', 'ghichu', 'tomtat', 'noidung');
+                const iTenTl = col('tentailieu', 'tailieu', 'tenfile');
+                const iLoai = col('loaifile', 'dinhdang', 'loai');
+                const iLink = col('linkdrive', 'link', 'duongdan', 'url');
+                const iHien = col('hienthi', 'congkhai');
+
+                const map = new Map();
+                const val = (r, idx) => (idx >= 0 && r[idx] !== undefined ? String(r[idx]).trim() : '');
+
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const h = normVi(val(r, iHien));
+                    if (h === 'an' || h === 'khong' || h === '0' || h === 'hide') continue;
+                    const rawId = val(r, iId);
+                    const tenHn = val(r, iTen);
+                    const key = rawId || tenHn;
+                    if (!key) continue;
+
+                    if (!map.has(key)) {
+                        map.set(key, {
+                            id: rawId || ('hn-' + (map.size + 1)),
+                            tenHoiNghi: tenHn || ('Hội nghị ' + key),
+                            ngayToChuc: val(r, iNgay),
+                            donVi: val(r, iDonVi) || 'Đoàn xã Hòa Vang',
+                            diaDiem: val(r, iDiaDiem),
+                            trangThai: val(r, iTrangThai) || 'Đã hoàn thành',
+                            moTa: val(r, iMoTa),
+                            docs: []
+                        });
+                    } else {
+                        const ex = map.get(key);
+                        if (!ex.tenHoiNghi && tenHn) ex.tenHoiNghi = tenHn;
+                        if (!ex.ngayToChuc) ex.ngayToChuc = val(r, iNgay);
+                        if (!ex.diaDiem) ex.diaDiem = val(r, iDiaDiem);
+                        if (!ex.moTa) ex.moTa = val(r, iMoTa);
+                    }
+                    const tenTl = val(r, iTenTl);
+                    const linkDrive = val(r, iLink);
+                    if (tenTl || linkDrive) {
+                        map.get(key).docs.push({ tenTaiLieu: tenTl || 'Tài liệu hội nghị', loaiFile: val(r, iLoai), linkDrive });
+                    }
+                }
+
+                return Array.from(map.values()).sort((a, b) => {
+                    const rDiff = getStatusMeta(b.trangThai).rank - getStatusMeta(a.trangThai).rank;
+                    if (rDiff !== 0) return rDiff;
+                    return parseDateScore(b.ngayToChuc) - parseDateScore(a.ngayToChuc);
+                });
+            }
+
+            function copyText(text, successMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(successMsg || 'Đã sao chép đường dẫn!'))
+                        .catch(() => fallbackCopy(text, successMsg));
+                } else {
+                    fallbackCopy(text, successMsg);
+                }
+            }
+            function fallbackCopy(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg || 'Đã sao chép đường dẫn!');
+                } catch (e) {
+                    showToast('Bạn vui lòng sao chép trực tiếp đường dẫn trên màn hình.');
+                }
+                document.body.removeChild(ta);
+            }
+
+            function getMeetingUrl(id) {
+                const base = window.location.href.split('?')[0].split('#')[0];
+                return id ? (base + '?id=' + encodeURIComponent(id)) : base;
+            }
+
+            function openPreview(title, parsed) {
+                if (!parsed || !parsed.previewUrl) return;
+                els.previewTitle.textContent = title || 'Xem tài liệu';
+                els.previewFrame.src = parsed.previewUrl;
+                els.previewOpenBtn.href = parsed.openUrl;
+                if (parsed.downloadUrl) {
+                    els.previewDlBtn.href = parsed.downloadUrl;
+                    els.previewDlBtn.hidden = false;
+                } else {
+                    els.previewDlBtn.hidden = true;
+                }
+                els.previewModal.hidden = false;
+                document.body.style.overflow = 'hidden';
+                track('hoi_nghi_preview', { title: String(title || '').slice(0, 60), kind: parsed.kind });
+            }
+            function closePreview() {
+                els.previewModal.hidden = true;
+                els.previewFrame.src = '';
+                document.body.style.overflow = '';
+            }
+
+            function openQr(title, sub, url) {
+                currentQrUrl = url;
+                const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=2&color=0F172A&bgcolor=FFFFFF&data=' + encodeURIComponent(url);
+                els.qrShell.classList.remove('is-led');
+                els.qrLedBtn.textContent = 'Phóng to chiếu màn hình LED';
+                els.qrTitle.textContent = title || 'Hội nghị số Hòa Vang';
+                els.qrSub.textContent = sub || 'Mở nhanh trên điện thoại bằng camera hoặc Zalo';
+                els.qrImage.src = qrSrc;
+                els.qrUrlText.textContent = url;
+                els.qrDownloadBtn.href = qrSrc;
+                els.qrModal.hidden = false;
+                document.body.style.overflow = 'hidden';
+                track('hoi_nghi_open_qr', { title: String(title || '').slice(0, 60) });
+            }
+            function closeQr() {
+                els.qrModal.hidden = true;
+                els.qrShell.classList.remove('is-led');
+                document.body.style.overflow = '';
+            }
+
+            function updateKpisAndCounts(list) {
+                const totalDocs = list.reduce((s, m) => s + (m.docs ? m.docs.length : 0), 0);
+                const live = list.filter((m) => getStatusMeta(m.trangThai).key === 'live').length;
+                const up = list.filter((m) => getStatusMeta(m.trangThai).key === 'upcoming').length;
+                const done = list.filter((m) => getStatusMeta(m.trangThai).key === 'done').length;
+                const units = new Set(list.map((m) => m.donVi).filter(Boolean));
+
+                els.kpiMeetings.textContent = String(list.length);
+                els.kpiDocs.textContent = String(totalDocs);
+                els.kpiActive.textContent = String(live + up);
+                els.kpiUnits.textContent = String(units.size);
+
+                els.cntAll.textContent = String(list.length);
+                els.cntLive.textContent = String(live);
+                els.cntUpcoming.textContent = String(up);
+                els.cntDone.textContent = String(done);
+            }
+
+            function populateUnits(list) {
+                const units = Array.from(new Set(list.map((m) => m.donVi).filter(Boolean)));
+                els.unitSelect.innerHTML = '<option value="all">Tất cả đơn vị</option>' +
+                    units.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+                if (presetUnit) {
+                    const matched = units.find((u) => normVi(u).includes(normVi(presetUnit)));
+                    if (matched) {
+                        els.unitSelect.value = matched;
+                        applyHeaderTheme(matched);
+                    }
+                }
+            }
+
+            function renderCardHtml(m, isSpotlight) {
+                const st = getStatusMeta(m.trangThai);
+                const theme = getUnitTheme(m.donVi);
+                const isFocus = focusId && String(m.id) === focusId;
+                const docs = m.docs || [];
+                const collapseLimit = st.key === 'done' && !isFocus && !expandedCards.has(m.id) && docs.length > 8 ? 5 : docs.length;
+
+                const docsHtml = docs.length
+                    ? docs.map((d, idx) => {
+                        const parsed = parseDriveLink(d.linkDrive);
+                        const badge = getFileBadge(d.loaiFile, parsed);
+                        const num = String(idx + 1).padStart(2, '0');
+                        let actions = '';
+                        if (parsed) {
+                            if (parsed.previewUrl) actions += `<button type="button" class="d-btn view" data-prev="${esc(m.id)}:${idx}">Xem</button>`;
+                            if (parsed.downloadUrl) actions += `<a href="${esc(parsed.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="d-btn ghost">Tải</a>`;
+                            actions += `<a href="${esc(parsed.openUrl)}" target="_blank" rel="noopener noreferrer" class="d-btn ghost">Drive ↗</a>`;
+                        } else {
+                            actions = '<span class="doc-placeholder">Chưa gắn link Drive</span>';
+                        }
+                        const metaParts = [];
+                        if (d.subFolder) metaParts.push(`<span class="doc-subtag">${esc(d.subFolder)}</span>`);
+                        if (d.sizeLabel) metaParts.push(`<span>${esc(d.sizeLabel)}</span>`);
+                        const subMetaHtml = metaParts.length ? `<div class="doc-submeta">${metaParts.join('')}</div>` : '';
+                        return `
+                            <div class="doc-item${idx >= collapseLimit ? ' is-hidden-row' : ''}">
+                                <div class="doc-left">
+                                    <span class="doc-num">${num}</span>
+                                    <span class="type-chip ${badge.cls}">${esc(badge.label)}</span>
+                                    <div class="doc-info">
+                                        <div class="doc-name">${esc(d.tenTaiLieu)}</div>
+                                        ${subMetaHtml}
+                                    </div>
+                                </div>
+                                <div class="doc-btns">${actions}</div>
+                            </div>
+                        `;
+                    }).join('')
+                    : (m.folderUrl
+                        ? '<div class="doc-item"><span class="doc-placeholder">Thư mục Drive hiện chưa có tệp nào (hoặc hãy kiểm tra quyền chia sẻ thư mục).</span></div>'
+                        : '<div class="doc-item"><span class="doc-placeholder">Chưa có tài liệu đính kèm.</span></div>');
+
+                const isExpanded = expandedCards.has(m.id);
+                const toggleBtn = (st.key === 'done' && !isFocus && docs.length > 8)
+                    ? `<button type="button" class="docs-toggle" data-expand="${esc(m.id)}">${isExpanded ? 'Thu gọn bớt' : `Xem thêm ${docs.length - 5} tài liệu`}</button>`
+                    : '';
+
+                return `
+                    <article class="m-card${isSpotlight ? ' is-spotlight' : ''}${isFocus ? ' is-focus' : ''}" id="hn-${esc(m.id)}" style="--card-accent:${theme.accent}; --unit-bg:${theme.soft};">
+                        <div class="m-head">
+                            <div style="min-width:0; flex:1;">
+                                <div class="m-badges">
+                                    <span class="badge-status ${st.key}">${esc(st.label)}</span>
+                                    <span class="badge-unit">${esc(m.donVi)}</span>
+                                    ${isSpotlight && st.key !== 'done' ? '<span class="badge-featured">Trọng tâm</span>' : ''}
+                                </div>
+                                <h2 class="m-title">${esc(m.tenHoiNghi)}</h2>
+                                <div class="m-meta">
+                                    ${m.ngayToChuc ? `<span>${ICON.cal}${esc(m.ngayToChuc)}</span>` : ''}
+                                    ${m.diaDiem ? `<span>${ICON.pin}${esc(m.diaDiem)}</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="m-actions">
+                                ${safeHttpUrl(m.folderUrl) ? `<a href="${esc(safeHttpUrl(m.folderUrl))}" target="_blank" rel="noopener noreferrer" class="tool-btn">${ICON.folder}<span>Thư mục</span></a>` : ''}
+                                <button type="button" class="tool-btn" data-qr="${esc(m.id)}">${ICON.qr}<span>Mã QR</span></button>
+                                <button type="button" class="tool-btn" data-copy="${esc(m.id)}">${ICON.link}<span>Link</span></button>
+                            </div>
+                        </div>
+                        ${m.moTa ? `<p class="m-desc">${esc(m.moTa)}</p>` : ''}
+                        <div class="docs-box">
+                            <div class="docs-bar">
+                                <span class="docs-bar-title">Tài liệu hội nghị (${docs.length})</span>
+                                ${toggleBtn}
+                            </div>
+                            <div class="docs-list">${docsHtml}</div>
+                        </div>
+                    </article>
+                `;
+            }
+
+            function renderList() {
+                const q = normVi(els.searchInput.value);
+                const unit = els.unitSelect.value;
+
+                const filtered = allMeetings.filter((m) => {
+                    const st = getStatusMeta(m.trangThai).key;
+                    if (activeStatus !== 'all' && st !== activeStatus) return false;
+                    if (unit !== 'all' && m.donVi !== unit) return false;
+                    if (!q) return true;
+                    const docText = (m.docs || []).map((d) => [d.tenTaiLieu, d.loaiFile, d.subFolder].filter(Boolean).join(' ')).join(' ');
+                    return normVi([m.tenHoiNghi, m.donVi, m.diaDiem, m.moTa, m.ngayToChuc, docText].join(' ')).includes(q);
+                });
+
+                if (!filtered.length) {
+                    els.meetingContainer.innerHTML = '<div class="empty-state">Không tìm thấy hội nghị hoặc tài liệu phù hợp với bộ lọc hiện tại.</div>';
+                    return;
+                }
+
+                const activeGroup = filtered.filter((m) => getStatusMeta(m.trangThai).key !== 'done');
+                const doneGroup = filtered.filter((m) => getStatusMeta(m.trangThai).key === 'done');
+
+                let html = '';
+                if (activeStatus === 'all' && activeGroup.length && doneGroup.length) {
+                    html += `<div class="section-heading"><span>Đang &amp; Sắp diễn ra (${activeGroup.length})</span></div>`;
+                    html += `<div class="meeting-stack">${activeGroup.map((m, i) => renderCardHtml(m, i === 0)).join('')}</div>`;
+                    html += `<div class="section-heading"><span>Hội nghị đã lưu trữ (${doneGroup.length})</span></div>`;
+                    html += `<div class="meeting-stack">${doneGroup.map((m) => renderCardHtml(m, false)).join('')}</div>`;
+                } else {
+                    html += `<div class="meeting-stack">${filtered.map((m, i) => renderCardHtml(m, i === 0 && getStatusMeta(m.trangThai).key !== 'done')).join('')}</div>`;
+                }
+                els.meetingContainer.innerHTML = html;
+            }
+
+            // Gắn sự kiện tập trung
+            els.meetingContainer.addEventListener('click', (e) => {
+                const prev = e.target.closest('[data-prev]');
+                if (prev) {
+                    const [mid, idx] = prev.getAttribute('data-prev').split(':');
+                    const m = allMeetings.find((x) => String(x.id) === mid);
+                    const d = m && m.docs ? m.docs[Number(idx)] : null;
+                    if (d) {
+                        const parsed = parseDriveLink(d.linkDrive);
+                        if (parsed && parsed.previewUrl) openPreview(d.tenTaiLieu, parsed);
+                    }
+                    return;
+                }
+                const qr = e.target.closest('[data-qr]');
+                if (qr) {
+                    const mid = qr.getAttribute('data-qr');
+                    const m = allMeetings.find((x) => String(x.id) === mid);
+                    if (m) {
+                        const sub = [m.donVi, m.ngayToChuc, m.diaDiem].filter(Boolean).join(' · ');
+                        openQr(m.tenHoiNghi, sub, getMeetingUrl(m.id));
+                    }
+                    return;
+                }
+                const cp = e.target.closest('[data-copy]');
+                if (cp) {
+                    copyText(getMeetingUrl(cp.getAttribute('data-copy')), 'Đã sao chép link hội nghị!');
+                    return;
+                }
+                const exp = e.target.closest('[data-expand]');
+                if (exp) {
+                    const id = exp.getAttribute('data-expand');
+                    if (expandedCards.has(id)) expandedCards.delete(id);
+                    else expandedCards.add(id);
+                    renderList();
+                }
+            });
+
+            // Chuyển tab Danh sách / Kho Drive
+            document.querySelectorAll('.seg-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+                    document.querySelectorAll('.seg-btn').forEach((b) => {
+                        const active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.setAttribute('aria-selected', String(active));
+                    });
+                    els.listPanel.hidden = (tab !== 'list');
+                    els.drivePanel.hidden = (tab !== 'drive');
+                });
+            });
+
+            document.querySelectorAll('.status-tab').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeStatus = btn.dataset.status;
+                    document.querySelectorAll('.status-tab').forEach((b) => b.classList.toggle('active', b === btn));
+                    renderList();
+                });
+            });
+
+            els.searchInput.addEventListener('input', renderList);
+            els.unitSelect.addEventListener('change', () => {
+                applyHeaderTheme(els.unitSelect.value);
+                renderList();
+            });
+            els.resetBtn.addEventListener('click', () => {
+                els.searchInput.value = '';
+                els.unitSelect.value = 'all';
+                activeStatus = 'all';
+                applyHeaderTheme('all');
+                document.querySelectorAll('.status-tab').forEach((b) => b.classList.toggle('active', b.dataset.status === 'all'));
+                renderList();
+            });
+
+            els.guideToggleBtn.addEventListener('click', () => {
+                els.schemaBox.hidden = !els.schemaBox.hidden;
+                els.guideToggleBtn.textContent = els.schemaBox.hidden ? 'Xem cấu trúc 11 cột' : 'Ẩn hướng dẫn';
+            });
+
+            els.pageQrBtn.addEventListener('click', () => {
+                openQr('Cổng tài liệu Hội nghị số', 'Không gian Tuổi trẻ số Hòa Vang', getMeetingUrl(''));
+            });
+            els.previewCloseBtn.addEventListener('click', closePreview);
+            els.previewModal.addEventListener('click', (e) => { if (e.target === els.previewModal) closePreview(); });
+            els.qrCloseBtn.addEventListener('click', closeQr);
+            els.qrModal.addEventListener('click', (e) => { if (e.target === els.qrModal) closeQr(); });
+            els.qrCopyBtn.addEventListener('click', () => copyText(currentQrUrl, 'Đã sao chép đường dẫn QR!'));
+            els.qrLedBtn.addEventListener('click', () => {
+                const isLed = els.qrShell.classList.toggle('is-led');
+                els.qrLedBtn.textContent = isLed ? 'Thu nhỏ lại' : 'Phóng to chiếu màn hình LED';
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!els.previewModal.hidden) closePreview();
+                    if (!els.qrModal.hidden) closeQr();
+                }
+            });
+
+            // Thiết lập thư mục Drive tổng
+            const rootParsed = parseDriveLink(CONFIG.DRIVE_ROOT_FOLDER_URL);
+            if (rootParsed && rootParsed.kind === 'folder') {
+                els.driveRootTopBtn.href = rootParsed.openUrl;
+                els.driveRootTopBtn.hidden = false;
+                els.drivePanelOpenBtn.href = rootParsed.openUrl;
+                els.driveRootFrame.src = rootParsed.previewUrl;
+                els.driveConfigured.hidden = false;
+                els.driveEmpty.hidden = true;
+            }
+
+            function finish(list, isSample, badgeLabel) {
+                allMeetings = list;
+                updateKpisAndCounts(list);
+                populateUnits(list);
+                renderList();
+                els.syncBadge.innerHTML = `<span class="sync-dot${isSample ? ' sample' : ''}"></span><span>${esc(badgeLabel)}</span>`;
+                if (focusId) {
+                    const target = document.getElementById('hn-' + focusId);
+                    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 180);
+                }
+            }
+
+            const appsScriptUrl = safeHttpUrl(CONFIG.APPS_SCRIPT_URL);
+            const csvUrl = safeHttpUrl(CONFIG.SHEET_CSV_URL);
+
+            function loadFromCsv(fallbackNote) {
+                if (!csvUrl) {
+                    if (rootParsed && rootParsed.kind === 'folder') {
+                        document.querySelector('[data-tab="drive"]').click();
+                        finish(CONFIG.SAMPLE_DATA, true, 'Đang duyệt trực tiếp từ Google Drive');
+                    } else {
+                        els.setupNotice.hidden = false;
+                        finish(CONFIG.SAMPLE_DATA, true, 'Chế độ dữ liệu mẫu');
+                    }
+                    return;
+                }
+                const freshUrl = csvUrl + (csvUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+                fetch(freshUrl, { method: 'GET', redirect: 'follow' })
+                    .then((res) => {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.text();
+                    })
+                    .then((text) => {
+                        const head = text.trim().slice(0, 60).toLowerCase();
+                        if (head.startsWith('<!doctype html') || head.startsWith('<html')) {
+                            throw new Error('Response is HTML instead of CSV');
+                        }
+                        const meetings = rowsToMeetings(parseCsv(text));
+                        if (fallbackNote) {
+                            els.setupNotice.hidden = false;
+                            els.setupNoticeText.innerHTML = fallbackNote;
+                        }
+                        if (!meetings.length) {
+                            finish([], false, 'Đã kết nối Google Sheets (chưa có dòng hiển thị)');
+                            return;
+                        }
+                        finish(meetings, false, fallbackNote ? 'Dự phòng Google Sheets CSV' : 'Đã đồng bộ Google Sheets & Drive');
+                    })
+                    .catch(() => {
+                        els.setupNotice.hidden = false;
+                        els.setupNoticeText.innerHTML = '<strong>Chưa đọc được bảng tính CSV:</strong> Bạn kiểm tra lại link <code>SHEET_CSV_URL</code> đã bật <strong>Xuất bản lên web → .csv</strong> và chọn đúng trang tính chưa nhé. Đang hiển thị tạm dữ liệu mẫu.';
+                        finish(CONFIG.SAMPLE_DATA, true, 'Dữ liệu mẫu dự phòng');
+                    });
+            }
+
+            function loadFromAppsScript(forceRefresh) {
+                const sep = appsScriptUrl.includes('?') ? '&' : '?';
+                const targetUrl = appsScriptUrl + sep + (forceRefresh ? 'refresh=1&' : '') + '_t=' + Date.now();
+                if (els.refreshBtn) {
+                    els.refreshBtn.hidden = false;
+                    els.refreshBtn.disabled = true;
+                }
+                fetch(targetUrl, { method: 'GET', redirect: 'follow' })
+                    .then((res) => {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.text();
+                    })
+                    .then((text) => {
+                        const trimmed = text.trim();
+                        if (trimmed.startsWith('<!DOCTYPE') || trimmed.startsWith('<html')) {
+                            throw new Error('HTML returned (check Web App permission: Anyone)');
+                        }
+                        const data = JSON.parse(trimmed);
+                        if (!data || data.ok === false || !Array.isArray(data.meetings)) {
+                            throw new Error(data && data.error ? data.error : 'Invalid payload');
+                        }
+                        els.setupNotice.hidden = true;
+                        finish(data.meetings, false, 'Tự động quét từ thư mục Google Drive');
+                        if (forceRefresh) showToast('Đã quét lại danh sách tài liệu mới nhất!');
+                    })
+                    .catch((err) => {
+                        try { console.warn('[Hội nghị số] Lỗi Apps Script:', err); } catch (e) {}
+                        loadFromCsv('<strong>Chưa gọi được Apps Script:</strong> Đang tự chuyển về nguồn Google Sheets CSV dự phòng. Bạn kiểm tra quyền triển khai Web App là <strong>Bất kỳ ai (Anyone)</strong> nhé.');
+                    })
+                    .finally(() => {
+                        if (els.refreshBtn) els.refreshBtn.disabled = false;
+                    });
+            }
+
+            if (els.refreshBtn) {
+                els.refreshBtn.addEventListener('click', () => {
+                    if (appsScriptUrl) loadFromAppsScript(true);
+                });
+            }
+
+            if (appsScriptUrl) {
+                loadFromAppsScript(false);
+            } else {
+                loadFromCsv('');
+            }
+        })();
+    </script>
+
+    <!-- Trợ lý hỏi đáp v3 đã đồng bộ -->
+    <script src="chatbot.js?v=3"></script>
+</body>
+</html>
