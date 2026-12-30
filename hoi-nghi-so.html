@@ -160,7 +160,7 @@
         .d-btn.view { background: var(--card-accent, var(--brand)); border-color: transparent; color: #FFF; }
         .d-btn.view:hover { filter: brightness(0.92); color: #FFF; }
 
-        /* TAB DRIVE & TRỐNG */
+        /* TAB KHO & TRỐNG */
         .drive-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 24px; }
         .drive-shell[hidden] { display: none; }
         .drive-frame { width: 100%; height: min(68vh, 560px); border: 0; display: block; }
@@ -217,8 +217,11 @@
             text-decoration: none;
             cursor: pointer;
             transition: all 0.15s;
+            white-space: nowrap;
         }
         .m-btn:hover { background: #EEF5FC; border-color: #93C5FD; color: #0057B8; }
+        .m-btn.primary { background: #0057B8; border-color: #0057B8; color: #FFF; }
+        .m-btn.primary:hover { background: #004494; border-color: #004494; color: #FFF; }
         .m-btn.close { background: #FEE2E2; border-color: #FECACA; color: #B91C1C; }
         .m-btn.close:hover { background: #DC2626; border-color: #DC2626; color: #FFF; }
         .m-btn[hidden] { display: none; }
@@ -280,7 +283,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h7"/></svg>
                     <span>QR trang</span>
                 </button>
-                <a href="#" id="driveRootTopBtn" target="_blank" rel="noopener noreferrer" class="top-pill primary" hidden>Drive ↗</a>
+                <a href="#" id="driveRootTopBtn" target="_blank" rel="noopener noreferrer" class="top-pill primary" hidden>Kho tài liệu</a>
             </div>
         </div>
     </header>
@@ -318,14 +321,14 @@
                 </button>
                 <button type="button" class="seg-btn" data-tab="drive">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                    <span>Kho thư mục Drive</span>
+                    <span>Kho thư mục</span>
                 </button>
             </div>
             <div class="sync-wrap">
                 <div class="last-sync" id="syncBadge"><span class="sync-dot sample"></span><span>Đang nạp…</span></div>
                 <button type="button" class="refresh-btn" id="refreshBtn" hidden>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                    <span>Quét lại</span>
+                    <span>Làm mới</span>
                 </button>
             </div>
         </div>
@@ -367,8 +370,8 @@
             <div class="preview-bar">
                 <div class="preview-title" id="previewTitle">Xem tài liệu</div>
                 <div class="preview-btns">
-                    <a href="#" id="previewDlBtn" target="_blank" rel="noopener noreferrer" class="m-btn" hidden>Tải về</a>
-                    <a href="#" id="previewOpenBtn" target="_blank" rel="noopener noreferrer" class="m-btn">Drive ↗</a>
+                    <a href="#" id="previewDlBtn" target="_blank" rel="noopener noreferrer" class="m-btn primary" hidden>Tải về</a>
+                    <a href="#" id="previewOpenBtn" target="_blank" rel="noopener noreferrer" class="m-btn">Mở tệp gốc</a>
                     <button type="button" id="previewFullBtn" class="m-btn">Toàn màn hình</button>
                     <button type="button" id="previewCloseBtn" class="m-btn close">Đóng</button>
                 </div>
@@ -446,7 +449,7 @@
                 if (s.includes('word') || s.includes('doc')) return { cls: 'word', label: 'DOCX' };
                 if (s.includes('excel') || s.includes('sheet') || s.includes('bang')) return { cls: 'excel', label: 'XLSX' };
                 if (s.includes('slide') || s.includes('ppt')) return { cls: 'slide', label: 'SLIDE' };
-                if (s.includes('thu muc') || s.includes('folder')) return { cls: 'drive', label: 'DRIVE' };
+                if (s.includes('thu muc') || s.includes('folder')) return { cls: 'drive', label: 'THƯ MỤC' };
                 return { cls: 'other', label: (loai || 'FILE').toUpperCase().slice(0, 5) };
             }
 
@@ -472,7 +475,14 @@
                 let m = u.match(/\/folders\/([A-Za-z0-9_-]{10,})/);
                 if (m) return { openUrl: u, previewUrl: 'https://drive.google.com/embeddedfolderview?id=' + m[1] + '#list', downloadUrl: '' };
                 m = u.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]{10,})/);
-                if (m) return { openUrl: u, previewUrl: `https://docs.google.com/${m[1]}/d/${m[2]}/preview`, downloadUrl: '' };
+                if (m) {
+                    const ext = m[1] === 'document' ? 'docx' : (m[1] === 'spreadsheets' ? 'xlsx' : 'pptx');
+                    return {
+                        openUrl: u,
+                        previewUrl: `https://docs.google.com/${m[1]}/d/${m[2]}/preview`,
+                        downloadUrl: `https://docs.google.com/${m[1]}/d/${m[2]}/export?format=${ext}`
+                    };
+                }
                 m = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{10,})/) || u.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
                 if (m) return { openUrl: u, previewUrl: `https://drive.google.com/file/d/${m[1]}/preview`, downloadUrl: `https://drive.google.com/uc?export=download&id=${m[1]}` };
                 return { openUrl: u, previewUrl: '', downloadUrl: '' };
@@ -525,8 +535,8 @@
                         if (d.sizeLabel) metaParts.push(`<span>${esc(d.sizeLabel)}</span>`);
                         const btns = p ? [
                             p.previewUrl ? `<button type="button" class="d-btn view" data-prev="${esc(m.id)}:${i}">Xem</button>` : '',
-                            p.downloadUrl ? `<a href="${esc(p.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="d-btn">Tải</a>` : '',
-                            `<a href="${esc(p.openUrl)}" target="_blank" rel="noopener noreferrer" class="d-btn">Drive ↗</a>`
+                            p.downloadUrl ? `<a href="${esc(p.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="d-btn">Tải về</a>` : '',
+                            `<a href="${esc(p.openUrl)}" target="_blank" rel="noopener noreferrer" class="d-btn">Mở gốc</a>`
                         ].join('') : '<span style="font-size:0.75rem;color:#94A3B8;font-style:italic;">Chưa gắn link</span>';
                         return `<div class="doc-item${i >= limit ? ' is-hidden-row' : ''}">
                             <div class="doc-left">
@@ -636,10 +646,10 @@
                         const data = JSON.parse(txt);
                         if (!data || data.ok === false || !Array.isArray(data.meetings)) throw new Error('JSON');
                         $('setupNotice').hidden = true;
-                        finish(data.meetings, 'Tự động quét Drive', false);
-                        if (refresh) showToast('Đã quét lại thư mục Drive!');
+                        finish(data.meetings, 'Đã đồng bộ', false);
+                        if (refresh) showToast('Đã làm mới danh sách tài liệu!');
                     })
-                    .catch(() => loadCsv('Chưa gọi được Apps Script — đang dùng CSV dự phòng (kiểm tra quyền Web App: <strong>Bất kỳ ai</strong>).'))
+                    .catch(() => loadCsv('Chưa kết nối được nguồn tự động — đang dùng CSV dự phòng (kiểm tra quyền Web App: <strong>Bất kỳ ai</strong>).'))
                     .finally(() => { $('refreshBtn').disabled = false; });
             }
 
