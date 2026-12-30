@@ -166,18 +166,65 @@
         .drive-frame { width: 100%; height: min(68vh, 560px); border: 0; display: block; }
         .drive-empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.88rem; }
 
-        /* MODAL XEM & QR */
-        .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,0.74); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+        /* MODAL XEM TÀI LIỆU – RỘNG, SẠCH, HIỆN ĐẠI */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
         .modal-backdrop[hidden] { display: none !important; }
-        .preview-shell { width: min(1080px,100%); height: min(92dvh,840px); background: #FFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 64px rgba(0,0,0,0.4); }
-        .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; background: #0F172A; color: #FFF; }
-        .preview-title { font-size: 0.88rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .preview-btns { display: flex; gap: 7px; flex-shrink: 0; }
-        .m-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #FFF; font: 700 0.75rem/1 inherit; text-decoration: none; cursor: pointer; }
-        .m-btn.close { background: #DC2626; border-color: #DC2626; }
+        .preview-shell {
+            width: min(1280px, 96vw);
+            height: min(95dvh, 960px);
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .preview-shell.is-full { width: 100vw; height: 100dvh; border-radius: 0; border: none; }
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px;
+            background: #FFFFFF;
+            color: #0F172A;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .preview-title { font-size: 0.92rem; font-weight: 700; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .preview-btns { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        .m-btn {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 9px;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+            font: 700 0.76rem/1 inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .m-btn:hover { background: #EEF5FC; border-color: #93C5FD; color: #0057B8; }
+        .m-btn.close { background: #FEE2E2; border-color: #FECACA; color: #B91C1C; }
+        .m-btn.close:hover { background: #DC2626; border-color: #DC2626; color: #FFF; }
         .m-btn[hidden] { display: none; }
         .preview-frame { flex: 1; width: 100%; border: 0; background: #F1F5F9; }
 
+        /* MODAL QR */
         .qr-shell { width: min(440px,100%); background: #FFF; border-radius: 20px; padding: 24px 22px 20px; text-align: center; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
         .qr-shell.is-led { width: 100vw; height: 100dvh; border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .qr-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-2); font-size: 1.25rem; cursor: pointer; }
@@ -198,7 +245,7 @@
         .bottom-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #64748B; font-size: 0.72rem; font-weight: 600; }
         .bottom-nav-item svg { width: 20px; height: 20px; }
 
-        .toast { position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px); transform: translate(-50%,14px); background: rgba(15,23,42,0.94); color: #FFF; padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 150; }
+        .toast { position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px); transform: translate(-50%,14px); background: rgba(15,23,42,0.94); color: #FFF; padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 2100; }
         .toast.show { opacity: 1; transform: translate(-50%,0); }
 
         @media (max-width: 760px) {
@@ -207,6 +254,9 @@
             .doc-num, .topbar-logo, .back-btn span, .top-pill span { display: none; }
             .m-actions .tool-btn { flex: 1; justify-content: center; }
             .doc-btns { justify-content: flex-end; }
+            .modal-backdrop { padding: 0; }
+            .preview-shell { width: 100vw; height: 100dvh; border-radius: 0; border: none; }
+            .preview-bar { padding: 9px 12px; }
         }
     </style>
 </head>
@@ -222,7 +272,7 @@
                 <img src="images/logo-doan.png" alt="Logo Đoàn" class="topbar-logo" onerror="this.style.display='none'">
                 <div>
                     <div class="topbar-title">Hội nghị số Hòa Vang</div>
-                    <div class="topbar-sub">Cổng tài liệu không giấy · Google Drive</div>
+                    <div class="topbar-sub">Hội nghị không giấy · Đoàn xã Hòa Vang</div>
                 </div>
             </div>
             <div class="topbar-actions">
@@ -313,12 +363,13 @@
     </main>
 
     <div class="modal-backdrop" id="previewModal" hidden>
-        <div class="preview-shell">
+        <div class="preview-shell" id="previewShell">
             <div class="preview-bar">
                 <div class="preview-title" id="previewTitle">Xem tài liệu</div>
                 <div class="preview-btns">
                     <a href="#" id="previewDlBtn" target="_blank" rel="noopener noreferrer" class="m-btn" hidden>Tải về</a>
                     <a href="#" id="previewOpenBtn" target="_blank" rel="noopener noreferrer" class="m-btn">Drive ↗</a>
+                    <button type="button" id="previewFullBtn" class="m-btn">Toàn màn hình</button>
                     <button type="button" id="previewCloseBtn" class="m-btn close">Đóng</button>
                 </div>
             </div>
@@ -379,7 +430,6 @@
             const normKey = (s) => normVi(s).replace(/[^a-z0-9]/g,'');
             const safeUrl = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 
-            // Định dạng ngày gọn kiểu Việt Nam (DD/MM/YYYY) nếu Google Sheets trả về chuỗi GMT
             const fmtDate = (s) => {
                 const str = String(s || '').trim();
                 if (!str) return '';
@@ -434,6 +484,8 @@
 
             function openPreview(title, p) {
                 if (!p || !p.previewUrl) return;
+                $('previewShell').classList.remove('is-full');
+                $('previewFullBtn').textContent = 'Toàn màn hình';
                 $('previewTitle').textContent = title;
                 $('previewFrame').src = p.previewUrl;
                 $('previewOpenBtn').href = p.openUrl;
@@ -617,7 +669,11 @@
             $('refreshBtn').addEventListener('click', () => loadAppsScript(true));
             $('guideToggleBtn').addEventListener('click', () => { $('schemaBox').hidden = !$('schemaBox').hidden; });
             $('pageQrBtn').addEventListener('click', () => openQr('Cổng Hội nghị số', 'Tuổi trẻ số Hòa Vang', meetingUrl('')));
-            $('previewCloseBtn').addEventListener('click', () => { $('previewModal').hidden = true; $('previewFrame').src = ''; });
+            $('previewCloseBtn').addEventListener('click', () => { $('previewModal').hidden = true; $('previewFrame').src = ''; $('previewShell').classList.remove('is-full'); });
+            $('previewFullBtn').addEventListener('click', () => {
+                const isFull = $('previewShell').classList.toggle('is-full');
+                $('previewFullBtn').textContent = isFull ? 'Thu nhỏ' : 'Toàn màn hình';
+            });
             $('qrCloseBtn').addEventListener('click', () => { $('qrModal').hidden = true; });
             $('qrCopyBtn').addEventListener('click', () => { navigator.clipboard?.writeText(currentQrUrl); showToast('Đã sao chép link QR!'); });
             $('qrLedBtn').addEventListener('click', () => { const led = $('qrShell').classList.toggle('is-led'); $('qrLedBtn').textContent = led ? 'Thu nhỏ lại' : 'Phóng to chiếu LED'; });
