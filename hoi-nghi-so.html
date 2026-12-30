@@ -52,7 +52,7 @@
         .topbar-title { font-size: 0.96rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
         .topbar-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-        .top-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 700 0.78rem/1 inherit; cursor: pointer; text-decoration: none; transition: all 0.15s; }
+        .top-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: 0.78rem; cursor: pointer; text-decoration: none; transition: all 0.15s; }
         .top-pill:hover { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-dark); }
         .top-pill.primary { background: var(--unit-accent); border-color: var(--unit-accent); color: #FFF; }
         .top-pill svg { width: 15px; height: 15px; }
@@ -75,19 +75,19 @@
         /* THÔNG BÁO */
         .notice-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 12px; padding: 10px 14px; font-size: 0.8rem; margin-bottom: 16px; }
         .notice-bar[hidden] { display: none; }
-        .notice-bar-btn { border: 1px solid #FCD34D; background: #FFF; color: #92400E; border-radius: 8px; padding: 5px 10px; font: 700 0.74rem/1.2 inherit; cursor: pointer; }
+        .notice-bar-btn { border: 1px solid #FCD34D; background: #FFF; color: #92400E; border-radius: 8px; padding: 5px 10px; font-family: inherit; font-weight: 700; font-size: 0.74rem; cursor: pointer; }
 
         /* THANH CHUYỂN TAB & TRẠNG THÁI */
         .mode-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
         .segmented { display: inline-flex; padding: 4px; background: #E7EDF6; border-radius: 12px; gap: 4px; }
-        .seg-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 15px; border: none; border-radius: 9px; background: transparent; color: var(--ink-2); font: 700 0.82rem/1 inherit; cursor: pointer; transition: all 0.15s; }
+        .seg-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 15px; border: none; border-radius: 9px; background: transparent; color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
         .seg-btn svg { width: 15px; height: 15px; }
         .seg-btn.active { background: #FFF; color: var(--brand-dark); box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
         .sync-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .last-sync { font-size: 0.76rem; color: var(--muted); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
         .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
         .sync-dot.sample { background: #F59E0B; }
-        .refresh-btn { display: inline-flex; align-items: center; gap: 5px; height: 29px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: #FFF; color: var(--ink-2); font: 700 0.72rem/1 inherit; cursor: pointer; transition: all 0.15s; }
+        .refresh-btn { display: inline-flex; align-items: center; gap: 5px; height: 29px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: #FFF; color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: 0.72rem; cursor: pointer; transition: all 0.15s; }
         .refresh-btn:hover { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-dark); }
         .refresh-btn svg { width: 13px; height: 13px; }
         .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
@@ -98,13 +98,13 @@
         .filter-top { display: grid; grid-template-columns: minmax(0,1fr) 230px auto; gap: 10px; margin-bottom: 12px; }
         .search-wrap { position: relative; }
         .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94A3B8; pointer-events: none; }
-        .search-input { width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 11px; border: 1px solid var(--line-strong); background: #F8FAFC; font: 500 0.87rem/1 inherit; color: var(--ink); outline: none; transition: all 0.15s; }
+        .search-input { width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 11px; border: 1px solid var(--line-strong); background: #F8FAFC; font-family: inherit; font-weight: 500; font-size: 0.87rem; color: var(--ink); outline: none; transition: all 0.15s; }
         .search-input:focus { border-color: var(--unit-accent); background: #FFF; box-shadow: 0 0 0 3px rgba(0,87,184,0.1); }
-        .unit-select { height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line-strong); background: #F8FAFC; font: 600 0.84rem/1 inherit; color: var(--ink); outline: none; cursor: pointer; }
-        .btn-reset { height: 42px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--line); background: #FFF; color: var(--ink-2); font: 700 0.82rem/1 inherit; cursor: pointer; transition: background 0.15s; }
+        .unit-select { height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line-strong); background: #F8FAFC; font-family: inherit; font-weight: 600; font-size: 0.84rem; color: var(--ink); outline: none; cursor: pointer; }
+        .btn-reset { height: 42px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--line); background: #FFF; color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: background 0.15s; }
         .btn-reset:hover { background: #F1F5F9; }
         .status-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .status-tab { display: inline-flex; align-items: center; gap: 6px; height: 33px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-2); font: 700 0.78rem/1 inherit; cursor: pointer; transition: all 0.15s; }
+        .status-tab { display: inline-flex; align-items: center; gap: 6px; height: 33px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: all 0.15s; }
         .status-tab.active { background: var(--unit-accent); border-color: var(--unit-accent); color: #FFF; }
         .tab-count { font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; background: rgba(15,23,42,0.08); }
         .status-tab.active .tab-count { background: rgba(255,255,255,0.24); color: #FFF; }
@@ -123,12 +123,12 @@
         .badge-status.done { background: #DCFCE7; color: #166534; }
         @keyframes pulseLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
         .badge-unit { padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--unit-bg, #EEF5FC); color: var(--card-accent, var(--brand-dark)); }
-        .m-title { font-size: 1.09rem; font-weight: 800; color: var(--ink); line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 8px; }
+        .m-title { font-size: 1.09rem; font-weight: 800; color: var(--ink); line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 8px; cursor: pointer; }
         .m-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.81rem; color: var(--muted); font-weight: 500; }
         .m-meta span { display: inline-flex; align-items: center; gap: 5px; }
         .m-meta svg { width: 14px; height: 14px; color: var(--card-accent, var(--brand)); flex-shrink: 0; }
         .m-actions { display: flex; gap: 6px; flex-shrink: 0; }
-        .tool-btn { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-2); font: 700 0.75rem/1 inherit; text-decoration: none; cursor: pointer; transition: all 0.14s; white-space: nowrap; }
+        .tool-btn { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: 0.75rem; text-decoration: none; cursor: pointer; transition: all 0.14s; white-space: nowrap; }
         .tool-btn:hover { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-dark); }
         .tool-btn svg { width: 14px; height: 14px; }
         .m-desc { font-size: 0.86rem; color: var(--ink-2); margin-top: 10px; line-height: 1.55; }
@@ -155,7 +155,7 @@
         .doc-submeta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
         .doc-subtag { padding: 1px 6px; border-radius: 5px; background: #EFF6FF; color: #1E40AF; font-weight: 600; }
         .doc-btns { display: flex; gap: 6px; flex-shrink: 0; }
-        .d-btn { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 8px; font: 700 0.74rem/1 inherit; text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong); background: #FFF; color: var(--ink-2); transition: all 0.14s; white-space: nowrap; }
+        .d-btn { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.74rem; text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong); background: #FFF; color: var(--ink-2); transition: all 0.14s; white-space: nowrap; }
         .d-btn:hover { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-dark); }
         .d-btn.view { background: var(--card-accent, var(--brand)); border-color: transparent; color: #FFF; }
         .d-btn.view:hover { filter: brightness(0.92); color: #FFF; }
@@ -190,30 +190,51 @@
             flex-direction: column;
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .preview-shell.is-full { width: 100vw; height: 100dvh; border-radius: 0; border: none; }
         .preview-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 10px 16px;
+            gap: 8px;
+            padding: 10px 14px;
             background: #FFFFFF;
             color: #0F172A;
             border-bottom: 1px solid #E2E8F0;
+            font-family: inherit;
         }
-        .preview-title { font-size: 0.92rem; font-weight: 700; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .preview-btns { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        .preview-title {
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0F172A;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+            flex: 1;
+        }
+        .preview-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
         .m-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             height: 34px;
             padding: 0 13px;
             border-radius: 9px;
             border: 1px solid #CBD5E1;
             background: #F8FAFC;
             color: #334155;
-            font: 700 0.76rem/1 inherit;
+            font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 600;
+            font-size: 0.76rem;
+            line-height: 1;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.15s;
@@ -238,7 +259,7 @@
         .qr-url { font-size: 0.72rem; color: var(--muted); background: #F8FAFC; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; word-break: break-all; margin-bottom: 14px; }
         .qr-actions { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
         .qr-shell.is-led .qr-actions { width: min(420px, 100%); }
-        .qr-act-btn { height: 38px; border-radius: 10px; border: 1px solid var(--line-strong); background: #FFF; color: var(--ink); font: 700 0.8rem/1 inherit; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .qr-act-btn { height: 38px; border-radius: 10px; border: 1px solid var(--line-strong); background: #FFF; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
         .qr-act-btn.primary { background: var(--brand); border-color: var(--brand); color: #FFF; grid-column: 1 / -1; }
 
         /* CHÂN TRANG & THANH ĐÁY */
@@ -259,7 +280,11 @@
             .doc-btns { justify-content: flex-end; }
             .modal-backdrop { padding: 0; }
             .preview-shell { width: 100vw; height: 100dvh; border-radius: 0; border: none; }
-            .preview-bar { padding: 9px 12px; }
+            .preview-bar { flex-wrap: nowrap; padding: 8px 10px; }
+            .preview-title { display: none; }
+            .preview-btns { width: 100%; justify-content: space-between; }
+            .m-btn { flex: 1; height: 36px; padding: 0 8px; font-size: 0.78rem; }
+            #previewFullBtn { display: none !important; }
         }
     </style>
 </head>
@@ -555,7 +580,7 @@
                         <div class="m-head">
                             <div style="min-width:0;flex:1;">
                                 <div class="m-badges"><span class="badge-status ${k}">${statusLabel(k)}</span><span class="badge-unit">${esc(m.donVi)}</span></div>
-                                <h2 class="m-title">${esc(m.tenHoiNghi)}</h2>
+                                <h2 class="m-title" data-copy="${esc(m.id)}" title="Bấm để sao chép link hội nghị">${esc(m.tenHoiNghi)}</h2>
                                 <div class="m-meta">
                                     ${dateTxt ? `<span>${ICON.cal}${esc(dateTxt)}</span>` : ''}
                                     ${m.diaDiem ? `<span>${ICON.pin}${esc(m.diaDiem)}</span>` : ''}
