@@ -77,6 +77,32 @@
         .notice-bar[hidden] { display: none; }
         .notice-bar-btn { border: 1px solid #FCD34D; background: #FFF; color: #92400E; border-radius: 8px; padding: 5px 10px; font-family: inherit; font-weight: 700; font-size: 0.74rem; cursor: pointer; }
 
+        /* CHẾ ĐỘ XEM RIÊNG 1 HỘI NGHỊ (?id=...) */
+        body.is-focus .hero,
+        body.is-focus .mode-bar,
+        body.is-focus .filter-panel,
+        body.is-focus #drivePanel,
+        body.is-focus .notice-bar {
+            display: none !important;
+        }
+        body.is-focus .container { padding-top: 14px; }
+        .focus-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--ink-2);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+        .focus-back:hover { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-dark); }
+
         /* THANH CHUYỂN TAB & TRẠNG THÁI */
         .mode-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
         .segmented { display: inline-flex; padding: 4px; background: #E7EDF6; border-radius: 12px; gap: 4px; }
@@ -537,19 +563,27 @@
             }
 
             function render() {
+                const isFocus = Boolean(focusId) && meetings.some((m) => String(m.id) === focusId);
+                document.body.classList.toggle('is-focus', isFocus);
+
                 const q = normVi($('searchInput').value), unit = $('unitSelect').value;
-                const list = meetings.filter((m) => {
-                    if (statusFilter !== 'all' && statusKey(m.trangThai) !== statusFilter) return false;
-                    if (unit !== 'all' && m.donVi !== unit) return false;
-                    if (!q) return true;
-                    const dTxt = (m.docs || []).map((d) => `${d.tenTaiLieu} ${d.loaiFile} ${d.subFolder || ''}`).join(' ');
-                    return normVi(`${m.tenHoiNghi} ${m.donVi} ${m.diaDiem} ${m.moTa} ${dTxt}`).includes(q);
-                });
+                const list = isFocus
+                    ? meetings.filter((m) => String(m.id) === focusId)
+                    : meetings.filter((m) => {
+                        if (statusFilter !== 'all' && statusKey(m.trangThai) !== statusFilter) return false;
+                        if (unit !== 'all' && m.donVi !== unit) return false;
+                        if (!q) return true;
+                        const dTxt = (m.docs || []).map((d) => `${d.tenTaiLieu} ${d.loaiFile} ${d.subFolder || ''}`).join(' ');
+                        return normVi(`${m.tenHoiNghi} ${m.donVi} ${m.diaDiem} ${m.moTa} ${dTxt}`).includes(q);
+                    });
+
                 if (!list.length) { $('meetingContainer').innerHTML = '<div class="drive-empty">Không có hội nghị hoặc tài liệu phù hợp.</div>'; return; }
 
-                $('meetingContainer').innerHTML = '<div class="meeting-stack">' + list.map((m) => {
+                const backLinkHtml = isFocus ? `<a href="${esc(location.href.split('?')[0])}" class="focus-back">‹ Xem tất cả hội nghị</a>` : '';
+
+                $('meetingContainer').innerHTML = backLinkHtml + '<div class="meeting-stack">' + list.map((m) => {
                     const k = statusKey(m.trangThai), t = getUnitTheme(m.donVi), docs = m.docs || [];
-                    const limit = (k === 'done' && focusId !== String(m.id) && !expanded.has(m.id) && docs.length > 8) ? 5 : docs.length;
+                    const limit = (!isFocus && k === 'done' && !expanded.has(m.id) && docs.length > 8) ? 5 : docs.length;
                     const dateTxt = fmtDate(m.ngayToChuc);
                     const docsHtml = docs.length ? docs.map((d, i) => {
                         const p = parseDrive(d.linkDrive);
@@ -619,7 +653,6 @@
                 $('unitSelect').innerHTML = '<option value="all">Tất cả đơn vị</option>' + units.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
                 $('syncBadge').innerHTML = `<span class="sync-dot${sample ? ' sample' : ''}"></span><span>${esc(badge)}</span>`;
                 render();
-                if (focusId && $('hn-' + focusId)) setTimeout(() => $('hn-' + focusId).scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
             }
 
             function parseCsv(text) {
